@@ -104,7 +104,7 @@ function syncLog(home, line) {
 
 let syncBusy = false
 let syncLastCheck = 0
-async function maybeSync(home, why, port) {
+async function maybeSync(home, why) {
   let cfg
   try { cfg = readPluginConfig(home) } catch (e) { return { ok: false, skipped: 'config', error: String(e) } }
   if (cfg.syncOnUse === false) return { ok: true, skipped: 'off' }
@@ -117,24 +117,20 @@ async function maybeSync(home, why, port) {
   syncBusy = true
   const t0 = now
   try {
-
-    const r = await fetch(`http://127.0.0.1:${port}/memory-xfy/remote`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ action: 'sync', payload: { protocol: 1, changes: [] } }),
-      signal: AbortSignal.timeout(120000),
-    })
-    const j = await r.json().catch(() => ({}))
+    const j = (await remoteAction(home, { action: 'sync', payload: { protocol: 1 } })).body
     const ms = Date.now() - t0
     const pulled = (j.files || []).length
+    const pushed = (Array.isArray(j.accepted) ? j.accepted : []).length
+    const rejected = (Array.isArray(j.rejected) ? j.rejected : []).length
     if (!j.ok) {
-      const err = j.error || ('HTTP ' + r.status)
+      const err = j.error || ('HTTP ' + j.status)
       syncLog(home, `[${localStamp()}] ${why} · 失败：${err} · ${ms}ms`)
       return { ok: false, error: err }
     }
     const conf = (j.conflicts || []).length
-    const text = (pulled || j.applied || conf || j.merged || j.cleaned)
-      ? `拉回 ${pulled} · 落地 ${j.applied || 0} · 保持本地 ${j.kept || 0} · 冲突 ${conf}` +
+    const text = (pulled || pushed || rejected || j.applied || conf || j.merged || j.cleaned)
+      ? `拉回 ${pulled} · 推上 ${pushed} · 落地 ${j.applied || 0} · 保持本地 ${j.kept || 0} · 冲突 ${conf}` +
+        (rejected ? ` · 被拒 ${rejected}` : '') +
         (j.merged ? ` · 合并 ${j.merged}` : '') + (j.cleaned ? ` · 清掉旧副稿 ${j.cleaned}` : '')
       : '一致，无需更新'
 
@@ -152,6 +148,258 @@ async function maybeSync(home, why, port) {
   } finally {
     syncBusy = false
   }
+}
+
+async function remoteAction(home, body) {
+  const send = (obj, code = 200) => ({ code, body: obj })
+  try {
+    const cfg = readPluginConfig(home)
+    let url = String(body.remoteUrl || cfg.remoteUrl || '').trim()
+    const tok = String(body.remoteToken || cfg.remoteToken || '').trim()
+    if (!url || !tok) return send({ ok: false, error: '还没填服务器网址 / token' }, 400)
+    if (!/^https?:\/\//i.test(url)) url = 'http://' + url
+    url = url.replace(/\/+$/, '')
+    const action = String(body.action || 'me')
+    if (action === 'me') {
+      const r = await fetch(url + '/me?token=' + encodeURIComponent(tok),
+        { signal: AbortSignal.timeout(8000) })
+      const j = await r.json().catch(() => ({}))
+      const out = { ok: r.ok && !!j.name, status: r.status, me: j,
+        error: r.ok && j.name ? undefined : (j.error || ('主服务器回 ' + r.status)) }
+
+      if (out.ok && body.wantDiff) {
+        const srcName2 = String(cfg.remoteName || '').trim().replace(/[^\w.\-]/g, '_') || 'remote'
+        try {
+          const r2 = await fetch(url + '/sync?token=' + encodeURIComponent(tok), {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ protocol: 1, baseline: {}, changes: [], manifestOnly: true }),
+            signal: AbortSignal.timeout(15000),
+          })
+          const j2 = await r2.json().catch(() => ({}))
+          if (r2.ok && j2.manifest) out.diff = diffAgainstLocal(j2.manifest, srcName2)
+          else out.diffError = j2.error || ('清单请求回 ' + r2.status)
+        } catch (e) { out.diffError = String((e && e.message) || e) }
+      }
+      return send(out)
+    }
+    if (action === 'sync') {
+
+      const srcName0 = String(cfg.remoteName || '').trim().replace(/[^\w.\-]/g, '_') || 'remote'
+      const state = loadSyncState()
+      const stFor = state[srcName0] || (state[srcName0] = {})
+      const home0 = homedir()
+      const baseline0 = {}
+      for (const [rel, rec] of Object.entries(stFor)) {
+        if (rec && rec.h) baseline0[rel] = rec.h
+      }
+
+      const payload0 = body.payload || {}
+      const changes0 = Array.isArray(payload0.changes) && payload0.changes.length
+        ? payload0.changes
+        : collectLocalChanges(home0, stFor)
+      const r = await fetch(url + '/sync?token=' + encodeURIComponent(tok), {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...payload0, baseline: baseline0, changes: changes0 }),
+        signal: AbortSignal.timeout(120000),
+      })
+      const j = await r.json().catch(() => ({}))
+
+      const srcName = srcName0
+      const d0 = new Date()
+      const p2 = (n) => String(n).padStart(2, '0')
+      const stamp = String(d0.getFullYear()) + p2(d0.getMonth() + 1) + p2(d0.getDate()) +
+        'T' + p2(d0.getHours()) + p2(d0.getMinutes()) + p2(d0.getSeconds())
+
+      const basePathOf = (rel) => join(home0, '.dsh', 'cache', 'sync-base', rel)
+      const writeBase = (rel, text) => {
+        if (typeof text !== 'string') return
+        const bp = basePathOf(rel)
+        mkdirSync(dirname(bp), { recursive: true })
+        writeFileSync(bp, text, 'utf8')
+      }
+      const conflictRoot = join(home0, '.dsh', 'conflict')
+      const hdrOf = (role, rel) =>
+        `<!-- sync-conflict role=${role} at=${stamp} base=${rel} resolved=pending -->\n`
+      const stripHdr = (t) => String(t).replace(/^<!-- sync-conflict [^>]*-->\n/, '')
+
+      const infoOf = (rel, extra) => {
+        const e = extra || {}
+        return `# 同步冲突 ${e.bid || '?'}
+
+- **原文件**：\`${rel}\`
+- **时间**：${stamp}
+- **状态**：未处理（pending）
+- **远端**：${e.remoteName || '?'} ${e.remoteUrl ? '（' + e.remoteUrl + '）' : ''}
+- **判定**：两边都改过（三方比较：base / 本地 / 远端三个 hash 互不相同）
+
+## hash（判据存档）
+
+- base（上次同步时两边一致的那版）：\`${e.baseHash || '（没有 base）'}\`
+- 本地（kept 这份）：\`${e.localHash || '?'}\`
+- 远端（conflict 这份）：\`${e.remoteHash || '?'}\`
+
+## 目录里的文件
+
+- \`${basename(rel)}.kept\` = **保留的**：正式文件里现在就是它（本地那版没被覆盖）
+- \`${basename(rel)}.conflict\` = **冲突的**：远端想写进来、被挡在外面的那份
+
+## 怎么处理
+
+1. 两份对着看，按需要改 \`${rel}\`
+2. 删掉整个目录：\`rm -rf ~/.dsh/conflict/${e.bid || '???'}\`
+   （不删也行：下次同步两边对齐时插件会自己清掉）
+`
+      }
+
+      const nextBatchDir = () => {
+        let n = 1
+        while (existsSync(join(conflictRoot, `${stamp}_${n}`))) n += 1
+        const dir = join(conflictRoot, `${stamp}_${n}`)
+        mkdirSync(dir, { recursive: true })
+        return dir
+      }
+
+      const findBatchDir = (rel) => {
+        try {
+          for (const fn of readdirSync(conflictRoot)) {
+            const d = join(conflictRoot, fn)
+            let info = ''
+            try { info = readFileSync(join(d, 'info.md'), 'utf8') } catch { continue }
+            if (info.includes('`' + rel + '`')) return d
+          }
+        } catch {}
+        return null
+      }
+
+      const saveConflictCopy = (rel, remoteContent, localContent, extra) => {
+        const dir = (extra && extra.dir) || findBatchDir(rel) || nextBatchDir()
+
+        const fileBase = basename(rel)
+        if (typeof localContent === 'string') {
+          writeFileSync(join(dir, fileBase + '.kept'), hdrOf('kept', rel) + localContent, 'utf8')
+        }
+        writeFileSync(join(dir, fileBase + '.conflict'), hdrOf('conflict', rel) + remoteContent, 'utf8')
+        writeFileSync(join(dir, 'info.md'),
+          infoOf(rel, { ...(extra || {}), bid: basename(dir) }), 'utf8')
+        return true
+      }
+
+      const clearConflictCopy = (rel) => {
+        let n = 0
+        try {
+          for (const batch of readdirSync(conflictRoot)) {
+            const d = join(conflictRoot, batch)
+            let info = ''
+            try { info = readFileSync(join(d, 'info.md'), 'utf8') } catch { continue }
+            if (!info.includes('`' + rel + '`')) continue
+            rmSync(d, { recursive: true, force: true })
+            n += 1
+          }
+        } catch {}
+        return n
+      }
+
+      let applied = 0, kept = 0, savedConflicts = 0, cleaned = 0, merged = 0
+
+      const clientConflicts = []
+      const conflictSet = new Set((Array.isArray(j.conflicts) ? j.conflicts : [])
+        .map((c) => String((c && c.path) || '')))
+      if (r.ok && Array.isArray(j.files)) {
+        for (const f of j.files) {
+          const rel = String((f && f.path) || '')
+          if (!rel || rel.startsWith('/') || rel.split('/').includes('..')) continue
+          if (conflictSet.has(rel)) continue
+          const content = String(f.content == null ? '' : f.content)
+          const remoteHash = hashText(content)
+          const dst = join(home0, '.dsh', rel)
+          let localHash
+          try { localHash = hashText(readFileSync(dst)) } catch { localHash = undefined }
+
+          const d = mergeDecision(stFor[rel] || null, localHash, remoteHash, !!j.readOnly)
+          if (d === 'only-remote' || d === 'take-remote') {
+            mkdirSync(dirname(dst), { recursive: true })
+            writeFileSync(dst, content, 'utf8')
+            localHash = remoteHash
+            applied += 1
+            if (clearConflictCopy(rel)) cleaned += 1
+            writeBase(rel, content)
+          } else if (d === 'conflict') {
+            let mine = null
+            try { mine = readFileSync(dst, 'utf8') } catch {}
+            let baseText = null
+            try { baseText = readFileSync(basePathOf(rel), 'utf8') } catch {}
+
+            if (baseText != null && mine != null) {
+              const mg = merge3(baseText, mine, content)
+              if (mg.ok) {
+                writeFileSync(dst, mg.text, 'utf8')
+                localHash = hashText(mg.text)
+                applied += 1
+                merged += 1
+                if (clearConflictCopy(rel)) cleaned += 1
+                writeBase(rel, mg.text)
+                stFor[rel] = baseRec(localHash, remoteHash, stamp)
+                continue
+              }
+            }
+
+            const bidDir = findBatchDir(rel) || nextBatchDir()
+            let baseHash0 = null
+            try { baseHash0 = hashText(baseText) } catch {}
+            if (saveConflictCopy(rel, content, mine, {
+              dir: bidDir, baseHash: baseHash0, localHash: hashText(mine || ''),
+              remoteHash, remoteName: srcName, remoteUrl: String(cfg.remoteUrl || ''),
+            })) savedConflicts += 1
+            clientConflicts.push({ path: rel, rule: 'both-changed',
+                                   remote: { hash: remoteHash, content } })
+          } else {
+            kept += 1
+
+            if (d === 'same') {
+              if (clearConflictCopy(rel)) cleaned += 1
+              writeBase(rel, content)
+            }
+          }
+          stFor[rel] = baseRec(localHash, remoteHash, stamp)
+        }
+      }
+
+      if (r.ok && Array.isArray(j.conflicts) && j.conflicts.length) {
+        for (const c of j.conflicts) {
+          const rel = String((c && c.path) || '')
+          const content = c && c.remote ? c.remote.content : null
+          if (!rel || rel.startsWith('/') || rel.split('/').includes('..')) continue
+          if (typeof content !== 'string') continue
+          if (saveConflictCopy(rel, content, undefined, {
+            baseHash: (baseline0 && baseline0[rel]) || null,
+            remoteHash: hashText(content), remoteName: srcName,
+            remoteUrl: String(cfg.remoteUrl || ''),
+          })) savedConflicts += 1
+
+          const local = join(home0, '.dsh', rel)
+          let lh
+          try { lh = hashText(readFileSync(local)) } catch { lh = undefined }
+          stFor[rel] = baseRec(lh, hashText(content), stamp)
+        }
+      }
+
+      for (const a of (Array.isArray(j.accepted) ? j.accepted : [])) {
+        const rel = String((a && a.path) || '')
+        if (!rel || rel.startsWith('/') || rel.split('/').includes('..')) continue
+        let h
+        try { h = hashText(readFileSync(join(home0, '.dsh', rel))) } catch { continue }
+        stFor[rel] = { h, at: stamp }
+      }
+      saveSyncState(state)
+      return send({ ok: r.ok, status: r.status, ...j,
+        conflicts: [...clientConflicts, ...(Array.isArray(j.conflicts) ? j.conflicts : [])],
+        applied, kept, savedConflicts, cleaned, merged,
+        error: r.ok ? undefined : (j.error || ('主服务器回 ' + r.status)) })
+    }
+    return send({ ok: false, error: 'action 只能是 me / sync' }, 400)
+  } catch (e) { return send({ ok: false, error: String(e && e.message || e) }) }
 }
 
 function deleteToken(home, tok) {
@@ -259,6 +507,20 @@ function saveSyncState(o) {
 function baseRec(localHash, remoteHash, at) {
   if (localHash != null && localHash === remoteHash) return { h: remoteHash, at }
   return { h: remoteHash, l: localHash, at }
+}
+
+function collectLocalChanges(home, stFor) {
+  const out = []
+  for (const [rel, rec] of Object.entries(stFor || {})) {
+    if (!rec) continue
+    const baseLocal = rec.l != null ? rec.l : rec.h
+    if (!baseLocal) continue
+    let text
+    try { text = readFileSync(join(home, '.dsh', rel), 'utf8') } catch { continue }
+    if (hashText(text) === baseLocal) continue
+    out.push({ path: rel, content: text })
+  }
+  return out
 }
 
 function lcsHunks(base, other) {
@@ -2015,7 +2277,7 @@ export function apply(ctx, config = {}) {
     },
     execute: async ({ query, limit, layer, must, not, path, category, since, after, before, createdAfter, createdBefore, modifiedAfter, modifiedBefore, tags }) => {
 
-      await maybeSync(home, 'mem_search', webServer.port)
+      await maybeSync(home, 'mem_search')
       ensureFresh()
       const all = search(db, query, 10 ** 6, layer, { must, not, path, category, since, after, before, createdAfter, createdBefore, modifiedAfter, modifiedBefore, tags })
       const lim = limit || 20
@@ -2046,7 +2308,7 @@ export function apply(ctx, config = {}) {
     },
     execute: async ({ query, budget }) => {
 
-      await maybeSync(home, 'mem_pack', webServer.port)
+      await maybeSync(home, 'mem_pack')
       ensureFresh()
       const { picked, used } = pack(db, query, 10, budget || 6000)
       const brief = picked.length
@@ -3041,254 +3303,23 @@ export function apply(ctx, config = {}) {
         kind: 'exact',
         path: '/memory-xfy/remote',
         handler: async (req, res) => {
-          const send = (obj, code = 200) => {
+          const reply = (obj, code = 200) => {
             res.writeHead(code, {
               'content-type': 'application/json; charset=utf-8',
               'cache-control': 'no-store',
             })
             res.end(JSON.stringify(obj))
           }
-          if (req.method !== 'POST') return send({ ok: false, error: '请用 POST' }, 405)
-          if (!originOk(req)) return send({ ok: false, error: '跨域请求被拒' }, 403)
+          if (req.method !== 'POST') return reply({ ok: false, error: '请用 POST' }, 405)
+          if (!originOk(req)) return reply({ ok: false, error: '跨域请求被拒' }, 403)
+          let body
           try {
             const chunks = []
             for await (const c of req) chunks.push(c)
-            const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')
-            const cfg = readPluginConfig(home)
-            let url = String(body.remoteUrl || cfg.remoteUrl || '').trim()
-            const tok = String(body.remoteToken || cfg.remoteToken || '').trim()
-            if (!url || !tok) return send({ ok: false, error: '还没填服务器网址 / token' }, 400)
-            if (!/^https?:\/\//i.test(url)) url = 'http://' + url
-            url = url.replace(/\/+$/, '')
-            const action = String(body.action || 'me')
-            if (action === 'me') {
-              const r = await fetch(url + '/me?token=' + encodeURIComponent(tok),
-                { signal: AbortSignal.timeout(8000) })
-              const j = await r.json().catch(() => ({}))
-              const out = { ok: r.ok && !!j.name, status: r.status, me: j,
-                error: r.ok && j.name ? undefined : (j.error || ('主服务器回 ' + r.status)) }
-
-              if (out.ok && body.wantDiff) {
-                const srcName2 = String(cfg.remoteName || '').trim().replace(/[^\w.\-]/g, '_') || 'remote'
-                try {
-                  const r2 = await fetch(url + '/sync?token=' + encodeURIComponent(tok), {
-                    method: 'POST',
-                    headers: { 'content-type': 'application/json' },
-                    body: JSON.stringify({ protocol: 1, baseline: {}, changes: [], manifestOnly: true }),
-                    signal: AbortSignal.timeout(15000),
-                  })
-                  const j2 = await r2.json().catch(() => ({}))
-                  if (r2.ok && j2.manifest) out.diff = diffAgainstLocal(j2.manifest, srcName2)
-                  else out.diffError = j2.error || ('清单请求回 ' + r2.status)
-                } catch (e) { out.diffError = String((e && e.message) || e) }
-              }
-              return send(out)
-            }
-            if (action === 'sync') {
-
-              const srcName0 = String(cfg.remoteName || '').trim().replace(/[^\w.\-]/g, '_') || 'remote'
-              const st0 = (loadSyncState()[srcName0]) || {}
-              const baseline0 = {}
-              for (const [rel, rec] of Object.entries(st0)) {
-                if (rec && rec.h) baseline0[rel] = rec.h
-              }
-              const r = await fetch(url + '/sync?token=' + encodeURIComponent(tok), {
-                method: 'POST',
-                headers: { 'content-type': 'application/json' },
-                body: JSON.stringify({ ...(body.payload || {}), baseline: baseline0 }),
-                signal: AbortSignal.timeout(120000),
-              })
-              const j = await r.json().catch(() => ({}))
-
-              const srcName = String(cfg.remoteName || '').trim().replace(/[^\w.\-]/g, '_') || 'remote'
-              const state = loadSyncState()
-              const stFor = state[srcName] || (state[srcName] = {})
-              const home0 = homedir()
-              const d0 = new Date()
-              const p2 = (n) => String(n).padStart(2, '0')
-              const stamp = String(d0.getFullYear()) + p2(d0.getMonth() + 1) + p2(d0.getDate()) +
-                'T' + p2(d0.getHours()) + p2(d0.getMinutes()) + p2(d0.getSeconds())
-
-              const basePathOf = (rel) => join(home0, '.dsh', 'cache', 'sync-base', rel)
-              const writeBase = (rel, text) => {
-                if (typeof text !== 'string') return
-                const bp = basePathOf(rel)
-                mkdirSync(dirname(bp), { recursive: true })
-                writeFileSync(bp, text, 'utf8')
-              }
-              const conflictRoot = join(home0, '.dsh', 'conflict')
-              const hdrOf = (role, rel) =>
-                `<!-- sync-conflict role=${role} at=${stamp} base=${rel} resolved=pending -->\n`
-              const stripHdr = (t) => String(t).replace(/^<!-- sync-conflict [^>]*-->\n/, '')
-
-              const infoOf = (rel, extra) => {
-                const e = extra || {}
-                return `# 同步冲突 ${e.bid || '?'}
-
-- **原文件**：\`${rel}\`
-- **时间**：${stamp}
-- **状态**：未处理（pending）
-- **远端**：${e.remoteName || '?'} ${e.remoteUrl ? '（' + e.remoteUrl + '）' : ''}
-- **判定**：两边都改过（三方比较：base / 本地 / 远端三个 hash 互不相同）
-
-## hash（判据存档）
-
-- base（上次同步时两边一致的那版）：\`${e.baseHash || '（没有 base）'}\`
-- 本地（kept 这份）：\`${e.localHash || '?'}\`
-- 远端（conflict 这份）：\`${e.remoteHash || '?'}\`
-
-## 目录里的文件
-
-- \`${basename(rel)}.kept\` = **保留的**：正式文件里现在就是它（本地那版没被覆盖）
-- \`${basename(rel)}.conflict\` = **冲突的**：远端想写进来、被挡在外面的那份
-
-## 怎么处理
-
-1. 两份对着看，按需要改 \`${rel}\`
-2. 删掉整个目录：\`rm -rf ~/.dsh/conflict/${e.bid || '???'}\`
-   （不删也行：下次同步两边对齐时插件会自己清掉）
-`
-              }
-
-              const nextBatchDir = () => {
-                let n = 1
-                while (existsSync(join(conflictRoot, `${stamp}_${n}`))) n += 1
-                const dir = join(conflictRoot, `${stamp}_${n}`)
-                mkdirSync(dir, { recursive: true })
-                return dir
-              }
-
-              const findBatchDir = (rel) => {
-                try {
-                  for (const fn of readdirSync(conflictRoot)) {
-                    const d = join(conflictRoot, fn)
-                    let info = ''
-                    try { info = readFileSync(join(d, 'info.md'), 'utf8') } catch { continue }
-                    if (info.includes('`' + rel + '`')) return d
-                  }
-                } catch {}
-                return null
-              }
-
-              const saveConflictCopy = (rel, remoteContent, localContent, extra) => {
-                const dir = (extra && extra.dir) || findBatchDir(rel) || nextBatchDir()
-
-                const fileBase = basename(rel)
-                if (typeof localContent === 'string') {
-                  writeFileSync(join(dir, fileBase + '.kept'), hdrOf('kept', rel) + localContent, 'utf8')
-                }
-                writeFileSync(join(dir, fileBase + '.conflict'), hdrOf('conflict', rel) + remoteContent, 'utf8')
-                writeFileSync(join(dir, 'info.md'),
-                  infoOf(rel, { ...(extra || {}), bid: basename(dir) }), 'utf8')
-                return true
-              }
-
-              const clearConflictCopy = (rel) => {
-                let n = 0
-                try {
-                  for (const batch of readdirSync(conflictRoot)) {
-                    const d = join(conflictRoot, batch)
-                    let info = ''
-                    try { info = readFileSync(join(d, 'info.md'), 'utf8') } catch { continue }
-                    if (!info.includes('`' + rel + '`')) continue
-                    rmSync(d, { recursive: true, force: true })
-                    n += 1
-                  }
-                } catch {}
-                return n
-              }
-
-              let applied = 0, kept = 0, savedConflicts = 0, cleaned = 0, merged = 0
-
-              const clientConflicts = []
-              const conflictSet = new Set((Array.isArray(j.conflicts) ? j.conflicts : [])
-                .map((c) => String((c && c.path) || '')))
-              if (r.ok && Array.isArray(j.files)) {
-                for (const f of j.files) {
-                  const rel = String((f && f.path) || '')
-                  if (!rel || rel.startsWith('/') || rel.split('/').includes('..')) continue
-                  if (conflictSet.has(rel)) continue
-                  const content = String(f.content == null ? '' : f.content)
-                  const remoteHash = hashText(content)
-                  const dst = join(home0, '.dsh', rel)
-                  let localHash
-                  try { localHash = hashText(readFileSync(dst)) } catch { localHash = undefined }
-
-                  const d = mergeDecision(stFor[rel] || null, localHash, remoteHash, !!j.readOnly)
-                  if (d === 'only-remote' || d === 'take-remote') {
-                    mkdirSync(dirname(dst), { recursive: true })
-                    writeFileSync(dst, content, 'utf8')
-                    localHash = remoteHash
-                    applied += 1
-                    if (clearConflictCopy(rel)) cleaned += 1
-                    writeBase(rel, content)
-                  } else if (d === 'conflict') {
-                    let mine = null
-                    try { mine = readFileSync(dst, 'utf8') } catch {}
-                    let baseText = null
-                    try { baseText = readFileSync(basePathOf(rel), 'utf8') } catch {}
-
-                    if (baseText != null && mine != null) {
-                      const mg = merge3(baseText, mine, content)
-                      if (mg.ok) {
-                        writeFileSync(dst, mg.text, 'utf8')
-                        localHash = hashText(mg.text)
-                        applied += 1
-                        merged += 1
-                        if (clearConflictCopy(rel)) cleaned += 1
-                        writeBase(rel, mg.text)
-                        stFor[rel] = baseRec(localHash, remoteHash, stamp)
-                        continue
-                      }
-                    }
-
-                    const bidDir = findBatchDir(rel) || nextBatchDir()
-                    let baseHash0 = null
-                    try { baseHash0 = hashText(baseText) } catch {}
-                    if (saveConflictCopy(rel, content, mine, {
-                      dir: bidDir, baseHash: baseHash0, localHash: hashText(mine || ''),
-                      remoteHash, remoteName: srcName, remoteUrl: String(cfg.remoteUrl || ''),
-                    })) savedConflicts += 1
-                    clientConflicts.push({ path: rel, rule: 'both-changed',
-                                           remote: { hash: remoteHash, content } })
-                  } else {
-                    kept += 1
-
-                    if (d === 'same') {
-                      if (clearConflictCopy(rel)) cleaned += 1
-                      writeBase(rel, content)
-                    }
-                  }
-                  stFor[rel] = baseRec(localHash, remoteHash, stamp)
-                }
-              }
-
-              if (r.ok && Array.isArray(j.conflicts) && j.conflicts.length) {
-                for (const c of j.conflicts) {
-                  const rel = String((c && c.path) || '')
-                  const content = c && c.remote ? c.remote.content : null
-                  if (!rel || rel.startsWith('/') || rel.split('/').includes('..')) continue
-                  if (typeof content !== 'string') continue
-                  if (saveConflictCopy(rel, content, undefined, {
-                    baseHash: (baseline0 && baseline0[rel]) || null,
-                    remoteHash: hashText(content), remoteName: srcName,
-                    remoteUrl: String(cfg.remoteUrl || ''),
-                  })) savedConflicts += 1
-
-                  const local = join(home0, '.dsh', rel)
-                  let lh
-                  try { lh = hashText(readFileSync(local)) } catch { lh = undefined }
-                  stFor[rel] = baseRec(lh, hashText(content), stamp)
-                }
-              }
-              saveSyncState(state)
-              return send({ ok: r.ok, status: r.status, ...j,
-                conflicts: [...clientConflicts, ...(Array.isArray(j.conflicts) ? j.conflicts : [])],
-                applied, kept, savedConflicts, cleaned, merged,
-                error: r.ok ? undefined : (j.error || ('主服务器回 ' + r.status)) })
-            }
-            return send({ ok: false, error: 'action 只能是 me / sync' }, 400)
-          } catch (e) { return send({ ok: false, error: String(e && e.message || e) }) }
+            body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')
+          } catch (e) { return reply({ ok: false, error: '请求体不是 JSON' }, 400) }
+          const r = await remoteAction(home, body)
+          return reply(r.body, r.code)
         },
       })
 
