@@ -339,8 +339,8 @@ async function remoteAction(home, body) {
                 applied += 1
                 merged += 1
                 if (clearConflictCopy(rel)) cleaned += 1
-                writeBase(rel, mg.text)
-                stFor[rel] = baseRec(localHash, remoteHash, stamp)
+
+                stFor[rel] = baseRec(mine == null ? null : hashText(mine), remoteHash, stamp)
                 continue
               }
             }
@@ -372,13 +372,28 @@ async function remoteAction(home, body) {
           const content = c && c.remote ? c.remote.content : null
           if (!rel || rel.startsWith('/') || rel.split('/').includes('..')) continue
           if (typeof content !== 'string') continue
+          const local = join(home0, '.dsh', rel)
+          let mine = null
+          try { mine = readFileSync(local, 'utf8') } catch {}
+          let baseText = null
+          try { baseText = readFileSync(basePathOf(rel), 'utf8') } catch {}
+          if (baseText != null && mine != null && mine !== content) {
+            const mg = merge3(baseText, mine, content)
+            if (mg.ok) {
+              writeFileSync(local, mg.text, 'utf8')
+              merged += 1
+              if (clearConflictCopy(rel)) cleaned += 1
+
+              stFor[rel] = baseRec(hashText(mine), hashText(content), stamp)
+              continue
+            }
+          }
           if (saveConflictCopy(rel, content, undefined, {
             baseHash: (baseline0 && baseline0[rel]) || null,
             remoteHash: hashText(content), remoteName: srcName,
             remoteUrl: String(cfg.remoteUrl || ''),
           })) savedConflicts += 1
 
-          const local = join(home0, '.dsh', rel)
           let lh
           try { lh = hashText(readFileSync(local)) } catch { lh = undefined }
           stFor[rel] = baseRec(lh, hashText(content), stamp)
@@ -388,9 +403,10 @@ async function remoteAction(home, body) {
       for (const a of (Array.isArray(j.accepted) ? j.accepted : [])) {
         const rel = String((a && a.path) || '')
         if (!rel || rel.startsWith('/') || rel.split('/').includes('..')) continue
-        let h
-        try { h = hashText(readFileSync(join(home0, '.dsh', rel))) } catch { continue }
-        stFor[rel] = { h, at: stamp }
+        let text
+        try { text = readFileSync(join(home0, '.dsh', rel), 'utf8') } catch { continue }
+        stFor[rel] = { h: hashText(text), at: stamp }
+        writeBase(rel, text)
       }
       saveSyncState(state)
       return send({ ok: r.ok, status: r.status, ...j,
