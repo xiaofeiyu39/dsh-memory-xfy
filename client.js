@@ -3,8 +3,8 @@ window.__ModuleLoader__.load({
   factory(require) {
     const React = require('react')
 
-    const UI_ZH = {"增": "增", "查": "查", "改": "改", "删": "删", "增（只往里放新的，不改不删）": "增（只往里放新的，不改不删）", "查（能查看和搜索）": "查（能查看和搜索）", "改（能改已有的）": "改（能改已有的）", "删（能删除）": "删（能删除）", " / 共 ": " / 共 ", " · 共 ": " · 共 ", " · 点一下直接在下面打开": " · 点一下直接在下面打开", " 个": " 个", " 个 tag": " 个 tag", " 个文件": " 个文件", " 个胶囊": " 个胶囊", " 字": " 字", " 条": " 条", " 条，只显示前 ": " 条，只显示前 ", " 段": " 段", " 筛选": " 筛选", "(空)": "(空)", "- `#` 标题会变成大字\n": "- `#` 标题会变成大字\n", "- `**粗体**`、行内代码、列表、引用、代码块都会正常显示\n": "- `**粗体**`、行内代码、列表、引用、代码块都会正常显示\n", "- 长文档可以直接往下滚，不用挤在小窗里": "- 长文档可以直接往下滚，不用挤在小窗里", "DSH本体": "DSH本体", "importance 0~100：这条记忆被检索命中的次数换算来的（每次 +3，每天 ×0.995）": "importance 0~100：这条记忆被检索命中的次数换算来的（每次 +3，每天 ×0.995）", "tag 筛选…（可多选）": "tag 筛选…（可多选）", "← 返回结果列表（": "← 返回结果列表（", "● 未保存": "● 未保存", "✓ 正在检索": "✓ 正在检索", "✕ 收起": "✕ 收起", "✗ 不检索": "✗ 不检索", "⬆️ 提到热区": "⬆️ 提到热区", "⬇️ 提到冷区": "⬇️ 提到冷区", "【冷区归档】": "【冷区归档】", "上下文": "上下文", "保存": "保存", "保存失败": "保存失败", "保存失败：": "保存失败：", "保存属性": "保存属性", "保存整篇": "保存整篇", "修改": "修改", "修改 ": "修改 ", "修改有时间": "修改有时间", "借鉴": "借鉴", "全部分类": "全部分类", "全部层": "全部层", "关键词": "关键词", "关键词用空格分隔": "关键词用空格分隔", "关闭": "关闭", "收起左侧栏": "收起左侧栏", "展开左侧栏": "展开左侧栏", "按住左右拖：调左栏宽度 · 双击恢复默认": "按住左右拖：调左栏宽度 · 双击恢复默认", "存放位置": "存放位置", "导出配置": "导出配置", "导入配置": "导入配置", "写下新条目，再点「保存」": "写下新条目，再点「保存」", "冷": "冷", "冷区记忆": "冷区记忆", "本地": "本地", "分享": "共享", "共享": "共享", "同步": "同步", "冷区：超窗口的旧流水 / 搬进 archived/ 的归档。层名不变，是路径自己编码了冷热。": "冷区：超窗口的旧流水 / 搬进 archived/ 的归档。层名不变，是路径自己编码了冷热。", "分类": "分类", "分类 ": "分类 ", "创建": "创建", "创建 ": "创建 ", "创建有时间": "创建有时间", "删除": "删除", "刷新": "刷新", "加载中…": "加载中…", "原文": "原文", "取消": "取消", "只看冷区": "只看冷区", "只看热区": "只看热区", "命中 ": "命中 ", "在 Finder 中打开这个目录": "在 Finder 中打开这个目录", "完成": "完成", "层 ": "层 ", "展开全部 ": "展开全部 ", "属性保存失败": "属性保存失败", "左树已同步只显示命中的文件；点「刷新」恢复初始条件": "左树已同步只显示命中的文件；点「刷新」恢复初始条件", "左边点开任意一条记忆，这里就能看到原文，**默认渲染成带层级的排版**。\n\n": "左边点开任意一条记忆，这里就能看到原文，**默认渲染成带层级的排版**。\n\n", "已保存": "已保存", "已保存并重新索引": "已保存并重新索引", "已保存整篇并重新索引": "已保存整篇并重新索引", "已删除这一条": "已删除这一条", "已复制路径": "已复制路径", "已转区": "已转区", "已验证": "已验证", "循环": "循环", "恢复初始条件：清空搜索与筛选、层回到「全部层」、只看热区": "恢复初始条件：清空搜索与筛选、层回到「全部层」、只看热区", "想改就点右上角「编辑」；改完点「保存」写回磁盘并自动重新索引。点「删除」要先点两次。\n\n": "想改就点右上角「编辑」；改完点「保存」写回磁盘并自动重新索引。点「删除」要先点两次。\n\n", "打不开这一条": "打不开这一条", "打不开这个文件": "打不开这个文件", "打开": "打开", "技术字段 ": "技术字段 ", "技能": "技能", "技能迭代历史（archived/skills/）住在冷区，默认不搜。": "技能迭代历史（archived/skills/）住在冷区，默认不搜。", "把整个文件移回 ~/.dsh/（热区）。冷热只由路径决定，移动即转区。": "把整个文件移回 ~/.dsh/（热区）。冷热只由路径决定，移动即转区。", "把整个文件移进 ~/.dsh/archived/（冷区），它就不会再出现在默认检索里。": "把整个文件移进 ~/.dsh/archived/（冷区），它就不会再出现在默认检索里。", "把这一段取回原文件，插回它原来的位置（按存档标记里的 after）。": "把这一段取回原文件，插回它原来的位置（按存档标记里的 after）。", "把这一节剪出来存进 archived/ 同名文件（原文件少一节，不删内容）。适合把迭代历史、旧版本沉到冷区。": "把这一节剪出来存进 archived/ 同名文件（原文件少一节，不删内容）。适合把迭代历史、旧版本沉到冷区。", "搜索词和筛选条件都是空的": "搜索词和筛选条件都是空的", "搜记忆…（\"词\" = 必含）": "搜记忆…（\\\"词\\\" = 必含）", "操作失败": "操作失败", "收起": "收起", "收起 tag": "收起 tag", "收起结果栏（结果不丢，点「返回结果列表」还在）": "收起结果栏（结果不丢，点「返回结果列表」还在）", "改标题/分类/关键词/简介": "改标题/分类/关键词/简介", "改位置": "改位置", "文件 ": "文件 ", "新增一条": "新增一条", "新增条目": "新增条目", "无命中": "无命中", "显示全部 ": "显示全部 ", "标题": "标题", "树加载失败": "树加载失败", "核心": "核心", "桌面": "桌面", "检索": "检索", "正在用 Chrome 打开原文…": "正在用 Chrome 打开原文…", "没有命中。换个说法，或用同义词/英文名/报错原文再试。": "没有命中。换个说法，或用同义词/英文名/报错原文再试。", "没有命中的文件（点右上「刷新」恢复全树）": "没有命中的文件（点右上「刷新」恢复全树）", "清空筛选": "清空筛选", "渲染出错：": "渲染出错：", "点「冷区记忆」按钮或在这里加 --all 才会进结果。": "点「冷区记忆」按钮或在这里加 --all 才会进结果。", "点击复制完整路径\n": "点击复制完整路径\n", "热": "热", "热区 / 冷区都关着 —— 在统计条上点开一个才有东西看": "热区 / 冷区都关着 —— 在统计条上点开一个才有东西看", "热区记忆": "热区记忆", "热区：近期流水 + 全部结论层。默认检索范围。": "热区：近期流水 + 全部结论层。默认检索范围。", "片段 ": "片段 ", "片段操作失败": "片段操作失败", "用 Chrome 打开这一轮的**完整原始对话**（原文，未经压缩）": "用 Chrome 打开这一轮的**完整原始对话**（原文，未经压缩）", "用默认应用打开这个文件": "用默认应用打开这个文件", "确认删除？": "确认删除？", "社交": "社交", "移除": "移除", "第 ": "第 ", "简介": "简介", "简介：": "简介：", "编辑": "编辑", "草稿": "草稿", "记忆": "记忆", "记忆不进上下文，只被检索。这里是全部记忆的全貌——点开就能读，也能改，改完立即生效。": "记忆不进上下文，只被检索。这里是全部记忆的全貌——点开就能读，也能改，改完立即生效。", "词\\": "词\\", "请求失败": "请求失败", "请求失败：": "请求失败：", "读不到索引（Host 路由没起来？）": "读不到索引（Host 路由没起来？）", "超窗口的旧流水 + 搬进 archived/ 的归档（层名不变，路径自己编码冷热）。默认不选，点开就重搜": "超窗口的旧流水 + 搬进 archived/ 的归档（层名不变，路径自己编码冷热）。默认不选，点开就重搜", "转区失败": "转区失败", "近期流水 + 全部结论层。默认选中": "近期流水 + 全部结论层。默认选中", "还原": "还原", "这个层没勾选（在「筛选 → 全部层」里勾上）": "这个层没勾选（在「筛选 → 全部层」里勾上）", "重要": "重要", "重要 ": "重要 ", "重要性上限（0~100）": "重要性上限（0~100）", "重要性下限（0~100）· ≥85 核心 · 65~84 已验证 · <65 草稿": "重要性下限（0~100）· ≥85 核心 · 65~84 已验证 · <65 草稿", "预览": "预览", "高级搜索：层 / 分类 / 重要 / tag / 创建·修改时间": "高级搜索：层 / 分类 / 重要 / tag / 创建·修改时间", "（共 ": "（共 ", "（点名字看整篇，点三角展开）": "（点名字看整篇，点三角展开）", "💡 冷区还有 ": "💡 冷区还有 ", "📤 恢复回原位": "📤 恢复回原位", "📦 存档这一节": "📦 存档这一节", "": "", "\n\n程序（bin/ projects/ telegram/）不动。": "\n\n程序（bin/ projects/ telegram/）不动。", "\n共 ": "\n共 ", " · 冷 ": " · 冷 ", " 个文件 · ": " 个文件 · ", " 份 .conflict- 副本，本地这稿没动）": " 份 .conflict- 副本，本地这稿没动）", " 层": " 层", " 条路径：": " 条路径：", " 段，只显示前 ": " 段，只显示前 ", " 篇": " 篇", " 篇一样 · ": " 篇一样 · ", " 篇你这边多出来": " 篇你这边多出来", " 篇你这里没有 · ": " 篇你这里没有 · ", " 篇内容不同 · ": " 篇内容不同 · ", " 行": " 行", " 行（shift 点一行可整段选；shift 点方框 = 整段打这一位）": " 行（shift 点一行可整段选；shift 点方框 = 整段打这一位）", "- `rules` 跟着 `AGENTS.md`、`skills` 跟着技能目录，这两层不能改": "- `rules` 跟着 `AGENTS.md`、`skills` 跟着技能目录，这两层不能改", "- 主路径只有一份，可以指到 `.dsh` 之外；改它会连 `mem.db` 一起整体搬\n": "- 主路径只有一份，可以指到 `.dsh` 之外；改它会连 `mem.db` 一起整体搬\n", "- 冷区是热区结构的镜像：`docs` ↔ `archived/docs`、`logs/changelog` ↔ `archived/logs/changelog`\n": "- 冷区是热区结构的镜像：`docs` ↔ `archived/docs`、`logs/changelog` ↔ `archived/logs/changelog`\n", "- 细分路径一律相对主路径（写 `docs`，不是 `/home/…/docs`）\n": "- 细分路径一律相对主路径（写 `docs`，不是 `/home/…/docs`）\n", "mem-serve 已自动重启，对方立刻连不上": "mem-serve 已自动重启，对方立刻连不上", "mem-serve 已自动重启，立即可用": "mem-serve 已自动重启，立即可用", "token 已复制": "token 已复制", "← 返回": "← 返回", "⚠️ 搬完对不上：": "⚠️ 搬完对不上：", "。权限见下（只有对方能改）": "。权限见下（只有对方能改）", "」": "」", "」—— ": "」—— ", "不同的：": "不同的：", "不是本插件导出的配置（缺 kind）": "不是本插件导出的配置（缺 kind）", "主服务器给你的 token": "主服务器给你的 token", "主路径": "主路径", "主路径改成哪？（绝对路径，留空 = ~/.dsh）\n所有记忆文件会整体搬过去（包括 mem.db）\n\n现在是：": "主路径改成哪？（绝对路径，留空 = ~/.dsh）\n所有记忆文件会整体搬过去（包括 mem.db）\n\n现在是：", "主路径要给绝对路径（或留空 = ~/.dsh）": "主路径要给绝对路径（或留空 = ~/.dsh）", "会把所有记忆文件整体搬到：\n": "会把所有记忆文件整体搬到：\n", "会真的把整个冷区搬过去（不是软链）：\n": "会真的把整个冷区搬过去（不是软链）：\n", "会真的把文件搬过去（不是软链）：\n": "会真的把文件搬过去（不是软链）：\n", "保存并连接": "保存并连接", "先「保存并连接」拿到权限再同步": "先「保存并连接」拿到权限再同步", "先填服务器网址和 token": "先填服务器网址和 token", "全选": "全选", "写落点 ": "写落点 ", "冷区": "冷区", "冷区统一放在哪个子路径？（相对主路径，默认 archived）\n\n现在是：": "冷区统一放在哪个子路径？（相对主路径，默认 archived）\n\n现在是：", "删除失败：": "删除失败：", "双向同步：两边都能改，冲突走三方合并，合不掉的进 conflict/": "双向同步：两边都能改，冲突走三方合并，合不掉的进 conflict/", "只有本机有这篇（没连远端，或远端权限没覆盖到它）": "只有本机有这篇（没连远端，或远端权限没覆盖到它）", "只能写相对主路径的子路径，不是绝对路径": "只能写相对主路径的子路径，不是绝对路径", "只读授权：这篇以远端为准，本地改了同步时会被远端覆盖": "只读授权：这篇以远端为准，本地改了同步时会被远端覆盖", "同步失败": "同步失败", "同步失败：": "同步失败：", "同步完成：拉回 ": "同步完成：拉回 ", "固定": "固定", "复制失败，手动选中复制：": "复制失败，手动选中复制：", "子路径不能留空": "子路径不能留空", "对方给你：": "对方给你：", "上次共享": "上次共享", "还没有人同步过": "还没有人同步过", "对方填": "对方填", "本机端口": "本机端口", "保存端口": "保存端口", "改完 mem-serve 会重启，对方要拿新端口重连": "改完 mem-serve 会重启，对方要拿新端口重连", "共享日志": "共享日志", "上次同步": "上次同步", "还没同步过": "还没同步过", "隔多久再查": "隔多久再查", "秒 · 每秒都查太多，0 = 每次都查 · 每次调用记忆工具前会先对一次": "秒 · 每秒都查太多，0 = 每次都查 · 每次调用记忆工具前会先对一次", "同步日志": "同步日志", "复制": "复制", "已复制：": "已复制：", "端口要是 1~65535 的整数": "端口要是 1~65535 的整数", "对方还没给你任何条目": "对方还没给你任何条目", "还没有同步：先在上面填服务器和 token，点「保存并连接」": "还没有同步：先在上面填服务器和 token，点「保存并连接」", "对面没回话": "对面没回话", "导入中…": "导入中…", "导入会覆盖现在的层定义和 token 权限，确定？\n\n配置里有 ": "导入会覆盖现在的层定义和 token 权限，确定？\n\n配置里有 ", "导入失败：": "导入失败：", "导入完成：层定义 + 插件配置都换了（刷新页面生效）": "导入完成：层定义 + 插件配置都换了（刷新页面生效）", "导出包含：层定义 + 每层目录 + token 权限 + 同步地址/token": "导出包含：层定义 + 每层目录 + token 权限 + 同步地址/token", "导出失败：": "导出失败：", "已删掉 token「": "已删掉 token「", "已导出：层定义 + 每层目录 + token 权限 + 同步地址/token": "已导出：层定义 + 每层目录 + token 权限 + 同步地址/token", "已搬到 ": "已搬到 ", "已改名为「": "已改名为「", "已断开同步 —— 现在是纯本地，已经同步下来的文件都留着": "已断开同步 —— 现在是纯本地，已经同步下来的文件都留着", "已新建 profile「": "已新建 profile「", "已标记删除 —— 点「保存」才真删": "已标记删除 —— 点「保存」才真删", "已选 ": "已选 ", "所有记忆文件都在**同一个主路径**下面，不分散。搬家是**真搬**，不是软链。\n\n": "所有记忆文件都在**同一个主路径**下面，不分散。搬家是**真搬**，不是软链。\n\n", "搬家中…": "搬家中…", "搬迁失败：": "搬迁失败：", "收起关键词": "收起关键词", "改名": "改名", "改名失败：": "改名失败：", "改成什么子路径？（相对主路径，比如 docs、logs/changelog）\n\n现在是：": "改成什么子路径？（相对主路径，比如 docs、logs/changelog）\n\n现在是：", "改成别的子路径（真搬）": "改成别的子路径（真搬）", "断开同步": "断开同步", "断开失败：": "断开失败：", "新名字": "新名字", "新建 token": "新建 token", "新建失败：": "新建失败：", "服务器": "服务器", "权限全由主服务器给，这边只能看不能改；同步是整份覆盖本地对应层级。": "权限全由主服务器给，这边只能看不能改；同步是整份覆盖本地对应层级。", "权限没保存上：": "权限没保存上：", "标记删除这个 token": "标记删除这个 token", "没有这一位": "没有这一位", "清掉服务器和 token，回到纯本地（已经同步下来的文件都留着，不会删）": "清掉服务器和 token，回到纯本地（已经同步下来的文件都留着，不会删）", "清空选择": "清空选择", "点一下复制这个 token": "点一下复制这个 token", "热 ": "热 ", "直接放在主路径根下（文件白名单）": "直接放在主路径根下（文件白名单）", "真的删掉（删完自动重启 mem-serve，立刻失效）": "真的删掉（删完自动重启 mem-serve，立刻失效）", "确定": "确定", "立即同步": "立即同步", "给全部": "给全部", "给这个 profile 改个名字（token 值不变）": "给这个 profile 改个名字（token 值不变）", "给选中的 ": "给选中的 ", "缺的：": "缺的：", "网络分享（生成 token）": "记忆共享（生成 token）", "记忆同步（导入 token）": "记忆同步（导入 token）", "设置：哪个 profile 能读 / 增 / 改 / 删哪些记忆": "设置：哪个 profile 能读 / 增 / 改 / 删哪些记忆", "读不到层目录：": "读不到层目录：", "读不到设置：": "读不到设置：", "读取中…": "读取中…", "跟对方比：": "跟对方比：", "还没有 token，点 ＋ 新建": "还没有 token，点 ＋ 新建", "这个文件不是合法 JSON": "这个文件不是合法 JSON", "远端能读这篇、但不能改 —— 以远端为准，本地改动同步时会被覆盖": "远端能读这篇、但不能改 —— 以远端为准，本地改动同步时会被覆盖", "连上了：": "连上了：", "连不上：": "连不上：", "连接中…": "连接中…", "选一个 token…": "选一个 token…", "选一个 token（每个 token 就是一套权限）": "选一个 token（每个 token 就是一套权限）", "重启 mem-serve 后才对外生效": "重启 mem-serve 后才对外生效", "重启 mem-serve 才生效": "重启 mem-serve 才生效", "（一份，按各层细分路径镜像：": "（一份，按各层细分路径镜像：", "（含 mem.db）": "（含 mem.db）", "（服务器那份另存 ": "（服务器那份另存 ", "（点一下：全部给 / 全部收回）": "（点一下：全部给 / 全部收回）", "（落地 ": "（落地 ", "（部分）": "（部分）", "（默认 ~/.dsh）": "（默认 ~/.dsh）", "）": "）", "，冲突 ": "，冲突 ", "，被拒 ": "，被拒 ", "还有 ": "还有 ", " 个 · 继续输入缩小范围": " 个 · 继续输入缩小范围", "网络分享": "记忆共享", "记忆同步": "记忆同步", "只有本机有这篇（没连远端，也没有任何已发出的 token 覆盖到它）": "只有本机有这篇（没连远端，也没有任何已发出的 token 覆盖到它）", "只读分享：对端只能读这篇、不能改 —— 以对端为准，本地改动同步时会被覆盖": "只读共享：对端只能读这篇、不能改 —— 以对端为准，本地改动同步时会被覆盖", "双向共享：对端也能改这篇 —— 冲突走三方合并，合不掉的进 conflict/": "双向共享：对端也能改这篇 —— 冲突走三方合并，合不掉的进 conflict/", "双向同步：对端也能改这篇 —— 冲突走三方合并，合不掉的进 conflict/": "双向同步：对端也能改这篇 —— 冲突走三方合并，合不掉的进 conflict/", "已导出：层定义（含层级顺序）+ 每层目录 + token 权限 + 同步地址/token": "已导出：层定义（含层级顺序）+ 每层目录 + token 权限 + 同步地址/token", "只读分享：对端只能读这篇、不能改 —— 本机照常可以编辑，改完对方下次同步才收到新内容": "只读共享：对端只能读这篇、不能改 —— 本机照常可以编辑，改完对方下次同步才收到新内容"};
-    const UI_EN = {"\u589e": "C", "\u67e5": "R", "\u6539": "U", "\u5220": "D", "\u589e\uff08\u53ea\u5f80\u91cc\u653e\u65b0\u7684\uff0c\u4e0d\u6539\u4e0d\u5220\uff09": "C \u2014 create new only", "\u67e5\uff08\u80fd\u67e5\u770b\u548c\u641c\u7d22\uff09": "R \u2014 read & search", "\u6539\uff08\u80fd\u6539\u5df2\u6709\u7684\uff09": "U \u2014 update existing", "\u5220\uff08\u80fd\u5220\u9664\uff09": "D \u2014 delete", " / \u5171 ": " / of ", " \u00b7 \u5171 ": " \u00b7 of ", " \u00b7 \u70b9\u4e00\u4e0b\u76f4\u63a5\u5728\u4e0b\u9762\u6253\u5f00": " \u00b7 click to open below", " \u4e2a": "", " \u4e2a tag": " tags", " \u4e2a\u6587\u4ef6": " files", " \u4e2a\u80f6\u56ca": " chips", " \u5b57": " chars", " \u6761": "", " \u6761\uff0c\u53ea\u663e\u793a\u524d ": " shown, first ", " \u6bb5": " chunks", " \u7b5b\u9009": " Filter", "(\u7a7a)": "(empty)", "- `#` \u6807\u9898\u4f1a\u53d8\u6210\u5927\u5b57\n": "- `#` headings become large text\n", "- `**\u7c97\u4f53**`\u3001\u884c\u5185\u4ee3\u7801\u3001\u5217\u8868\u3001\u5f15\u7528\u3001\u4ee3\u7801\u5757\u90fd\u4f1a\u6b63\u5e38\u663e\u793a\n": "- `**bold**`, inline code, lists, quotes and code blocks all render normally\n", "- \u957f\u6587\u6863\u53ef\u4ee5\u76f4\u63a5\u5f80\u4e0b\u6eda\uff0c\u4e0d\u7528\u6324\u5728\u5c0f\u7a97\u91cc": "- Long documents scroll in place \u2014 no cramped box", "DSH\u672c\u4f53": "DSH core", "importance 0~100\uff1a\u8fd9\u6761\u8bb0\u5fc6\u88ab\u68c0\u7d22\u547d\u4e2d\u7684\u6b21\u6570\u6362\u7b97\u6765\u7684\uff08\u6bcf\u6b21 +3\uff0c\u6bcf\u5929 \u00d70.995\uff09": "importance 0\u2013100: derived from how often this memory is retrieved (+3 per hit, \u00d70.995 per day)", "tag \u7b5b\u9009\u2026\uff08\u53ef\u591a\u9009\uff09": "filter by tag\u2026 (multi-select)", "\u2190 \u8fd4\u56de\u7ed3\u679c\u5217\u8868\uff08": "\u2190 back to results (", "\u25cf \u672a\u4fdd\u5b58": "\u25cf unsaved", "\u2713 \u6b63\u5728\u68c0\u7d22": "\u2713 searching", "\u2715 \u6536\u8d77": "\u2715 collapse", "\u2717 \u4e0d\u68c0\u7d22": "\u2717 not searched", "\u2b06\ufe0f \u63d0\u5230\u70ed\u533a": "\u2b06\ufe0f promote to hot", "\u2b07\ufe0f \u63d0\u5230\u51b7\u533a": "\u2b07\ufe0f move to cold", "\u3010\u51b7\u533a\u5f52\u6863\u3011": "[cold archive]", "\u4e0a\u4e0b\u6587": "context", "\u4fdd\u5b58": "Save", "\u4fdd\u5b58\u5931\u8d25": "Save failed", "\u4fdd\u5b58\u5931\u8d25\uff1a": "Save failed: ", "\u4fdd\u5b58\u5c5e\u6027": "Save properties", "\u4fdd\u5b58\u6574\u7bc7": "Save whole file", "\u4fee\u6539": "Modified", "\u4fee\u6539 ": "Modified ", "\u4fee\u6539\u6709\u65f6\u95f4": "modified time set", "\u501f\u9274": "reference", "\u5168\u90e8\u5206\u7c7b": "All categories", "\u5168\u90e8\u5c42": "All layers", "\u5173\u952e\u8bcd": "Keywords", "\u5173\u952e\u8bcd\u7528\u7a7a\u683c\u5206\u9694": "separate keywords with spaces", "\u5173\u95ed": "Close", "\u6536\u8d77\u5de6\u4fa7\u680f": "Collapse sidebar", "\u5c55\u5f00\u5de6\u4fa7\u680f": "Expand sidebar", "\u6309\u4f4f\u5de6\u53f3\u62d6\uff1a\u8c03\u5de6\u680f\u5bbd\u5ea6 \u00b7 \u53cc\u51fb\u6062\u590d\u9ed8\u8ba4": "Drag to resize the sidebar \u00b7 double-click to reset", "\u5199\u4e0b\u65b0\u6761\u76ee\uff0c\u518d\u70b9\u300c\u4fdd\u5b58\u300d": "write a new entry, then click Save", "\u51b7": "cold", "\u672c\u5730": "local", "\u5171\u4eab": "shared", "\u5206\u4eab": "shared", "\u540c\u6b65": "sync", "\u5b58\u653e\u4f4d\u7f6e": "Storage location", "\u6539\u4f4d\u7f6e": "Move", "\u4e0d\u80fd\u642c": "fixed", "\u5bfc\u51fa\u914d\u7f6e": "Export config", "\u5bfc\u5165\u914d\u7f6e": "Import config", "\u53ea\u6709\u672c\u673a\u6709\u8fd9\u7bc7\uff08\u6ca1\u8fde\u8fdc\u7aef\uff0c\u6216\u8fdc\u7aef\u6743\u9650\u6ca1\u8986\u76d6\u5230\u5b83\uff09": "This entry exists only on this machine (no remote configured, or the remote grant does not cover it)", "\u8fdc\u7aef\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4f46\u4e0d\u80fd\u6539 \u2014\u2014 \u4ee5\u8fdc\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u52a8\u540c\u6b65\u65f6\u4f1a\u88ab\u8986\u76d6": "The remote can read this entry but not write it \u2014 the remote always wins; local edits get overwritten on sync", "\u53cc\u5411\u540c\u6b65\uff1a\u4e24\u8fb9\u90fd\u80fd\u6539\uff0c\u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/": "Two-way sync: both sides can edit; merge is three-way and unsolved conflicts land in conflict/", "\u53ea\u8bfb\u6388\u6743\uff1a\u8fd9\u7bc7\u4ee5\u8fdc\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u4e86\u540c\u6b65\u65f6\u4f1a\u88ab\u8fdc\u7aef\u8986\u76d6": "Read-only grant: the remote wins, so local edits get overwritten on sync", "\u51b7\u533a\u8bb0\u5fc6": "Cold memory", "\u51b7\u533a\uff1a\u8d85\u7a97\u53e3\u7684\u65e7\u6d41\u6c34 / \u642c\u8fdb archived/ \u7684\u5f52\u6863\u3002\u5c42\u540d\u4e0d\u53d8\uff0c\u662f\u8def\u5f84\u81ea\u5df1\u7f16\u7801\u4e86\u51b7\u70ed\u3002": "Cold: stream entries past the window, plus anything moved into archived/. Layer names stay the same \u2014 the path alone encodes hot/cold.", "\u5206\u7c7b": "Category", "\u5206\u7c7b ": "Category ", "\u521b\u5efa": "Created", "\u521b\u5efa ": "Created ", "\u521b\u5efa\u6709\u65f6\u95f4": "created time set", "\u5220\u9664": "Delete", "\u5237\u65b0": "Refresh", "\u52a0\u8f7d\u4e2d\u2026": "Loading\u2026", "\u539f\u6587": "Raw", "\u53d6\u6d88": "Cancel", "\u53ea\u770b\u51b7\u533a": "cold only", "\u53ea\u770b\u70ed\u533a": "hot only", "\u547d\u4e2d ": "hits ", "\u5728 Finder \u4e2d\u6253\u5f00\u8fd9\u4e2a\u76ee\u5f55": "Reveal this directory in Finder", "\u5b8c\u6210": "Done", "\u5c42 ": "layer ", "\u5c55\u5f00\u5168\u90e8 ": "expand all ", "\u5c5e\u6027\u4fdd\u5b58\u5931\u8d25": "Failed to save properties", "\u5de6\u6811\u5df2\u540c\u6b65\u53ea\u663e\u793a\u547d\u4e2d\u7684\u6587\u4ef6\uff1b\u70b9\u300c\u5237\u65b0\u300d\u6062\u590d\u521d\u59cb\u6761\u4ef6": "Tree filtered to matching files; click Refresh to reset", "\u5de6\u8fb9\u70b9\u5f00\u4efb\u610f\u4e00\u6761\u8bb0\u5fc6\uff0c\u8fd9\u91cc\u5c31\u80fd\u770b\u5230\u539f\u6587\uff0c**\u9ed8\u8ba4\u6e32\u67d3\u6210\u5e26\u5c42\u7ea7\u7684\u6392\u7248**\u3002\n\n": "Pick any entry on the left and its raw text shows up here, **rendered with structure by default**.\n\n", "\u5df2\u4fdd\u5b58": "Saved", "\u5df2\u4fdd\u5b58\u5e76\u91cd\u65b0\u7d22\u5f15": "Saved and re-indexed", "\u5df2\u4fdd\u5b58\u6574\u7bc7\u5e76\u91cd\u65b0\u7d22\u5f15": "Whole file saved and re-indexed", "\u5df2\u5220\u9664\u8fd9\u4e00\u6761": "Entry deleted", "\u5df2\u590d\u5236\u8def\u5f84": "Path copied", "\u5df2\u8f6c\u533a": "Moved", "\u5df2\u9a8c\u8bc1": "verified", "\u5faa\u73af": "Loop", "\u6062\u590d\u521d\u59cb\u6761\u4ef6\uff1a\u6e05\u7a7a\u641c\u7d22\u4e0e\u7b5b\u9009\u3001\u5c42\u56de\u5230\u300c\u5168\u90e8\u5c42\u300d\u3001\u53ea\u770b\u70ed\u533a": "Reset: clear search and filters, all layers, hot only", "\u60f3\u6539\u5c31\u70b9\u53f3\u4e0a\u89d2\u300c\u7f16\u8f91\u300d\uff1b\u6539\u5b8c\u70b9\u300c\u4fdd\u5b58\u300d\u5199\u56de\u78c1\u76d8\u5e76\u81ea\u52a8\u91cd\u65b0\u7d22\u5f15\u3002\u70b9\u300c\u5220\u9664\u300d\u8981\u5148\u70b9\u4e24\u6b21\u3002\n\n": "Click **Edit** in the top right to change it; **Save** writes back to disk and re-indexes. **Delete** needs two clicks.\n\n", "\u6253\u4e0d\u5f00\u8fd9\u4e00\u6761": "Could not open this entry", "\u6253\u4e0d\u5f00\u8fd9\u4e2a\u6587\u4ef6": "Could not open this file", "\u6253\u5f00": "Open", "\u6280\u672f\u5b57\u6bb5 ": "technical fields ", "\u6280\u80fd": "Skills", "\u6280\u80fd\u8fed\u4ee3\u5386\u53f2\uff08archived/skills/\uff09\u4f4f\u5728\u51b7\u533a\uff0c\u9ed8\u8ba4\u4e0d\u641c\u3002": "Skill iteration history (archived/skills/) lives in cold storage and is not searched by default.", "\u628a\u6574\u4e2a\u6587\u4ef6\u79fb\u56de ~/.dsh/\uff08\u70ed\u533a\uff09\u3002\u51b7\u70ed\u53ea\u7531\u8def\u5f84\u51b3\u5b9a\uff0c\u79fb\u52a8\u5373\u8f6c\u533a\u3002": "Move the whole file back under ~/.dsh/ (hot). Only the path decides hot/cold \u2014 moving is the switch.", "\u628a\u6574\u4e2a\u6587\u4ef6\u79fb\u8fdb ~/.dsh/archived/\uff08\u51b7\u533a\uff09\uff0c\u5b83\u5c31\u4e0d\u4f1a\u518d\u51fa\u73b0\u5728\u9ed8\u8ba4\u68c0\u7d22\u91cc\u3002": "Move the whole file into ~/.dsh/archived/ (cold) and it stops showing up in default search.", "\u628a\u8fd9\u4e00\u6bb5\u53d6\u56de\u539f\u6587\u4ef6\uff0c\u63d2\u56de\u5b83\u539f\u6765\u7684\u4f4d\u7f6e\uff08\u6309\u5b58\u6863\u6807\u8bb0\u91cc\u7684 after\uff09\u3002": "Take this section back into its source file, at its original position (using the after marker).", "\u628a\u8fd9\u4e00\u8282\u526a\u51fa\u6765\u5b58\u8fdb archived/ \u540c\u540d\u6587\u4ef6\uff08\u539f\u6587\u4ef6\u5c11\u4e00\u8282\uff0c\u4e0d\u5220\u5185\u5bb9\uff09\u3002\u9002\u5408\u628a\u8fed\u4ee3\u5386\u53f2\u3001\u65e7\u7248\u672c\u6c89\u5230\u51b7\u533a\u3002": "Cut this section into a same-named file under archived/ (the source keeps everything else). Good for sinking iteration history into cold storage.", "\u641c\u7d22\u8bcd\u548c\u7b5b\u9009\u6761\u4ef6\u90fd\u662f\u7a7a\u7684": "Search and filters are both empty", "\u641c\u8bb0\u5fc6\u2026\uff08\"\u8bcd\" = \u5fc5\u542b\uff09": "search memory\u2026 (\"word\" = must contain)", "\u64cd\u4f5c\u5931\u8d25": "Operation failed", "\u6536\u8d77": "Collapse", "\u6536\u8d77 tag": "collapse tags", "\u6536\u8d77\u7ed3\u679c\u680f\uff08\u7ed3\u679c\u4e0d\u4e22\uff0c\u70b9\u300c\u8fd4\u56de\u7ed3\u679c\u5217\u8868\u300d\u8fd8\u5728\uff09": "Collapse the results bar (results are kept \u2014 use \"back to results\")", "\u6539\u6807\u9898/\u5206\u7c7b/\u5173\u952e\u8bcd/\u7b80\u4ecb": "edit title / category / keywords / description", "\u6587\u4ef6 ": "file ", "\u65b0\u589e\u4e00\u6761": "New entry", "\u65b0\u589e\u6761\u76ee": "New entry", "\u65e0\u547d\u4e2d": "no hits", "\u663e\u793a\u5168\u90e8 ": "show all ", "\u6807\u9898": "Title", "\u6811\u52a0\u8f7d\u5931\u8d25": "Failed to load tree", "\u6838\u5fc3": "Core", "\u684c\u9762": "Desktop", "\u68c0\u7d22": "Search", "\u6b63\u5728\u7528 Chrome \u6253\u5f00\u539f\u6587\u2026": "Opening raw text in Chrome\u2026", "\u6ca1\u6709\u547d\u4e2d\u3002\u6362\u4e2a\u8bf4\u6cd5\uff0c\u6216\u7528\u540c\u4e49\u8bcd/\u82f1\u6587\u540d/\u62a5\u9519\u539f\u6587\u518d\u8bd5\u3002": "No hits. Rephrase it, or try a synonym / English name / the verbatim error text.", "\u6ca1\u6709\u547d\u4e2d\u7684\u6587\u4ef6\uff08\u70b9\u53f3\u4e0a\u300c\u5237\u65b0\u300d\u6062\u590d\u5168\u6811\uff09": "No matching files (click Refresh to restore the tree)", "\u6e05\u7a7a\u7b5b\u9009": "Clear filters", "\u6e32\u67d3\u51fa\u9519\uff1a": "Render error: ", "\u70b9\u300c\u51b7\u533a\u8bb0\u5fc6\u300d\u6309\u94ae\u6216\u5728\u8fd9\u91cc\u52a0 --all \u624d\u4f1a\u8fdb\u7ed3\u679c\u3002": "Click the \"Cold memory\" button, or add --all here, to include it.", "\u70b9\u51fb\u590d\u5236\u5b8c\u6574\u8def\u5f84\n": "click to copy the full path\n", "\u70ed": "hot", "\u70ed\u533a / \u51b7\u533a\u90fd\u5173\u7740 \u2014\u2014 \u5728\u7edf\u8ba1\u6761\u4e0a\u70b9\u5f00\u4e00\u4e2a\u624d\u6709\u4e1c\u897f\u770b": "Both hot and cold are off \u2014 turn one on in the stats bar to see anything", "\u70ed\u533a\u8bb0\u5fc6": "Hot memory", "\u70ed\u533a\uff1a\u8fd1\u671f\u6d41\u6c34 + \u5168\u90e8\u7ed3\u8bba\u5c42\u3002\u9ed8\u8ba4\u68c0\u7d22\u8303\u56f4\u3002": "Hot: recent stream plus every distilled layer. The default search scope.", "\u7247\u6bb5 ": "chunk ", "\u7247\u6bb5\u64cd\u4f5c\u5931\u8d25": "Chunk operation failed", "\u7528 Chrome \u6253\u5f00\u8fd9\u4e00\u8f6e\u7684**\u5b8c\u6574\u539f\u59cb\u5bf9\u8bdd**\uff08\u539f\u6587\uff0c\u672a\u7ecf\u538b\u7f29\uff09": "Open this round's **full raw conversation** in Chrome (uncompressed)", "\u7528\u9ed8\u8ba4\u5e94\u7528\u6253\u5f00\u8fd9\u4e2a\u6587\u4ef6": "Open this file in its default app", "\u786e\u8ba4\u5220\u9664\uff1f": "Delete for sure?", "\u793e\u4ea4": "Social", "\u79fb\u9664": "Remove", "\u7b2c ": "round ", "\u7b80\u4ecb": "Description", "\u7b80\u4ecb\uff1a": "Description: ", "\u7f16\u8f91": "Edit", "\u8349\u7a3f": "draft", "\u8bb0\u5fc6": "Memory", "\u8bb0\u5fc6\u4e0d\u8fdb\u4e0a\u4e0b\u6587\uff0c\u53ea\u88ab\u68c0\u7d22\u3002\u8fd9\u91cc\u662f\u5168\u90e8\u8bb0\u5fc6\u7684\u5168\u8c8c\u2014\u2014\u70b9\u5f00\u5c31\u80fd\u8bfb\uff0c\u4e5f\u80fd\u6539\uff0c\u6539\u5b8c\u7acb\u5373\u751f\u6548\u3002": "Memory never enters the context; it is only searched. This is the whole picture \u2014 open any entry to read or edit it, and changes take effect immediately.", "\u8bcd\\": "word\\", "\u8bf7\u6c42\u5931\u8d25": "Request failed", "\u8bf7\u6c42\u5931\u8d25\uff1a": "Request failed: ", "\u8bfb\u4e0d\u5230\u7d22\u5f15\uff08Host \u8def\u7531\u6ca1\u8d77\u6765\uff1f\uff09": "Cannot read the index (is the host route up?)", "\u8d85\u7a97\u53e3\u7684\u65e7\u6d41\u6c34 + \u642c\u8fdb archived/ \u7684\u5f52\u6863\uff08\u5c42\u540d\u4e0d\u53d8\uff0c\u8def\u5f84\u81ea\u5df1\u7f16\u7801\u51b7\u70ed\uff09\u3002\u9ed8\u8ba4\u4e0d\u9009\uff0c\u70b9\u5f00\u5c31\u91cd\u641c": "Stream entries past the window plus anything in archived/ (layer names unchanged \u2014 the path encodes hot/cold). Off by default; turning it on re-searches.", "\u8f6c\u533a\u5931\u8d25": "Move failed", "\u8fd1\u671f\u6d41\u6c34 + \u5168\u90e8\u7ed3\u8bba\u5c42\u3002\u9ed8\u8ba4\u9009\u4e2d": "Recent stream plus every distilled layer. On by default.", "\u8fd8\u539f": "Restore", "\u8fd9\u4e2a\u5c42\u6ca1\u52fe\u9009\uff08\u5728\u300c\u7b5b\u9009 \u2192 \u5168\u90e8\u5c42\u300d\u91cc\u52fe\u4e0a\uff09": "This layer is not selected (tick it under Filter \u2192 All layers)", "\u91cd\u8981": "Importance", "\u91cd\u8981 ": "imp ", "\u91cd\u8981\u6027\u4e0a\u9650\uff080~100\uff09": "importance upper bound (0\u2013100)", "\u91cd\u8981\u6027\u4e0b\u9650\uff080~100\uff09\u00b7 \u226585 \u6838\u5fc3 \u00b7 65~84 \u5df2\u9a8c\u8bc1 \u00b7 <65 \u8349\u7a3f": "importance lower bound (0\u2013100) \u00b7 \u226585 core \u00b7 65\u201384 verified \u00b7 <65 draft", "\u9884\u89c8": "Preview", "\u9ad8\u7ea7\u641c\u7d22\uff1a\u5c42 / \u5206\u7c7b / \u91cd\u8981 / tag / \u521b\u5efa\u00b7\u4fee\u6539\u65f6\u95f4": "Advanced: layer / category / importance / tag / created\u00b7modified time", "\uff08\u5171 ": "(", "\uff08\u70b9\u540d\u5b57\u770b\u6574\u7bc7\uff0c\u70b9\u4e09\u89d2\u5c55\u5f00\uff09": "(click a name for the whole file, click the triangle to expand)", "\ud83d\udca1 \u51b7\u533a\u8fd8\u6709 ": "\ud83d\udca1 cold also has ", "\ud83d\udce4 \u6062\u590d\u56de\u539f\u4f4d": "\ud83d\udce4 restore to original position", "\ud83d\udce6 \u5b58\u6863\u8fd9\u4e00\u8282": "\ud83d\udce6 archive this section", "": "", "\n\n\u7a0b\u5e8f\uff08bin/ projects/ telegram/\uff09\u4e0d\u52a8\u3002": "\n\nPrograms (bin/ projects/ telegram/) stay put.", "\n\u5171 ": "\ntotal ", " \u00b7 \u51b7 ": " \u00b7 cold ", " \u4e2a\u6587\u4ef6 \u00b7 ": " files \u00b7 ", " \u4efd .conflict- \u526f\u672c\uff0c\u672c\u5730\u8fd9\u7a3f\u6ca1\u52a8\uff09": " .conflict copies; this local draft untouched)", " \u5c42": " layer", " \u6761\u8def\u5f84\uff1a": " paths: ", " \u6bb5\uff0c\u53ea\u663e\u793a\u524d ": " segments, first ", " \u7bc7": " entries", " \u7bc7\u4e00\u6837 \u00b7 ": " identical \u00b7 ", " \u7bc7\u4f60\u8fd9\u8fb9\u591a\u51fa\u6765": " only on this side", " \u7bc7\u4f60\u8fd9\u91cc\u6ca1\u6709 \u00b7 ": " missing here \u00b7 ", " \u7bc7\u5185\u5bb9\u4e0d\u540c \u00b7 ": " differ \u00b7 ", " \u884c": " rows", " \u884c\uff08shift \u70b9\u4e00\u884c\u53ef\u6574\u6bb5\u9009\uff1bshift \u70b9\u65b9\u6846 = \u6574\u6bb5\u6253\u8fd9\u4e00\u4f4d\uff09": " rows (shift-click a row selects the whole block; shift-click a box sets the whole block)", "- `rules` \u8ddf\u7740 `AGENTS.md`\u3001`skills` \u8ddf\u7740\u6280\u80fd\u76ee\u5f55\uff0c\u8fd9\u4e24\u5c42\u4e0d\u80fd\u6539": "- `rules` follows `AGENTS.md`, `skills` follows the skills directory \u2014 these two cannot move", "- \u4e3b\u8def\u5f84\u53ea\u6709\u4e00\u4efd\uff0c\u53ef\u4ee5\u6307\u5230 `.dsh` \u4e4b\u5916\uff1b\u6539\u5b83\u4f1a\u8fde `mem.db` \u4e00\u8d77\u6574\u4f53\u642c\n": "- There is one main path and it may point outside `.dsh`; changing it moves `mem.db` along\n", "- \u51b7\u533a\u662f\u70ed\u533a\u7ed3\u6784\u7684\u955c\u50cf\uff1a`docs` \u2194 `archived/docs`\u3001`logs/changelog` \u2194 `archived/logs/changelog`\n": "- Cold mirrors the hot layout: `docs` \u2194 `archived/docs`, `logs/changelog` \u2194 `archived/logs/changelog`\n", "- \u7ec6\u5206\u8def\u5f84\u4e00\u5f8b\u76f8\u5bf9\u4e3b\u8def\u5f84\uff08\u5199 `docs`\uff0c\u4e0d\u662f `/home/\u2026/docs`\uff09\n": "- Sub-paths are always relative to the main path (`docs`, not `/home/\u2026/docs`)\n", "mem-serve \u5df2\u81ea\u52a8\u91cd\u542f\uff0c\u5bf9\u65b9\u7acb\u523b\u8fde\u4e0d\u4e0a": "mem-serve restarted \u2014 the peer loses access immediately", "mem-serve \u5df2\u81ea\u52a8\u91cd\u542f\uff0c\u7acb\u5373\u53ef\u7528": "mem-serve restarted \u2014 live immediately", "token \u5df2\u590d\u5236": "token copied", "\u2190 \u8fd4\u56de": "\u2190 back", "\u26a0\ufe0f \u642c\u5b8c\u5bf9\u4e0d\u4e0a\uff1a": "\u26a0\ufe0f mismatch after the move: ", "\u3002\u6743\u9650\u89c1\u4e0b\uff08\u53ea\u6709\u5bf9\u65b9\u80fd\u6539\uff09": ". Permissions below (only the peer can change them)", "\u300d": "\u201d", "\u300d\u2014\u2014 ": "\u201d \u2014 ", "\u4e0d\u540c\u7684\uff1a": "differ: ", "\u4e0d\u662f\u672c\u63d2\u4ef6\u5bfc\u51fa\u7684\u914d\u7f6e\uff08\u7f3a kind\uff09": "not an export from this plugin (missing kind)", "\u4e3b\u670d\u52a1\u5668\u7ed9\u4f60\u7684 token": "the token the main server gave you", "\u4e3b\u8def\u5f84": "Main path", "\u4e3b\u8def\u5f84\u6539\u6210\u54ea\uff1f\uff08\u7edd\u5bf9\u8def\u5f84\uff0c\u7559\u7a7a = ~/.dsh\uff09\n\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u4f1a\u6574\u4f53\u642c\u8fc7\u53bb\uff08\u5305\u62ec mem.db\uff09\n\n\u73b0\u5728\u662f\uff1a": "New main path? (absolute, blank = ~/.dsh)\nEvery memory file moves over (mem.db included)\n\nCurrently: ", "\u4e3b\u8def\u5f84\u8981\u7ed9\u7edd\u5bf9\u8def\u5f84\uff08\u6216\u7559\u7a7a = ~/.dsh\uff09": "Main path must be absolute (or blank = ~/.dsh)", "\u4f1a\u628a\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u6574\u4f53\u642c\u5230\uff1a\n": "All memory files will move to:\n", "\u4f1a\u771f\u7684\u628a\u6574\u4e2a\u51b7\u533a\u642c\u8fc7\u53bb\uff08\u4e0d\u662f\u8f6f\u94fe\uff09\uff1a\n": "The whole cold zone will really move (not a symlink):\n", "\u4f1a\u771f\u7684\u628a\u6587\u4ef6\u642c\u8fc7\u53bb\uff08\u4e0d\u662f\u8f6f\u94fe\uff09\uff1a\n": "Files will really move (not a symlink):\n", "\u4fdd\u5b58\u5e76\u8fde\u63a5": "Save & connect", "\u5148\u300c\u4fdd\u5b58\u5e76\u8fde\u63a5\u300d\u62ff\u5230\u6743\u9650\u518d\u540c\u6b65": "Save & connect first to get permissions before syncing", "\u5148\u586b\u670d\u52a1\u5668\u7f51\u5740\u548c token": "Fill in the server URL and token first", "\u5168\u9009": "Select all", "\u5199\u843d\u70b9 ": "Writes to ", "\u51b7\u533a": "Cold zone", "\u51b7\u533a\u7edf\u4e00\u653e\u5728\u54ea\u4e2a\u5b50\u8def\u5f84\uff1f\uff08\u76f8\u5bf9\u4e3b\u8def\u5f84\uff0c\u9ed8\u8ba4 archived\uff09\n\n\u73b0\u5728\u662f\uff1a": "Cold zone sub-path? (relative to the main path, default archived)\n\nCurrently: ", "\u5220\u9664\u5931\u8d25\uff1a": "Delete failed: ", "\u53ea\u80fd\u5199\u76f8\u5bf9\u4e3b\u8def\u5f84\u7684\u5b50\u8def\u5f84\uff0c\u4e0d\u662f\u7edd\u5bf9\u8def\u5f84": "Must be a sub-path relative to the main path, not absolute", "\u540c\u6b65\u5931\u8d25": "Sync failed", "\u540c\u6b65\u5931\u8d25\uff1a": "Sync failed: ", "\u540c\u6b65\u5b8c\u6210\uff1a\u62c9\u56de ": "Sync done: pulled ", "\u56fa\u5b9a": "fixed", "\u590d\u5236\u5931\u8d25\uff0c\u624b\u52a8\u9009\u4e2d\u590d\u5236\uff1a": "Copy failed \u2014 select and copy manually: ", "\u5b50\u8def\u5f84\u4e0d\u80fd\u7559\u7a7a": "Sub-path cannot be empty", "\u5bf9\u65b9\u7ed9\u4f60\uff1a": "The peer gives you: ", "\u4e0a\u6b21\u5171\u4eab": "Last shared", "\u8fd8\u6ca1\u6709\u4eba\u540c\u6b65\u8fc7": "Nobody has synced yet", "\u5bf9\u65b9\u586b": "Peer fills", "\u672c\u673a\u7aef\u53e3": "Local port", "\u4fdd\u5b58\u7aef\u53e3": "Save port", "\u6539\u5b8c mem-serve \u4f1a\u91cd\u542f\uff0c\u5bf9\u65b9\u8981\u62ff\u65b0\u7aef\u53e3\u91cd\u8fde": "mem-serve restarts; the peer must reconnect on the new port", "\u5171\u4eab\u65e5\u5fd7": "Share log", "\u4e0a\u6b21\u540c\u6b65": "Last synced", "\u8fd8\u6ca1\u540c\u6b65\u8fc7": "Not synced yet", "\u9694\u591a\u4e45\u518d\u67e5": "Recheck every", "\u79d2 \u00b7 \u6bcf\u79d2\u90fd\u67e5\u592a\u591a\uff0c0 = \u6bcf\u6b21\u90fd\u67e5 \u00b7 \u6bcf\u6b21\u8c03\u7528\u8bb0\u5fc6\u5de5\u5177\u524d\u4f1a\u5148\u5bf9\u4e00\u6b21": "sec \u00b7 0 = every call \u00b7 memory tools sync first before they run", "\u540c\u6b65\u65e5\u5fd7": "Sync log", "\u590d\u5236": "Copy", "\u5df2\u590d\u5236\uff1a": "Copied: ", "\u7aef\u53e3\u8981\u662f 1~65535 \u7684\u6574\u6570": "Port must be an integer 1~65535", "\u5bf9\u65b9\u8fd8\u6ca1\u7ed9\u4f60\u4efb\u4f55\u6761\u76ee": "The peer has not shared anything with you yet", "\u8fd8\u6ca1\u6709\u540c\u6b65\uff1a\u5148\u5728\u4e0a\u9762\u586b\u670d\u52a1\u5668\u548c token\uff0c\u70b9\u300c\u4fdd\u5b58\u5e76\u8fde\u63a5\u300d": "Not syncing yet: fill in the server and token above, then click Save and connect", "\u5bf9\u9762\u6ca1\u56de\u8bdd": "No reply from the peer", "\u5bfc\u5165\u4e2d\u2026": "Importing\u2026", "\u5bfc\u5165\u4f1a\u8986\u76d6\u73b0\u5728\u7684\u5c42\u5b9a\u4e49\u548c token \u6743\u9650\uff0c\u786e\u5b9a\uff1f\n\n\u914d\u7f6e\u91cc\u6709 ": "Import overwrites the current layers and token permissions. Sure?\n\nThe config has ", "\u5bfc\u5165\u5931\u8d25\uff1a": "Import failed: ", "\u5bfc\u5165\u5b8c\u6210\uff1a\u5c42\u5b9a\u4e49 + \u63d2\u4ef6\u914d\u7f6e\u90fd\u6362\u4e86\uff08\u5237\u65b0\u9875\u9762\u751f\u6548\uff09": "Import done: layers and plugin config replaced (refresh to apply)", "\u5bfc\u51fa\u5305\u542b\uff1a\u5c42\u5b9a\u4e49 + \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token": "Export contains: layers + per-layer dirs + token permissions + sync URL/token", "\u5bfc\u51fa\u5931\u8d25\uff1a": "Export failed: ", "\u5df2\u5220\u6389 token\u300c": "Token deleted \u201c", "\u5df2\u5bfc\u51fa\uff1a\u5c42\u5b9a\u4e49 + \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token": "Exported: layers + per-layer dirs + token permissions + sync URL/token", "\u5df2\u642c\u5230 ": "Moved to ", "\u5df2\u6539\u540d\u4e3a\u300c": "Renamed to \u201c", "\u5df2\u65ad\u5f00\u540c\u6b65 \u2014\u2014 \u73b0\u5728\u662f\u7eaf\u672c\u5730\uff0c\u5df2\u7ecf\u540c\u6b65\u4e0b\u6765\u7684\u6587\u4ef6\u90fd\u7559\u7740": "Sync disconnected \u2014 local only now, already-synced files are kept", "\u5df2\u65b0\u5efa profile\u300c": "Profile created \u201c", "\u5df2\u6807\u8bb0\u5220\u9664 \u2014\u2014 \u70b9\u300c\u4fdd\u5b58\u300d\u624d\u771f\u5220": "Marked for deletion \u2014 press Save to really delete", "\u5df2\u9009 ": "Selected ", "\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u90fd\u5728**\u540c\u4e00\u4e2a\u4e3b\u8def\u5f84**\u4e0b\u9762\uff0c\u4e0d\u5206\u6563\u3002\u642c\u5bb6\u662f**\u771f\u642c**\uff0c\u4e0d\u662f\u8f6f\u94fe\u3002\n\n": "Every memory file lives under **one main path**, never scattered. Moving is a **real move**, not a symlink.\n\n", "\u642c\u5bb6\u4e2d\u2026": "Moving\u2026", "\u642c\u8fc1\u5931\u8d25\uff1a": "Move failed: ", "\u6536\u8d77\u5173\u952e\u8bcd": "collapse keywords", "\u6539\u540d": "Rename", "\u6539\u540d\u5931\u8d25\uff1a": "Rename failed: ", "\u6539\u6210\u4ec0\u4e48\u5b50\u8def\u5f84\uff1f\uff08\u76f8\u5bf9\u4e3b\u8def\u5f84\uff0c\u6bd4\u5982 docs\u3001logs/changelog\uff09\n\n\u73b0\u5728\u662f\uff1a": "New sub-path? (relative to the main path, e.g. docs, logs/changelog)\n\nCurrently: ", "\u6539\u6210\u522b\u7684\u5b50\u8def\u5f84\uff08\u771f\u642c\uff09": "change to another sub-path (real move)", "\u65ad\u5f00\u540c\u6b65": "Disconnect sync", "\u65ad\u5f00\u5931\u8d25\uff1a": "Disconnect failed: ", "\u65b0\u540d\u5b57": "New name", "\u65b0\u5efa token": "New token", "\u65b0\u5efa\u5931\u8d25\uff1a": "Create failed: ", "\u670d\u52a1\u5668": "Server", "\u6743\u9650\u5168\u7531\u4e3b\u670d\u52a1\u5668\u7ed9\uff0c\u8fd9\u8fb9\u53ea\u80fd\u770b\u4e0d\u80fd\u6539\uff1b\u540c\u6b65\u662f\u6574\u4efd\u8986\u76d6\u672c\u5730\u5bf9\u5e94\u5c42\u7ea7\u3002": "Permissions come from the main server; this side can only read. Sync overwrites the matching local layer wholesale.", "\u6743\u9650\u6ca1\u4fdd\u5b58\u4e0a\uff1a": "Permissions not saved: ", "\u6807\u8bb0\u5220\u9664\u8fd9\u4e2a token": "Mark this token for deletion", "\u6ca1\u6709\u8fd9\u4e00\u4f4d": "no such bit", "\u6e05\u6389\u670d\u52a1\u5668\u548c token\uff0c\u56de\u5230\u7eaf\u672c\u5730\uff08\u5df2\u7ecf\u540c\u6b65\u4e0b\u6765\u7684\u6587\u4ef6\u90fd\u7559\u7740\uff0c\u4e0d\u4f1a\u5220\uff09": "Clear the server and token, back to local-only (already-synced files are kept)", "\u6e05\u7a7a\u9009\u62e9": "Clear selection", "\u70b9\u4e00\u4e0b\u590d\u5236\u8fd9\u4e2a token": "click to copy this token", "\u70ed ": "hot ", "\u76f4\u63a5\u653e\u5728\u4e3b\u8def\u5f84\u6839\u4e0b\uff08\u6587\u4ef6\u767d\u540d\u5355\uff09": "placed right under the main path (file whitelist)", "\u771f\u7684\u5220\u6389\uff08\u5220\u5b8c\u81ea\u52a8\u91cd\u542f mem-serve\uff0c\u7acb\u523b\u5931\u6548\uff09": "really delete (mem-serve restarts and it dies at once)", "\u786e\u5b9a": "OK", "\u7acb\u5373\u540c\u6b65": "Sync now", "\u7ed9\u5168\u90e8": "grant all", "\u7ed9\u8fd9\u4e2a profile \u6539\u4e2a\u540d\u5b57\uff08token \u503c\u4e0d\u53d8\uff09": "rename this profile (token value unchanged)", "\u7ed9\u9009\u4e2d\u7684 ": "for the selected ", "\u7f3a\u7684\uff1a": "missing: ", "\u7f51\u7edc\u5206\u4eab\uff08\u751f\u6210 token\uff09": "Memory share (make token)", "\u8bb0\u5fc6\u540c\u6b65\uff08\u5bfc\u5165 token\uff09": "Memory sync (import token)", "\u8bbe\u7f6e\uff1a\u54ea\u4e2a profile \u80fd\u8bfb / \u589e / \u6539 / \u5220\u54ea\u4e9b\u8bb0\u5fc6": "Settings: which profile may read / create / update / delete which memories", "\u8bfb\u4e0d\u5230\u5c42\u76ee\u5f55\uff1a": "Cannot read layer dirs: ", "\u8bfb\u4e0d\u5230\u8bbe\u7f6e\uff1a": "Cannot read settings: ", "\u8bfb\u53d6\u4e2d\u2026": "Reading\u2026", "\u8ddf\u5bf9\u65b9\u6bd4\uff1a": "vs the peer: ", "\u8fd8\u6ca1\u6709 token\uff0c\u70b9 \uff0b \u65b0\u5efa": "No token yet \u2014 click \uff0b to create one", "\u8fd9\u4e2a\u6587\u4ef6\u4e0d\u662f\u5408\u6cd5 JSON": "This file is not valid JSON", "\u8fde\u4e0a\u4e86\uff1a": "Connected: ", "\u8fde\u4e0d\u4e0a\uff1a": "Cannot connect: ", "\u8fde\u63a5\u4e2d\u2026": "Connecting\u2026", "\u9009\u4e00\u4e2a token\u2026": "pick a token\u2026", "\u9009\u4e00\u4e2a token\uff08\u6bcf\u4e2a token \u5c31\u662f\u4e00\u5957\u6743\u9650\uff09": "pick a token (each token is one permission set)", "\u91cd\u542f mem-serve \u540e\u624d\u5bf9\u5916\u751f\u6548": "takes effect for peers after mem-serve restarts", "\u91cd\u542f mem-serve \u624d\u751f\u6548": "takes effect after mem-serve restarts", "\uff08\u4e00\u4efd\uff0c\u6309\u5404\u5c42\u7ec6\u5206\u8def\u5f84\u955c\u50cf\uff1a": "(one copy, mirroring each layer's sub-path: ", "\uff08\u542b mem.db\uff09": "(mem.db included)", "\uff08\u670d\u52a1\u5668\u90a3\u4efd\u53e6\u5b58 ": "(the server copy saved at ", "\uff08\u70b9\u4e00\u4e0b\uff1a\u5168\u90e8\u7ed9 / \u5168\u90e8\u6536\u56de\uff09": "(click: grant all / revoke all)", "\uff08\u843d\u5730 ": "(lands at ", "\uff08\u90e8\u5206\uff09": "(partial)", "\uff08\u9ed8\u8ba4 ~/.dsh\uff09": "(default ~/.dsh)", "\uff09": ")", "\uff0c\u51b2\u7a81 ": ", conflicts ", "\uff0c\u88ab\u62d2 ": ", rejected ", "\u8fd8\u6709 ": "and ", " \u4e2a \u00b7 \u7ee7\u7eed\u8f93\u5165\u7f29\u5c0f\u8303\u56f4": " more \u00b7 keep typing to narrow", "\u7f51\u7edc\u5206\u4eab": "Memory share", "\u8bb0\u5fc6\u540c\u6b65": "Memory sync", "\u53ea\u6709\u672c\u673a\u6709\u8fd9\u7bc7\uff08\u6ca1\u8fde\u8fdc\u7aef\uff0c\u4e5f\u6ca1\u6709\u4efb\u4f55\u5df2\u53d1\u51fa\u7684 token \u8986\u76d6\u5230\u5b83\uff09": "Only this machine has it (no remote, and no issued token covers it)", "\u53ea\u8bfb\u5206\u4eab\uff1a\u5bf9\u7aef\u53ea\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4e0d\u80fd\u6539 \u2014\u2014 \u4ee5\u5bf9\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u52a8\u540c\u6b65\u65f6\u4f1a\u88ab\u8986\u76d6": "Read-only share: the peer can only read it, so the peer wins and local edits get overwritten on sync", "\u53cc\u5411\u5171\u4eab\uff1a\u5bf9\u7aef\u4e5f\u80fd\u6539\u8fd9\u7bc7 \u2014\u2014 \u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/": "Two-way share: the peer can edit this too \u2014 conflicts merge three-way and unsolved ones land in conflict/", "\u53cc\u5411\u540c\u6b65\uff1a\u5bf9\u7aef\u4e5f\u80fd\u6539\u8fd9\u7bc7 \u2014\u2014 \u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/": "Two-way sync: the peer can edit this too \u2014 conflicts merge three-way and unsolved ones land in conflict/", "\u5df2\u5bfc\u51fa\uff1a\u5c42\u5b9a\u4e49\uff08\u542b\u5c42\u7ea7\u987a\u5e8f\uff09+ \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token": "Exported: layer definitions (including layer order) + per-layer paths + token permissions + sync URL/token", "\u53ea\u8bfb\u5206\u4eab\uff1a\u5bf9\u7aef\u53ea\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4e0d\u80fd\u6539 \u2014\u2014 \u672c\u673a\u7167\u5e38\u53ef\u4ee5\u7f16\u8f91\uff0c\u6539\u5b8c\u5bf9\u65b9\u4e0b\u6b21\u540c\u6b65\u624d\u6536\u5230\u65b0\u5185\u5bb9": "Read-only share: the other side can only read this file \u2014 you can still edit it here; they get the new content on their next sync", "\u53ea\u8bfb\u540c\u6b65\uff1a\u8fd9\u7bc7\u4ece\u4e3b\u670d\u52a1\u5668\u540c\u6b65\u4e0b\u6765\uff0c\u672c\u5730\u53ea\u80fd\u8bfb": "Read-only sync: this file came from the master server and is read-only here"};
+    const UI_ZH = {"\u589e": "\u589e", "\u67e5": "\u67e5", "\u6539": "\u6539", "\u5220": "\u5220", "\u589e\uff08\u53ea\u5f80\u91cc\u653e\u65b0\u7684\uff0c\u4e0d\u6539\u4e0d\u5220\uff09": "\u589e\uff08\u53ea\u5f80\u91cc\u653e\u65b0\u7684\uff0c\u4e0d\u6539\u4e0d\u5220\uff09", "\u67e5\uff08\u80fd\u67e5\u770b\u548c\u641c\u7d22\uff09": "\u67e5\uff08\u80fd\u67e5\u770b\u548c\u641c\u7d22\uff09", "\u6539\uff08\u80fd\u6539\u5df2\u6709\u7684\uff09": "\u6539\uff08\u80fd\u6539\u5df2\u6709\u7684\uff09", "\u5220\uff08\u80fd\u5220\u9664\uff09": "\u5220\uff08\u80fd\u5220\u9664\uff09", " / \u5171 ": " / \u5171 ", " \u00b7 \u5171 ": " \u00b7 \u5171 ", " \u00b7 \u70b9\u4e00\u4e0b\u76f4\u63a5\u5728\u4e0b\u9762\u6253\u5f00": " \u00b7 \u70b9\u4e00\u4e0b\u76f4\u63a5\u5728\u4e0b\u9762\u6253\u5f00", " \u4e2a": " \u4e2a", " \u4e2a tag": " \u4e2a tag", " \u4e2a\u6587\u4ef6": " \u4e2a\u6587\u4ef6", " \u4e2a\u80f6\u56ca": " \u4e2a\u80f6\u56ca", " \u5b57": " \u5b57", " \u6761": " \u6761", " \u6761\uff0c\u53ea\u663e\u793a\u524d ": " \u6761\uff0c\u53ea\u663e\u793a\u524d ", " \u6bb5": " \u6bb5", " \u7b5b\u9009": " \u7b5b\u9009", "(\u7a7a)": "(\u7a7a)", "- `#` \u6807\u9898\u4f1a\u53d8\u6210\u5927\u5b57\n": "- `#` \u6807\u9898\u4f1a\u53d8\u6210\u5927\u5b57\n", "- `**\u7c97\u4f53**`\u3001\u884c\u5185\u4ee3\u7801\u3001\u5217\u8868\u3001\u5f15\u7528\u3001\u4ee3\u7801\u5757\u90fd\u4f1a\u6b63\u5e38\u663e\u793a\n": "- `**\u7c97\u4f53**`\u3001\u884c\u5185\u4ee3\u7801\u3001\u5217\u8868\u3001\u5f15\u7528\u3001\u4ee3\u7801\u5757\u90fd\u4f1a\u6b63\u5e38\u663e\u793a\n", "- \u957f\u6587\u6863\u53ef\u4ee5\u76f4\u63a5\u5f80\u4e0b\u6eda\uff0c\u4e0d\u7528\u6324\u5728\u5c0f\u7a97\u91cc": "- \u957f\u6587\u6863\u53ef\u4ee5\u76f4\u63a5\u5f80\u4e0b\u6eda\uff0c\u4e0d\u7528\u6324\u5728\u5c0f\u7a97\u91cc", "DSH\u672c\u4f53": "DSH\u672c\u4f53", "importance 0~100\uff1a\u8fd9\u6761\u8bb0\u5fc6\u88ab\u68c0\u7d22\u547d\u4e2d\u7684\u6b21\u6570\u6362\u7b97\u6765\u7684\uff08\u6bcf\u6b21 +3\uff0c\u6bcf\u5929 \u00d70.995\uff09": "importance 0~100\uff1a\u8fd9\u6761\u8bb0\u5fc6\u88ab\u68c0\u7d22\u547d\u4e2d\u7684\u6b21\u6570\u6362\u7b97\u6765\u7684\uff08\u6bcf\u6b21 +3\uff0c\u6bcf\u5929 \u00d70.995\uff09", "tag \u7b5b\u9009\u2026\uff08\u53ef\u591a\u9009\uff09": "tag \u7b5b\u9009\u2026\uff08\u53ef\u591a\u9009\uff09", "\u2190 \u8fd4\u56de\u7ed3\u679c\u5217\u8868\uff08": "\u2190 \u8fd4\u56de\u7ed3\u679c\u5217\u8868\uff08", "\u25cf \u672a\u4fdd\u5b58": "\u25cf \u672a\u4fdd\u5b58", "\u2713 \u6b63\u5728\u68c0\u7d22": "\u2713 \u6b63\u5728\u68c0\u7d22", "\u2715 \u6536\u8d77": "\u2715 \u6536\u8d77", "\u2717 \u4e0d\u68c0\u7d22": "\u2717 \u4e0d\u68c0\u7d22", "\u2b06\ufe0f \u63d0\u5230\u70ed\u533a": "\u2b06\ufe0f \u63d0\u5230\u70ed\u533a", "\u2b07\ufe0f \u63d0\u5230\u51b7\u533a": "\u2b07\ufe0f \u63d0\u5230\u51b7\u533a", "\u3010\u51b7\u533a\u5f52\u6863\u3011": "\u3010\u51b7\u533a\u5f52\u6863\u3011", "\u4e0a\u4e0b\u6587": "\u4e0a\u4e0b\u6587", "\u4fdd\u5b58": "\u4fdd\u5b58", "\u4fdd\u5b58\u5931\u8d25": "\u4fdd\u5b58\u5931\u8d25", "\u4fdd\u5b58\u5931\u8d25\uff1a": "\u4fdd\u5b58\u5931\u8d25\uff1a", "\u4fdd\u5b58\u5c5e\u6027": "\u4fdd\u5b58\u5c5e\u6027", "\u4fdd\u5b58\u6574\u7bc7": "\u4fdd\u5b58\u6574\u7bc7", "\u4fee\u6539": "\u4fee\u6539", "\u4fee\u6539 ": "\u4fee\u6539 ", "\u4fee\u6539\u6709\u65f6\u95f4": "\u4fee\u6539\u6709\u65f6\u95f4", "\u501f\u9274": "\u501f\u9274", "\u5168\u90e8\u5206\u7c7b": "\u5168\u90e8\u5206\u7c7b", "\u5168\u90e8\u5c42": "\u5168\u90e8\u5c42", "\u5173\u952e\u8bcd": "\u5173\u952e\u8bcd", "\u5173\u952e\u8bcd\u7528\u7a7a\u683c\u5206\u9694": "\u5173\u952e\u8bcd\u7528\u7a7a\u683c\u5206\u9694", "\u5173\u95ed": "\u5173\u95ed", "\u6536\u8d77\u5de6\u4fa7\u680f": "\u6536\u8d77\u5de6\u4fa7\u680f", "\u5c55\u5f00\u5de6\u4fa7\u680f": "\u5c55\u5f00\u5de6\u4fa7\u680f", "\u6309\u4f4f\u5de6\u53f3\u62d6\uff1a\u8c03\u5de6\u680f\u5bbd\u5ea6 \u00b7 \u53cc\u51fb\u6062\u590d\u9ed8\u8ba4": "\u6309\u4f4f\u5de6\u53f3\u62d6\uff1a\u8c03\u5de6\u680f\u5bbd\u5ea6 \u00b7 \u53cc\u51fb\u6062\u590d\u9ed8\u8ba4", "\u5b58\u653e\u4f4d\u7f6e": "\u5b58\u653e\u4f4d\u7f6e", "\u5bfc\u51fa\u914d\u7f6e": "\u5bfc\u51fa\u914d\u7f6e", "\u5bfc\u5165\u914d\u7f6e": "\u5bfc\u5165\u914d\u7f6e", "\u5199\u4e0b\u65b0\u6761\u76ee\uff0c\u518d\u70b9\u300c\u4fdd\u5b58\u300d": "\u5199\u4e0b\u65b0\u6761\u76ee\uff0c\u518d\u70b9\u300c\u4fdd\u5b58\u300d", "\u51b7": "\u51b7", "\u51b7\u533a\u8bb0\u5fc6": "\u51b7\u533a\u8bb0\u5fc6", "\u672c\u5730": "\u672c\u5730", "\u5206\u4eab": "\u5171\u4eab", "\u5171\u4eab": "\u5171\u4eab", "\u540c\u6b65": "\u540c\u6b65", "\u51b7\u533a\uff1a\u8d85\u7a97\u53e3\u7684\u65e7\u6d41\u6c34 / \u642c\u8fdb archived/ \u7684\u5f52\u6863\u3002\u5c42\u540d\u4e0d\u53d8\uff0c\u662f\u8def\u5f84\u81ea\u5df1\u7f16\u7801\u4e86\u51b7\u70ed\u3002": "\u51b7\u533a\uff1a\u8d85\u7a97\u53e3\u7684\u65e7\u6d41\u6c34 / \u642c\u8fdb archived/ \u7684\u5f52\u6863\u3002\u5c42\u540d\u4e0d\u53d8\uff0c\u662f\u8def\u5f84\u81ea\u5df1\u7f16\u7801\u4e86\u51b7\u70ed\u3002", "\u5206\u7c7b": "\u5206\u7c7b", "\u5206\u7c7b ": "\u5206\u7c7b ", "\u521b\u5efa": "\u521b\u5efa", "\u521b\u5efa ": "\u521b\u5efa ", "\u521b\u5efa\u6709\u65f6\u95f4": "\u521b\u5efa\u6709\u65f6\u95f4", "\u5220\u9664": "\u5220\u9664", "\u5237\u65b0": "\u5237\u65b0", "\u52a0\u8f7d\u4e2d\u2026": "\u52a0\u8f7d\u4e2d\u2026", "\u539f\u6587": "\u539f\u6587", "\u53d6\u6d88": "\u53d6\u6d88", "\u53ea\u770b\u51b7\u533a": "\u53ea\u770b\u51b7\u533a", "\u53ea\u770b\u70ed\u533a": "\u53ea\u770b\u70ed\u533a", "\u547d\u4e2d ": "\u547d\u4e2d ", "\u5728 Finder \u4e2d\u6253\u5f00\u8fd9\u4e2a\u76ee\u5f55": "\u5728 Finder \u4e2d\u6253\u5f00\u8fd9\u4e2a\u76ee\u5f55", "\u5b8c\u6210": "\u5b8c\u6210", "\u5c42 ": "\u5c42 ", "\u5c55\u5f00\u5168\u90e8 ": "\u5c55\u5f00\u5168\u90e8 ", "\u5c5e\u6027\u4fdd\u5b58\u5931\u8d25": "\u5c5e\u6027\u4fdd\u5b58\u5931\u8d25", "\u5de6\u6811\u5df2\u540c\u6b65\u53ea\u663e\u793a\u547d\u4e2d\u7684\u6587\u4ef6\uff1b\u70b9\u300c\u5237\u65b0\u300d\u6062\u590d\u521d\u59cb\u6761\u4ef6": "\u5de6\u6811\u5df2\u540c\u6b65\u53ea\u663e\u793a\u547d\u4e2d\u7684\u6587\u4ef6\uff1b\u70b9\u300c\u5237\u65b0\u300d\u6062\u590d\u521d\u59cb\u6761\u4ef6", "\u5de6\u8fb9\u70b9\u5f00\u4efb\u610f\u4e00\u6761\u8bb0\u5fc6\uff0c\u8fd9\u91cc\u5c31\u80fd\u770b\u5230\u539f\u6587\uff0c**\u9ed8\u8ba4\u6e32\u67d3\u6210\u5e26\u5c42\u7ea7\u7684\u6392\u7248**\u3002\n\n": "\u5de6\u8fb9\u70b9\u5f00\u4efb\u610f\u4e00\u6761\u8bb0\u5fc6\uff0c\u8fd9\u91cc\u5c31\u80fd\u770b\u5230\u539f\u6587\uff0c**\u9ed8\u8ba4\u6e32\u67d3\u6210\u5e26\u5c42\u7ea7\u7684\u6392\u7248**\u3002\n\n", "\u5df2\u4fdd\u5b58": "\u5df2\u4fdd\u5b58", "\u5df2\u4fdd\u5b58\u5e76\u91cd\u65b0\u7d22\u5f15": "\u5df2\u4fdd\u5b58\u5e76\u91cd\u65b0\u7d22\u5f15", "\u5df2\u4fdd\u5b58\u6574\u7bc7\u5e76\u91cd\u65b0\u7d22\u5f15": "\u5df2\u4fdd\u5b58\u6574\u7bc7\u5e76\u91cd\u65b0\u7d22\u5f15", "\u5df2\u5220\u9664\u8fd9\u4e00\u6761": "\u5df2\u5220\u9664\u8fd9\u4e00\u6761", "\u5df2\u590d\u5236\u8def\u5f84": "\u5df2\u590d\u5236\u8def\u5f84", "\u5df2\u8f6c\u533a": "\u5df2\u8f6c\u533a", "\u5df2\u9a8c\u8bc1": "\u5df2\u9a8c\u8bc1", "\u5faa\u73af": "\u5faa\u73af", "\u6062\u590d\u521d\u59cb\u6761\u4ef6\uff1a\u6e05\u7a7a\u641c\u7d22\u4e0e\u7b5b\u9009\u3001\u5c42\u56de\u5230\u300c\u5168\u90e8\u5c42\u300d\u3001\u53ea\u770b\u70ed\u533a": "\u6062\u590d\u521d\u59cb\u6761\u4ef6\uff1a\u6e05\u7a7a\u641c\u7d22\u4e0e\u7b5b\u9009\u3001\u5c42\u56de\u5230\u300c\u5168\u90e8\u5c42\u300d\u3001\u53ea\u770b\u70ed\u533a", "\u60f3\u6539\u5c31\u70b9\u53f3\u4e0a\u89d2\u300c\u7f16\u8f91\u300d\uff1b\u6539\u5b8c\u70b9\u300c\u4fdd\u5b58\u300d\u5199\u56de\u78c1\u76d8\u5e76\u81ea\u52a8\u91cd\u65b0\u7d22\u5f15\u3002\u70b9\u300c\u5220\u9664\u300d\u8981\u5148\u70b9\u4e24\u6b21\u3002\n\n": "\u60f3\u6539\u5c31\u70b9\u53f3\u4e0a\u89d2\u300c\u7f16\u8f91\u300d\uff1b\u6539\u5b8c\u70b9\u300c\u4fdd\u5b58\u300d\u5199\u56de\u78c1\u76d8\u5e76\u81ea\u52a8\u91cd\u65b0\u7d22\u5f15\u3002\u70b9\u300c\u5220\u9664\u300d\u8981\u5148\u70b9\u4e24\u6b21\u3002\n\n", "\u6253\u4e0d\u5f00\u8fd9\u4e00\u6761": "\u6253\u4e0d\u5f00\u8fd9\u4e00\u6761", "\u6253\u4e0d\u5f00\u8fd9\u4e2a\u6587\u4ef6": "\u6253\u4e0d\u5f00\u8fd9\u4e2a\u6587\u4ef6", "\u6253\u5f00": "\u6253\u5f00", "\u6280\u672f\u5b57\u6bb5 ": "\u6280\u672f\u5b57\u6bb5 ", "\u6280\u80fd": "\u6280\u80fd", "\u6280\u80fd\u8fed\u4ee3\u5386\u53f2\uff08archived/skills/\uff09\u4f4f\u5728\u51b7\u533a\uff0c\u9ed8\u8ba4\u4e0d\u641c\u3002": "\u6280\u80fd\u8fed\u4ee3\u5386\u53f2\uff08archived/skills/\uff09\u4f4f\u5728\u51b7\u533a\uff0c\u9ed8\u8ba4\u4e0d\u641c\u3002", "\u628a\u6574\u4e2a\u6587\u4ef6\u79fb\u56de ~/.dsh/\uff08\u70ed\u533a\uff09\u3002\u51b7\u70ed\u53ea\u7531\u8def\u5f84\u51b3\u5b9a\uff0c\u79fb\u52a8\u5373\u8f6c\u533a\u3002": "\u628a\u6574\u4e2a\u6587\u4ef6\u79fb\u56de ~/.dsh/\uff08\u70ed\u533a\uff09\u3002\u51b7\u70ed\u53ea\u7531\u8def\u5f84\u51b3\u5b9a\uff0c\u79fb\u52a8\u5373\u8f6c\u533a\u3002", "\u628a\u6574\u4e2a\u6587\u4ef6\u79fb\u8fdb ~/.dsh/archived/\uff08\u51b7\u533a\uff09\uff0c\u5b83\u5c31\u4e0d\u4f1a\u518d\u51fa\u73b0\u5728\u9ed8\u8ba4\u68c0\u7d22\u91cc\u3002": "\u628a\u6574\u4e2a\u6587\u4ef6\u79fb\u8fdb ~/.dsh/archived/\uff08\u51b7\u533a\uff09\uff0c\u5b83\u5c31\u4e0d\u4f1a\u518d\u51fa\u73b0\u5728\u9ed8\u8ba4\u68c0\u7d22\u91cc\u3002", "\u628a\u8fd9\u4e00\u6bb5\u53d6\u56de\u539f\u6587\u4ef6\uff0c\u63d2\u56de\u5b83\u539f\u6765\u7684\u4f4d\u7f6e\uff08\u6309\u5b58\u6863\u6807\u8bb0\u91cc\u7684 after\uff09\u3002": "\u628a\u8fd9\u4e00\u6bb5\u53d6\u56de\u539f\u6587\u4ef6\uff0c\u63d2\u56de\u5b83\u539f\u6765\u7684\u4f4d\u7f6e\uff08\u6309\u5b58\u6863\u6807\u8bb0\u91cc\u7684 after\uff09\u3002", "\u628a\u8fd9\u4e00\u8282\u526a\u51fa\u6765\u5b58\u8fdb archived/ \u540c\u540d\u6587\u4ef6\uff08\u539f\u6587\u4ef6\u5c11\u4e00\u8282\uff0c\u4e0d\u5220\u5185\u5bb9\uff09\u3002\u9002\u5408\u628a\u8fed\u4ee3\u5386\u53f2\u3001\u65e7\u7248\u672c\u6c89\u5230\u51b7\u533a\u3002": "\u628a\u8fd9\u4e00\u8282\u526a\u51fa\u6765\u5b58\u8fdb archived/ \u540c\u540d\u6587\u4ef6\uff08\u539f\u6587\u4ef6\u5c11\u4e00\u8282\uff0c\u4e0d\u5220\u5185\u5bb9\uff09\u3002\u9002\u5408\u628a\u8fed\u4ee3\u5386\u53f2\u3001\u65e7\u7248\u672c\u6c89\u5230\u51b7\u533a\u3002", "\u641c\u7d22\u8bcd\u548c\u7b5b\u9009\u6761\u4ef6\u90fd\u662f\u7a7a\u7684": "\u641c\u7d22\u8bcd\u548c\u7b5b\u9009\u6761\u4ef6\u90fd\u662f\u7a7a\u7684", "\u641c\u8bb0\u5fc6\u2026\uff08\"\u8bcd\" = \u5fc5\u542b\uff09": "\u641c\u8bb0\u5fc6\u2026\uff08\"\u8bcd\" = \u5fc5\u542b\uff09", "\u64cd\u4f5c\u5931\u8d25": "\u64cd\u4f5c\u5931\u8d25", "\u6536\u8d77": "\u6536\u8d77", "\u6536\u8d77 tag": "\u6536\u8d77 tag", "\u6536\u8d77\u7ed3\u679c\u680f\uff08\u7ed3\u679c\u4e0d\u4e22\uff0c\u70b9\u300c\u8fd4\u56de\u7ed3\u679c\u5217\u8868\u300d\u8fd8\u5728\uff09": "\u6536\u8d77\u7ed3\u679c\u680f\uff08\u7ed3\u679c\u4e0d\u4e22\uff0c\u70b9\u300c\u8fd4\u56de\u7ed3\u679c\u5217\u8868\u300d\u8fd8\u5728\uff09", "\u6539\u6807\u9898/\u5206\u7c7b/\u5173\u952e\u8bcd/\u7b80\u4ecb": "\u6539\u6807\u9898/\u5206\u7c7b/\u5173\u952e\u8bcd/\u7b80\u4ecb", "\u6539\u4f4d\u7f6e": "\u6539\u4f4d\u7f6e", "\u6587\u4ef6 ": "\u6587\u4ef6 ", "\u65b0\u589e\u4e00\u6761": "\u65b0\u589e\u4e00\u6761", "\u65b0\u589e\u6761\u76ee": "\u65b0\u589e\u6761\u76ee", "\u65e0\u547d\u4e2d": "\u65e0\u547d\u4e2d", "\u663e\u793a\u5168\u90e8 ": "\u663e\u793a\u5168\u90e8 ", "\u6807\u9898": "\u6807\u9898", "\u6811\u52a0\u8f7d\u5931\u8d25": "\u6811\u52a0\u8f7d\u5931\u8d25", "\u6838\u5fc3": "\u6838\u5fc3", "\u684c\u9762": "\u684c\u9762", "\u68c0\u7d22": "\u68c0\u7d22", "\u6b63\u5728\u7528 Chrome \u6253\u5f00\u539f\u6587\u2026": "\u6b63\u5728\u7528 Chrome \u6253\u5f00\u539f\u6587\u2026", "\u6ca1\u6709\u547d\u4e2d\u3002\u6362\u4e2a\u8bf4\u6cd5\uff0c\u6216\u7528\u540c\u4e49\u8bcd/\u82f1\u6587\u540d/\u62a5\u9519\u539f\u6587\u518d\u8bd5\u3002": "\u6ca1\u6709\u547d\u4e2d\u3002\u6362\u4e2a\u8bf4\u6cd5\uff0c\u6216\u7528\u540c\u4e49\u8bcd/\u82f1\u6587\u540d/\u62a5\u9519\u539f\u6587\u518d\u8bd5\u3002", "\u6ca1\u6709\u547d\u4e2d\u7684\u6587\u4ef6\uff08\u70b9\u53f3\u4e0a\u300c\u5237\u65b0\u300d\u6062\u590d\u5168\u6811\uff09": "\u6ca1\u6709\u547d\u4e2d\u7684\u6587\u4ef6\uff08\u70b9\u53f3\u4e0a\u300c\u5237\u65b0\u300d\u6062\u590d\u5168\u6811\uff09", "\u6e05\u7a7a\u7b5b\u9009": "\u6e05\u7a7a\u7b5b\u9009", "\u6e32\u67d3\u51fa\u9519\uff1a": "\u6e32\u67d3\u51fa\u9519\uff1a", "\u70b9\u300c\u51b7\u533a\u8bb0\u5fc6\u300d\u6309\u94ae\u6216\u5728\u8fd9\u91cc\u52a0 --all \u624d\u4f1a\u8fdb\u7ed3\u679c\u3002": "\u70b9\u300c\u51b7\u533a\u8bb0\u5fc6\u300d\u6309\u94ae\u6216\u5728\u8fd9\u91cc\u52a0 --all \u624d\u4f1a\u8fdb\u7ed3\u679c\u3002", "\u70b9\u51fb\u590d\u5236\u5b8c\u6574\u8def\u5f84\n": "\u70b9\u51fb\u590d\u5236\u5b8c\u6574\u8def\u5f84\n", "\u70ed": "\u70ed", "\u70ed\u533a / \u51b7\u533a\u90fd\u5173\u7740 \u2014\u2014 \u5728\u7edf\u8ba1\u6761\u4e0a\u70b9\u5f00\u4e00\u4e2a\u624d\u6709\u4e1c\u897f\u770b": "\u70ed\u533a / \u51b7\u533a\u90fd\u5173\u7740 \u2014\u2014 \u5728\u7edf\u8ba1\u6761\u4e0a\u70b9\u5f00\u4e00\u4e2a\u624d\u6709\u4e1c\u897f\u770b", "\u70ed\u533a\u8bb0\u5fc6": "\u70ed\u533a\u8bb0\u5fc6", "\u70ed\u533a\uff1a\u8fd1\u671f\u6d41\u6c34 + \u5168\u90e8\u7ed3\u8bba\u5c42\u3002\u9ed8\u8ba4\u68c0\u7d22\u8303\u56f4\u3002": "\u70ed\u533a\uff1a\u8fd1\u671f\u6d41\u6c34 + \u5168\u90e8\u7ed3\u8bba\u5c42\u3002\u9ed8\u8ba4\u68c0\u7d22\u8303\u56f4\u3002", "\u7247\u6bb5 ": "\u7247\u6bb5 ", "\u7247\u6bb5\u64cd\u4f5c\u5931\u8d25": "\u7247\u6bb5\u64cd\u4f5c\u5931\u8d25", "\u7528 Chrome \u6253\u5f00\u8fd9\u4e00\u8f6e\u7684**\u5b8c\u6574\u539f\u59cb\u5bf9\u8bdd**\uff08\u539f\u6587\uff0c\u672a\u7ecf\u538b\u7f29\uff09": "\u7528 Chrome \u6253\u5f00\u8fd9\u4e00\u8f6e\u7684**\u5b8c\u6574\u539f\u59cb\u5bf9\u8bdd**\uff08\u539f\u6587\uff0c\u672a\u7ecf\u538b\u7f29\uff09", "\u7528\u9ed8\u8ba4\u5e94\u7528\u6253\u5f00\u8fd9\u4e2a\u6587\u4ef6": "\u7528\u9ed8\u8ba4\u5e94\u7528\u6253\u5f00\u8fd9\u4e2a\u6587\u4ef6", "\u786e\u8ba4\u5220\u9664\uff1f": "\u786e\u8ba4\u5220\u9664\uff1f", "\u793e\u4ea4": "\u793e\u4ea4", "\u79fb\u9664": "\u79fb\u9664", "\u7b2c ": "\u7b2c ", "\u7b80\u4ecb": "\u7b80\u4ecb", "\u7b80\u4ecb\uff1a": "\u7b80\u4ecb\uff1a", "\u7f16\u8f91": "\u7f16\u8f91", "\u8349\u7a3f": "\u8349\u7a3f", "\u8bb0\u5fc6": "\u8bb0\u5fc6", "\u8bb0\u5fc6\u4e0d\u8fdb\u4e0a\u4e0b\u6587\uff0c\u53ea\u88ab\u68c0\u7d22\u3002\u8fd9\u91cc\u662f\u5168\u90e8\u8bb0\u5fc6\u7684\u5168\u8c8c\u2014\u2014\u70b9\u5f00\u5c31\u80fd\u8bfb\uff0c\u4e5f\u80fd\u6539\uff0c\u6539\u5b8c\u7acb\u5373\u751f\u6548\u3002": "\u8bb0\u5fc6\u4e0d\u8fdb\u4e0a\u4e0b\u6587\uff0c\u53ea\u88ab\u68c0\u7d22\u3002\u8fd9\u91cc\u662f\u5168\u90e8\u8bb0\u5fc6\u7684\u5168\u8c8c\u2014\u2014\u70b9\u5f00\u5c31\u80fd\u8bfb\uff0c\u4e5f\u80fd\u6539\uff0c\u6539\u5b8c\u7acb\u5373\u751f\u6548\u3002", "\u8bcd\\": "\u8bcd\\", "\u8bf7\u6c42\u5931\u8d25": "\u8bf7\u6c42\u5931\u8d25", "\u8bf7\u6c42\u5931\u8d25\uff1a": "\u8bf7\u6c42\u5931\u8d25\uff1a", "\u8bfb\u4e0d\u5230\u7d22\u5f15\uff08Host \u8def\u7531\u6ca1\u8d77\u6765\uff1f\uff09": "\u8bfb\u4e0d\u5230\u7d22\u5f15\uff08Host \u8def\u7531\u6ca1\u8d77\u6765\uff1f\uff09", "\u8d85\u7a97\u53e3\u7684\u65e7\u6d41\u6c34 + \u642c\u8fdb archived/ \u7684\u5f52\u6863\uff08\u5c42\u540d\u4e0d\u53d8\uff0c\u8def\u5f84\u81ea\u5df1\u7f16\u7801\u51b7\u70ed\uff09\u3002\u9ed8\u8ba4\u4e0d\u9009\uff0c\u70b9\u5f00\u5c31\u91cd\u641c": "\u8d85\u7a97\u53e3\u7684\u65e7\u6d41\u6c34 + \u642c\u8fdb archived/ \u7684\u5f52\u6863\uff08\u5c42\u540d\u4e0d\u53d8\uff0c\u8def\u5f84\u81ea\u5df1\u7f16\u7801\u51b7\u70ed\uff09\u3002\u9ed8\u8ba4\u4e0d\u9009\uff0c\u70b9\u5f00\u5c31\u91cd\u641c", "\u8f6c\u533a\u5931\u8d25": "\u8f6c\u533a\u5931\u8d25", "\u8fd1\u671f\u6d41\u6c34 + \u5168\u90e8\u7ed3\u8bba\u5c42\u3002\u9ed8\u8ba4\u9009\u4e2d": "\u8fd1\u671f\u6d41\u6c34 + \u5168\u90e8\u7ed3\u8bba\u5c42\u3002\u9ed8\u8ba4\u9009\u4e2d", "\u8fd8\u539f": "\u8fd8\u539f", "\u8fd9\u4e2a\u5c42\u6ca1\u52fe\u9009\uff08\u5728\u300c\u7b5b\u9009 \u2192 \u5168\u90e8\u5c42\u300d\u91cc\u52fe\u4e0a\uff09": "\u8fd9\u4e2a\u5c42\u6ca1\u52fe\u9009\uff08\u5728\u300c\u7b5b\u9009 \u2192 \u5168\u90e8\u5c42\u300d\u91cc\u52fe\u4e0a\uff09", "\u91cd\u8981": "\u91cd\u8981", "\u91cd\u8981 ": "\u91cd\u8981 ", "\u91cd\u8981\u6027\u4e0a\u9650\uff080~100\uff09": "\u91cd\u8981\u6027\u4e0a\u9650\uff080~100\uff09", "\u91cd\u8981\u6027\u4e0b\u9650\uff080~100\uff09\u00b7 \u226585 \u6838\u5fc3 \u00b7 65~84 \u5df2\u9a8c\u8bc1 \u00b7 <65 \u8349\u7a3f": "\u91cd\u8981\u6027\u4e0b\u9650\uff080~100\uff09\u00b7 \u226585 \u6838\u5fc3 \u00b7 65~84 \u5df2\u9a8c\u8bc1 \u00b7 <65 \u8349\u7a3f", "\u9884\u89c8": "\u9884\u89c8", "\u9ad8\u7ea7\u641c\u7d22\uff1a\u5c42 / \u5206\u7c7b / \u91cd\u8981 / tag / \u521b\u5efa\u00b7\u4fee\u6539\u65f6\u95f4": "\u9ad8\u7ea7\u641c\u7d22\uff1a\u5c42 / \u5206\u7c7b / \u91cd\u8981 / tag / \u521b\u5efa\u00b7\u4fee\u6539\u65f6\u95f4", "\uff08\u5171 ": "\uff08\u5171 ", "\uff08\u70b9\u540d\u5b57\u770b\u6574\u7bc7\uff0c\u70b9\u4e09\u89d2\u5c55\u5f00\uff09": "\uff08\u70b9\u540d\u5b57\u770b\u6574\u7bc7\uff0c\u70b9\u4e09\u89d2\u5c55\u5f00\uff09", "\ud83d\udca1 \u51b7\u533a\u8fd8\u6709 ": "\ud83d\udca1 \u51b7\u533a\u8fd8\u6709 ", "\ud83d\udce4 \u6062\u590d\u56de\u539f\u4f4d": "\ud83d\udce4 \u6062\u590d\u56de\u539f\u4f4d", "\ud83d\udce6 \u5b58\u6863\u8fd9\u4e00\u8282": "\ud83d\udce6 \u5b58\u6863\u8fd9\u4e00\u8282", "": "", "\n\n\u7a0b\u5e8f\uff08bin/ projects/ telegram/\uff09\u4e0d\u52a8\u3002": "\n\n\u7a0b\u5e8f\uff08bin/ projects/ telegram/\uff09\u4e0d\u52a8\u3002", "\n\u5171 ": "\n\u5171 ", " \u00b7 \u51b7 ": " \u00b7 \u51b7 ", " \u4e2a\u6587\u4ef6 \u00b7 ": " \u4e2a\u6587\u4ef6 \u00b7 ", " \u4efd .conflict- \u526f\u672c\uff0c\u672c\u5730\u8fd9\u7a3f\u6ca1\u52a8\uff09": " \u4efd .conflict- \u526f\u672c\uff0c\u672c\u5730\u8fd9\u7a3f\u6ca1\u52a8\uff09", " \u5c42": " \u5c42", " \u6761\u8def\u5f84\uff1a": " \u6761\u8def\u5f84\uff1a", " \u6bb5\uff0c\u53ea\u663e\u793a\u524d ": " \u6bb5\uff0c\u53ea\u663e\u793a\u524d ", " \u7bc7": " \u7bc7", " \u7bc7\u4e00\u6837 \u00b7 ": " \u7bc7\u4e00\u6837 \u00b7 ", " \u7bc7\u4f60\u8fd9\u8fb9\u591a\u51fa\u6765": " \u7bc7\u4f60\u8fd9\u8fb9\u591a\u51fa\u6765", " \u7bc7\u4f60\u8fd9\u91cc\u6ca1\u6709 \u00b7 ": " \u7bc7\u4f60\u8fd9\u91cc\u6ca1\u6709 \u00b7 ", " \u7bc7\u5185\u5bb9\u4e0d\u540c \u00b7 ": " \u7bc7\u5185\u5bb9\u4e0d\u540c \u00b7 ", " \u884c": " \u884c", " \u884c\uff08shift \u70b9\u4e00\u884c\u53ef\u6574\u6bb5\u9009\uff1bshift \u70b9\u65b9\u6846 = \u6574\u6bb5\u6253\u8fd9\u4e00\u4f4d\uff09": " \u884c\uff08shift \u70b9\u4e00\u884c\u53ef\u6574\u6bb5\u9009\uff1bshift \u70b9\u65b9\u6846 = \u6574\u6bb5\u6253\u8fd9\u4e00\u4f4d\uff09", "- `rules` \u8ddf\u7740 `AGENTS.md`\u3001`skills` \u8ddf\u7740\u6280\u80fd\u76ee\u5f55\uff0c\u8fd9\u4e24\u5c42\u4e0d\u80fd\u6539": "- `rules` \u8ddf\u7740 `AGENTS.md`\u3001`skills` \u8ddf\u7740\u6280\u80fd\u76ee\u5f55\uff0c\u8fd9\u4e24\u5c42\u4e0d\u80fd\u6539", "- \u4e3b\u8def\u5f84\u53ea\u6709\u4e00\u4efd\uff0c\u53ef\u4ee5\u6307\u5230 `.dsh` \u4e4b\u5916\uff1b\u6539\u5b83\u4f1a\u8fde `mem.db` \u4e00\u8d77\u6574\u4f53\u642c\n": "- \u4e3b\u8def\u5f84\u53ea\u6709\u4e00\u4efd\uff0c\u53ef\u4ee5\u6307\u5230 `.dsh` \u4e4b\u5916\uff1b\u6539\u5b83\u4f1a\u8fde `mem.db` \u4e00\u8d77\u6574\u4f53\u642c\n", "- \u51b7\u533a\u662f\u70ed\u533a\u7ed3\u6784\u7684\u955c\u50cf\uff1a`docs` \u2194 `archived/docs`\u3001`logs/changelog` \u2194 `archived/logs/changelog`\n": "- \u51b7\u533a\u662f\u70ed\u533a\u7ed3\u6784\u7684\u955c\u50cf\uff1a`docs` \u2194 `archived/docs`\u3001`logs/changelog` \u2194 `archived/logs/changelog`\n", "- \u7ec6\u5206\u8def\u5f84\u4e00\u5f8b\u76f8\u5bf9\u4e3b\u8def\u5f84\uff08\u5199 `docs`\uff0c\u4e0d\u662f `/home/\u2026/docs`\uff09\n": "- \u7ec6\u5206\u8def\u5f84\u4e00\u5f8b\u76f8\u5bf9\u4e3b\u8def\u5f84\uff08\u5199 `docs`\uff0c\u4e0d\u662f `/home/\u2026/docs`\uff09\n", "mem-serve \u5df2\u81ea\u52a8\u91cd\u542f\uff0c\u5bf9\u65b9\u7acb\u523b\u8fde\u4e0d\u4e0a": "mem-serve \u5df2\u81ea\u52a8\u91cd\u542f\uff0c\u5bf9\u65b9\u7acb\u523b\u8fde\u4e0d\u4e0a", "mem-serve \u5df2\u81ea\u52a8\u91cd\u542f\uff0c\u7acb\u5373\u53ef\u7528": "mem-serve \u5df2\u81ea\u52a8\u91cd\u542f\uff0c\u7acb\u5373\u53ef\u7528", "token \u5df2\u590d\u5236": "token \u5df2\u590d\u5236", "\u2190 \u8fd4\u56de": "\u2190 \u8fd4\u56de", "\u26a0\ufe0f \u642c\u5b8c\u5bf9\u4e0d\u4e0a\uff1a": "\u26a0\ufe0f \u642c\u5b8c\u5bf9\u4e0d\u4e0a\uff1a", "\u3002\u6743\u9650\u89c1\u4e0b\uff08\u53ea\u6709\u5bf9\u65b9\u80fd\u6539\uff09": "\u3002\u6743\u9650\u89c1\u4e0b\uff08\u53ea\u6709\u5bf9\u65b9\u80fd\u6539\uff09", "\u300d": "\u300d", "\u300d\u2014\u2014 ": "\u300d\u2014\u2014 ", "\u4e0d\u540c\u7684\uff1a": "\u4e0d\u540c\u7684\uff1a", "\u4e0d\u662f\u672c\u63d2\u4ef6\u5bfc\u51fa\u7684\u914d\u7f6e\uff08\u7f3a kind\uff09": "\u4e0d\u662f\u672c\u63d2\u4ef6\u5bfc\u51fa\u7684\u914d\u7f6e\uff08\u7f3a kind\uff09", "\u4e3b\u670d\u52a1\u5668\u7ed9\u4f60\u7684 token": "\u4e3b\u670d\u52a1\u5668\u7ed9\u4f60\u7684 token", "\u4e3b\u8def\u5f84": "\u4e3b\u8def\u5f84", "\u4e3b\u8def\u5f84\u6539\u6210\u54ea\uff1f\uff08\u7edd\u5bf9\u8def\u5f84\uff0c\u7559\u7a7a = ~/.dsh\uff09\n\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u4f1a\u6574\u4f53\u642c\u8fc7\u53bb\uff08\u5305\u62ec mem.db\uff09\n\n\u73b0\u5728\u662f\uff1a": "\u4e3b\u8def\u5f84\u6539\u6210\u54ea\uff1f\uff08\u7edd\u5bf9\u8def\u5f84\uff0c\u7559\u7a7a = ~/.dsh\uff09\n\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u4f1a\u6574\u4f53\u642c\u8fc7\u53bb\uff08\u5305\u62ec mem.db\uff09\n\n\u73b0\u5728\u662f\uff1a", "\u4e3b\u8def\u5f84\u8981\u7ed9\u7edd\u5bf9\u8def\u5f84\uff08\u6216\u7559\u7a7a = ~/.dsh\uff09": "\u4e3b\u8def\u5f84\u8981\u7ed9\u7edd\u5bf9\u8def\u5f84\uff08\u6216\u7559\u7a7a = ~/.dsh\uff09", "\u4f1a\u628a\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u6574\u4f53\u642c\u5230\uff1a\n": "\u4f1a\u628a\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u6574\u4f53\u642c\u5230\uff1a\n", "\u4f1a\u771f\u7684\u628a\u6574\u4e2a\u51b7\u533a\u642c\u8fc7\u53bb\uff08\u4e0d\u662f\u8f6f\u94fe\uff09\uff1a\n": "\u4f1a\u771f\u7684\u628a\u6574\u4e2a\u51b7\u533a\u642c\u8fc7\u53bb\uff08\u4e0d\u662f\u8f6f\u94fe\uff09\uff1a\n", "\u4f1a\u771f\u7684\u628a\u6587\u4ef6\u642c\u8fc7\u53bb\uff08\u4e0d\u662f\u8f6f\u94fe\uff09\uff1a\n": "\u4f1a\u771f\u7684\u628a\u6587\u4ef6\u642c\u8fc7\u53bb\uff08\u4e0d\u662f\u8f6f\u94fe\uff09\uff1a\n", "\u4fdd\u5b58\u5e76\u8fde\u63a5": "\u4fdd\u5b58\u5e76\u8fde\u63a5", "\u5148\u300c\u4fdd\u5b58\u5e76\u8fde\u63a5\u300d\u62ff\u5230\u6743\u9650\u518d\u540c\u6b65": "\u5148\u300c\u4fdd\u5b58\u5e76\u8fde\u63a5\u300d\u62ff\u5230\u6743\u9650\u518d\u540c\u6b65", "\u5148\u586b\u670d\u52a1\u5668\u7f51\u5740\u548c token": "\u5148\u586b\u670d\u52a1\u5668\u7f51\u5740\u548c token", "\u5168\u9009": "\u5168\u9009", "\u5199\u843d\u70b9 ": "\u5199\u843d\u70b9 ", "\u51b7\u533a": "\u51b7\u533a", "\u51b7\u533a\u7edf\u4e00\u653e\u5728\u54ea\u4e2a\u5b50\u8def\u5f84\uff1f\uff08\u76f8\u5bf9\u4e3b\u8def\u5f84\uff0c\u9ed8\u8ba4 archived\uff09\n\n\u73b0\u5728\u662f\uff1a": "\u51b7\u533a\u7edf\u4e00\u653e\u5728\u54ea\u4e2a\u5b50\u8def\u5f84\uff1f\uff08\u76f8\u5bf9\u4e3b\u8def\u5f84\uff0c\u9ed8\u8ba4 archived\uff09\n\n\u73b0\u5728\u662f\uff1a", "\u5220\u9664\u5931\u8d25\uff1a": "\u5220\u9664\u5931\u8d25\uff1a", "\u53cc\u5411\u540c\u6b65\uff1a\u4e24\u8fb9\u90fd\u80fd\u6539\uff0c\u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/": "\u53cc\u5411\u540c\u6b65\uff1a\u4e24\u8fb9\u90fd\u80fd\u6539\uff0c\u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/", "\u53ea\u6709\u672c\u673a\u6709\u8fd9\u7bc7\uff08\u6ca1\u8fde\u8fdc\u7aef\uff0c\u6216\u8fdc\u7aef\u6743\u9650\u6ca1\u8986\u76d6\u5230\u5b83\uff09": "\u53ea\u6709\u672c\u673a\u6709\u8fd9\u7bc7\uff08\u6ca1\u8fde\u8fdc\u7aef\uff0c\u6216\u8fdc\u7aef\u6743\u9650\u6ca1\u8986\u76d6\u5230\u5b83\uff09", "\u53ea\u80fd\u5199\u76f8\u5bf9\u4e3b\u8def\u5f84\u7684\u5b50\u8def\u5f84\uff0c\u4e0d\u662f\u7edd\u5bf9\u8def\u5f84": "\u53ea\u80fd\u5199\u76f8\u5bf9\u4e3b\u8def\u5f84\u7684\u5b50\u8def\u5f84\uff0c\u4e0d\u662f\u7edd\u5bf9\u8def\u5f84", "\u53ea\u8bfb\u6388\u6743\uff1a\u8fd9\u7bc7\u4ee5\u8fdc\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u4e86\u540c\u6b65\u65f6\u4f1a\u88ab\u8fdc\u7aef\u8986\u76d6": "\u53ea\u8bfb\u6388\u6743\uff1a\u8fd9\u7bc7\u4ee5\u8fdc\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u4e86\u540c\u6b65\u65f6\u4f1a\u88ab\u8fdc\u7aef\u8986\u76d6", "\u540c\u6b65\u5931\u8d25": "\u540c\u6b65\u5931\u8d25", "\u540c\u6b65\u5931\u8d25\uff1a": "\u540c\u6b65\u5931\u8d25\uff1a", "\u540c\u6b65\u5b8c\u6210\uff1a\u62c9\u56de ": "\u540c\u6b65\u5b8c\u6210\uff1a\u62c9\u56de ", "\u56fa\u5b9a": "\u56fa\u5b9a", "\u590d\u5236\u5931\u8d25\uff0c\u624b\u52a8\u9009\u4e2d\u590d\u5236\uff1a": "\u590d\u5236\u5931\u8d25\uff0c\u624b\u52a8\u9009\u4e2d\u590d\u5236\uff1a", "\u5b50\u8def\u5f84\u4e0d\u80fd\u7559\u7a7a": "\u5b50\u8def\u5f84\u4e0d\u80fd\u7559\u7a7a", "\u5bf9\u65b9\u7ed9\u4f60\uff1a": "\u5bf9\u65b9\u7ed9\u4f60\uff1a", "\u4e0a\u6b21\u5171\u4eab": "\u4e0a\u6b21\u5171\u4eab", "\u8fd8\u6ca1\u6709\u4eba\u540c\u6b65\u8fc7": "\u8fd8\u6ca1\u6709\u4eba\u540c\u6b65\u8fc7", "\u5bf9\u65b9\u586b": "\u5bf9\u65b9\u586b", "\u672c\u5730IP": "\u672c\u5730IP", "\u516c\u7f51IP": "\u516c\u7f51IP", "\u63a2\u6d4b\u4e0d\u5230": "\u63a2\u6d4b\u4e0d\u5230", "\u672c\u673a\u7aef\u53e3": "\u672c\u673a\u7aef\u53e3", "\u6536\u8d77\u4e0a\u65b9\u641c\u7d22\u4e0e\u6807\u9898": "\u6536\u8d77\u4e0a\u65b9\u641c\u7d22\u4e0e\u6807\u9898", "\u5c55\u5f00\u4e0a\u65b9\u641c\u7d22\u4e0e\u6807\u9898": "\u5c55\u5f00\u4e0a\u65b9\u641c\u7d22\u4e0e\u6807\u9898", "\u6536\u8d77 tags \u4e0e\u7b80\u4ecb": "\u6536\u8d77 tags \u4e0e\u7b80\u4ecb", "\u5c55\u5f00 tags \u4e0e\u7b80\u4ecb": "\u5c55\u5f00 tags \u4e0e\u7b80\u4ecb", "\u7aef\u53e3\u8981\u662f 0~65535 \u7684\u6574\u6570\uff080 = \u81ea\u52a8\u6311\u4e00\u4e2a\uff09": "\u7aef\u53e3\u8981\u662f 0~65535 \u7684\u6574\u6570\uff080 = \u81ea\u52a8\u6311\u4e00\u4e2a\uff09", "\u4fdd\u5b58\u7aef\u53e3": "\u4fdd\u5b58\u7aef\u53e3", "\u6539\u5b8c mem-serve \u4f1a\u91cd\u542f\uff0c\u5bf9\u65b9\u8981\u62ff\u65b0\u7aef\u53e3\u91cd\u8fde": "\u6539\u5b8c mem-serve \u4f1a\u91cd\u542f\uff0c\u5bf9\u65b9\u8981\u62ff\u65b0\u7aef\u53e3\u91cd\u8fde", "\u5171\u4eab\u65e5\u5fd7": "\u5171\u4eab\u65e5\u5fd7", "\u4e0a\u6b21\u540c\u6b65": "\u4e0a\u6b21\u540c\u6b65", "\u8fd8\u6ca1\u540c\u6b65\u8fc7": "\u8fd8\u6ca1\u540c\u6b65\u8fc7", "\u79d2 \u00b7 \u6bcf\u79d2\u90fd\u67e5\u592a\u591a\uff0c0 = \u6bcf\u6b21\u90fd\u67e5 \u00b7 \u6bcf\u6b21\u8c03\u7528\u8bb0\u5fc6\u5de5\u5177\u524d\u4f1a\u5148\u5bf9\u4e00\u6b21": "\u79d2 \u00b7 \u6bcf\u79d2\u90fd\u67e5\u592a\u591a\uff0c0 = \u6bcf\u6b21\u90fd\u67e5 \u00b7 \u6bcf\u6b21\u8c03\u7528\u8bb0\u5fc6\u5de5\u5177\u524d\u4f1a\u5148\u5bf9\u4e00\u6b21", "\u540c\u6b65\u65e5\u5fd7": "\u540c\u6b65\u65e5\u5fd7", "\u590d\u5236": "\u590d\u5236", "\u5df2\u590d\u5236\uff1a": "\u5df2\u590d\u5236\uff1a", "\u7aef\u53e3\u8981\u662f 1~65535 \u7684\u6574\u6570": "\u7aef\u53e3\u8981\u662f 1~65535 \u7684\u6574\u6570", "\u5bf9\u65b9\u8fd8\u6ca1\u7ed9\u4f60\u4efb\u4f55\u6761\u76ee": "\u5bf9\u65b9\u8fd8\u6ca1\u7ed9\u4f60\u4efb\u4f55\u6761\u76ee", "\u8fd8\u6ca1\u6709\u540c\u6b65\uff1a\u5148\u5728\u4e0a\u9762\u586b\u670d\u52a1\u5668\u548c token\uff0c\u70b9\u300c\u4fdd\u5b58\u5e76\u8fde\u63a5\u300d": "\u8fd8\u6ca1\u6709\u540c\u6b65\uff1a\u5148\u5728\u4e0a\u9762\u586b\u670d\u52a1\u5668\u548c token\uff0c\u70b9\u300c\u4fdd\u5b58\u5e76\u8fde\u63a5\u300d", "\u5bf9\u9762\u6ca1\u56de\u8bdd": "\u5bf9\u9762\u6ca1\u56de\u8bdd", "\u5bfc\u5165\u4e2d\u2026": "\u5bfc\u5165\u4e2d\u2026", "\u5bfc\u5165\u4f1a\u8986\u76d6\u73b0\u5728\u7684\u5c42\u5b9a\u4e49\u548c token \u6743\u9650\uff0c\u786e\u5b9a\uff1f\n\n\u914d\u7f6e\u91cc\u6709 ": "\u5bfc\u5165\u4f1a\u8986\u76d6\u73b0\u5728\u7684\u5c42\u5b9a\u4e49\u548c token \u6743\u9650\uff0c\u786e\u5b9a\uff1f\n\n\u914d\u7f6e\u91cc\u6709 ", "\u5bfc\u5165\u5931\u8d25\uff1a": "\u5bfc\u5165\u5931\u8d25\uff1a", "\u5bfc\u5165\u5b8c\u6210\uff1a\u5c42\u5b9a\u4e49 + \u63d2\u4ef6\u914d\u7f6e\u90fd\u6362\u4e86\uff08\u5237\u65b0\u9875\u9762\u751f\u6548\uff09": "\u5bfc\u5165\u5b8c\u6210\uff1a\u5c42\u5b9a\u4e49 + \u63d2\u4ef6\u914d\u7f6e\u90fd\u6362\u4e86\uff08\u5237\u65b0\u9875\u9762\u751f\u6548\uff09", "\u5bfc\u51fa\u5305\u542b\uff1a\u5c42\u5b9a\u4e49 + \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token": "\u5bfc\u51fa\u5305\u542b\uff1a\u5c42\u5b9a\u4e49 + \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token", "\u5bfc\u51fa\u5931\u8d25\uff1a": "\u5bfc\u51fa\u5931\u8d25\uff1a", "\u5df2\u5220\u6389 token\u300c": "\u5df2\u5220\u6389 token\u300c", "\u5df2\u5bfc\u51fa\uff1a\u5c42\u5b9a\u4e49 + \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token": "\u5df2\u5bfc\u51fa\uff1a\u5c42\u5b9a\u4e49 + \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token", "\u5df2\u642c\u5230 ": "\u5df2\u642c\u5230 ", "\u5df2\u6539\u540d\u4e3a\u300c": "\u5df2\u6539\u540d\u4e3a\u300c", "\u5df2\u65ad\u5f00\u540c\u6b65 \u2014\u2014 \u73b0\u5728\u662f\u7eaf\u672c\u5730\uff0c\u5df2\u7ecf\u540c\u6b65\u4e0b\u6765\u7684\u6587\u4ef6\u90fd\u7559\u7740": "\u5df2\u65ad\u5f00\u540c\u6b65 \u2014\u2014 \u73b0\u5728\u662f\u7eaf\u672c\u5730\uff0c\u5df2\u7ecf\u540c\u6b65\u4e0b\u6765\u7684\u6587\u4ef6\u90fd\u7559\u7740", "\u5df2\u65b0\u5efa profile\u300c": "\u5df2\u65b0\u5efa profile\u300c", "\u5df2\u6807\u8bb0\u5220\u9664 \u2014\u2014 \u70b9\u300c\u4fdd\u5b58\u300d\u624d\u771f\u5220": "\u5df2\u6807\u8bb0\u5220\u9664 \u2014\u2014 \u70b9\u300c\u4fdd\u5b58\u300d\u624d\u771f\u5220", "\u5df2\u9009 ": "\u5df2\u9009 ", "\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u90fd\u5728**\u540c\u4e00\u4e2a\u4e3b\u8def\u5f84**\u4e0b\u9762\uff0c\u4e0d\u5206\u6563\u3002\u642c\u5bb6\u662f**\u771f\u642c**\uff0c\u4e0d\u662f\u8f6f\u94fe\u3002\n\n": "\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u90fd\u5728**\u540c\u4e00\u4e2a\u4e3b\u8def\u5f84**\u4e0b\u9762\uff0c\u4e0d\u5206\u6563\u3002\u642c\u5bb6\u662f**\u771f\u642c**\uff0c\u4e0d\u662f\u8f6f\u94fe\u3002\n\n", "\u642c\u5bb6\u4e2d\u2026": "\u642c\u5bb6\u4e2d\u2026", "\u642c\u8fc1\u5931\u8d25\uff1a": "\u642c\u8fc1\u5931\u8d25\uff1a", "\u6536\u8d77\u5173\u952e\u8bcd": "\u6536\u8d77\u5173\u952e\u8bcd", "\u6539\u540d": "\u6539\u540d", "\u6539\u540d\u5931\u8d25\uff1a": "\u6539\u540d\u5931\u8d25\uff1a", "\u6539\u6210\u4ec0\u4e48\u5b50\u8def\u5f84\uff1f\uff08\u76f8\u5bf9\u4e3b\u8def\u5f84\uff0c\u6bd4\u5982 docs\u3001logs/changelog\uff09\n\n\u73b0\u5728\u662f\uff1a": "\u6539\u6210\u4ec0\u4e48\u5b50\u8def\u5f84\uff1f\uff08\u76f8\u5bf9\u4e3b\u8def\u5f84\uff0c\u6bd4\u5982 docs\u3001logs/changelog\uff09\n\n\u73b0\u5728\u662f\uff1a", "\u6539\u6210\u522b\u7684\u5b50\u8def\u5f84\uff08\u771f\u642c\uff09": "\u6539\u6210\u522b\u7684\u5b50\u8def\u5f84\uff08\u771f\u642c\uff09", "\u65ad\u5f00\u540c\u6b65": "\u65ad\u5f00\u540c\u6b65", "\u65ad\u5f00\u5931\u8d25\uff1a": "\u65ad\u5f00\u5931\u8d25\uff1a", "\u65b0\u540d\u5b57": "\u65b0\u540d\u5b57", "\u65b0\u5efa token": "\u65b0\u5efa token", "\u65b0\u5efa\u5931\u8d25\uff1a": "\u65b0\u5efa\u5931\u8d25\uff1a", "\u670d\u52a1\u5668": "\u670d\u52a1\u5668", "\u6743\u9650\u5168\u7531\u4e3b\u670d\u52a1\u5668\u7ed9\uff0c\u8fd9\u8fb9\u53ea\u80fd\u770b\u4e0d\u80fd\u6539\uff1b\u540c\u6b65\u662f\u6574\u4efd\u8986\u76d6\u672c\u5730\u5bf9\u5e94\u5c42\u7ea7\u3002": "\u6743\u9650\u5168\u7531\u4e3b\u670d\u52a1\u5668\u7ed9\uff0c\u8fd9\u8fb9\u53ea\u80fd\u770b\u4e0d\u80fd\u6539\uff1b\u540c\u6b65\u662f\u6574\u4efd\u8986\u76d6\u672c\u5730\u5bf9\u5e94\u5c42\u7ea7\u3002", "\u6743\u9650\u6ca1\u4fdd\u5b58\u4e0a\uff1a": "\u6743\u9650\u6ca1\u4fdd\u5b58\u4e0a\uff1a", "\u6807\u8bb0\u5220\u9664\u8fd9\u4e2a token": "\u6807\u8bb0\u5220\u9664\u8fd9\u4e2a token", "\u6ca1\u6709\u8fd9\u4e00\u4f4d": "\u6ca1\u6709\u8fd9\u4e00\u4f4d", "\u6e05\u6389\u670d\u52a1\u5668\u548c token\uff0c\u56de\u5230\u7eaf\u672c\u5730\uff08\u5df2\u7ecf\u540c\u6b65\u4e0b\u6765\u7684\u6587\u4ef6\u90fd\u7559\u7740\uff0c\u4e0d\u4f1a\u5220\uff09": "\u6e05\u6389\u670d\u52a1\u5668\u548c token\uff0c\u56de\u5230\u7eaf\u672c\u5730\uff08\u5df2\u7ecf\u540c\u6b65\u4e0b\u6765\u7684\u6587\u4ef6\u90fd\u7559\u7740\uff0c\u4e0d\u4f1a\u5220\uff09", "\u6e05\u7a7a\u9009\u62e9": "\u6e05\u7a7a\u9009\u62e9", "\u70b9\u4e00\u4e0b\u590d\u5236\u8fd9\u4e2a token": "\u70b9\u4e00\u4e0b\u590d\u5236\u8fd9\u4e2a token", "\u70ed ": "\u70ed ", "\u76f4\u63a5\u653e\u5728\u4e3b\u8def\u5f84\u6839\u4e0b\uff08\u6587\u4ef6\u767d\u540d\u5355\uff09": "\u76f4\u63a5\u653e\u5728\u4e3b\u8def\u5f84\u6839\u4e0b\uff08\u6587\u4ef6\u767d\u540d\u5355\uff09", "\u771f\u7684\u5220\u6389\uff08\u5220\u5b8c\u81ea\u52a8\u91cd\u542f mem-serve\uff0c\u7acb\u523b\u5931\u6548\uff09": "\u771f\u7684\u5220\u6389\uff08\u5220\u5b8c\u81ea\u52a8\u91cd\u542f mem-serve\uff0c\u7acb\u523b\u5931\u6548\uff09", "\u786e\u5b9a": "\u786e\u5b9a", "\u7acb\u5373\u540c\u6b65": "\u7acb\u5373\u540c\u6b65", "\u7ed9\u5168\u90e8": "\u7ed9\u5168\u90e8", "\u7ed9\u8fd9\u4e2a profile \u6539\u4e2a\u540d\u5b57\uff08token \u503c\u4e0d\u53d8\uff09": "\u7ed9\u8fd9\u4e2a profile \u6539\u4e2a\u540d\u5b57\uff08token \u503c\u4e0d\u53d8\uff09", "\u7ed9\u9009\u4e2d\u7684 ": "\u7ed9\u9009\u4e2d\u7684 ", "\u7f3a\u7684\uff1a": "\u7f3a\u7684\uff1a", "\u7f51\u7edc\u5206\u4eab\uff08\u751f\u6210 token\uff09": "\u8bb0\u5fc6\u5171\u4eab\uff08\u751f\u6210 token\uff09", "\u8bb0\u5fc6\u540c\u6b65\uff08\u5bfc\u5165 token\uff09": "\u8bb0\u5fc6\u540c\u6b65\uff08\u5bfc\u5165 token\uff09", "\u8bbe\u7f6e\uff1a\u54ea\u4e2a profile \u80fd\u8bfb / \u589e / \u6539 / \u5220\u54ea\u4e9b\u8bb0\u5fc6": "\u8bbe\u7f6e\uff1a\u54ea\u4e2a profile \u80fd\u8bfb / \u589e / \u6539 / \u5220\u54ea\u4e9b\u8bb0\u5fc6", "\u8bfb\u4e0d\u5230\u5c42\u76ee\u5f55\uff1a": "\u8bfb\u4e0d\u5230\u5c42\u76ee\u5f55\uff1a", "\u8bfb\u4e0d\u5230\u8bbe\u7f6e\uff1a": "\u8bfb\u4e0d\u5230\u8bbe\u7f6e\uff1a", "\u8bfb\u53d6\u4e2d\u2026": "\u8bfb\u53d6\u4e2d\u2026", "\u8ddf\u5bf9\u65b9\u6bd4\uff1a": "\u8ddf\u5bf9\u65b9\u6bd4\uff1a", "\u8fd8\u6ca1\u6709 token\uff0c\u70b9 \uff0b \u65b0\u5efa": "\u8fd8\u6ca1\u6709 token\uff0c\u70b9 \uff0b \u65b0\u5efa", "\u8fd9\u4e2a\u6587\u4ef6\u4e0d\u662f\u5408\u6cd5 JSON": "\u8fd9\u4e2a\u6587\u4ef6\u4e0d\u662f\u5408\u6cd5 JSON", "\u8fdc\u7aef\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4f46\u4e0d\u80fd\u6539 \u2014\u2014 \u4ee5\u8fdc\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u52a8\u540c\u6b65\u65f6\u4f1a\u88ab\u8986\u76d6": "\u8fdc\u7aef\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4f46\u4e0d\u80fd\u6539 \u2014\u2014 \u4ee5\u8fdc\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u52a8\u540c\u6b65\u65f6\u4f1a\u88ab\u8986\u76d6", "\u8fde\u4e0a\u4e86\uff1a": "\u8fde\u4e0a\u4e86\uff1a", "\u8fde\u4e0d\u4e0a\uff1a": "\u8fde\u4e0d\u4e0a\uff1a", "\u8fde\u63a5\u4e2d\u2026": "\u8fde\u63a5\u4e2d\u2026", "\u9009\u4e00\u4e2a token\u2026": "\u9009\u4e00\u4e2a token\u2026", "\u9009\u4e00\u4e2a token\uff08\u6bcf\u4e2a token \u5c31\u662f\u4e00\u5957\u6743\u9650\uff09": "\u9009\u4e00\u4e2a token\uff08\u6bcf\u4e2a token \u5c31\u662f\u4e00\u5957\u6743\u9650\uff09", "\u91cd\u542f mem-serve \u540e\u624d\u5bf9\u5916\u751f\u6548": "\u91cd\u542f mem-serve \u540e\u624d\u5bf9\u5916\u751f\u6548", "\u91cd\u542f mem-serve \u624d\u751f\u6548": "\u91cd\u542f mem-serve \u624d\u751f\u6548", "\uff08\u4e00\u4efd\uff0c\u6309\u5404\u5c42\u7ec6\u5206\u8def\u5f84\u955c\u50cf\uff1a": "\uff08\u4e00\u4efd\uff0c\u6309\u5404\u5c42\u7ec6\u5206\u8def\u5f84\u955c\u50cf\uff1a", "\uff08\u542b mem.db\uff09": "\uff08\u542b mem.db\uff09", "\uff08\u670d\u52a1\u5668\u90a3\u4efd\u53e6\u5b58 ": "\uff08\u670d\u52a1\u5668\u90a3\u4efd\u53e6\u5b58 ", "\uff08\u70b9\u4e00\u4e0b\uff1a\u5168\u90e8\u7ed9 / \u5168\u90e8\u6536\u56de\uff09": "\uff08\u70b9\u4e00\u4e0b\uff1a\u5168\u90e8\u7ed9 / \u5168\u90e8\u6536\u56de\uff09", "\uff08\u843d\u5730 ": "\uff08\u843d\u5730 ", "\uff08\u90e8\u5206\uff09": "\uff08\u90e8\u5206\uff09", "\uff08\u9ed8\u8ba4 ~/.dsh\uff09": "\uff08\u9ed8\u8ba4 ~/.dsh\uff09", "\uff09": "\uff09", "\uff0c\u51b2\u7a81 ": "\uff0c\u51b2\u7a81 ", "\uff0c\u88ab\u62d2 ": "\uff0c\u88ab\u62d2 ", "\u8fd8\u6709 ": "\u8fd8\u6709 ", " \u4e2a \u00b7 \u7ee7\u7eed\u8f93\u5165\u7f29\u5c0f\u8303\u56f4": " \u4e2a \u00b7 \u7ee7\u7eed\u8f93\u5165\u7f29\u5c0f\u8303\u56f4", "\u7f51\u7edc\u5206\u4eab": "\u8bb0\u5fc6\u5171\u4eab", "\u8bb0\u5fc6\u540c\u6b65": "\u8bb0\u5fc6\u540c\u6b65", "\u53ea\u6709\u672c\u673a\u6709\u8fd9\u7bc7\uff08\u6ca1\u8fde\u8fdc\u7aef\uff0c\u4e5f\u6ca1\u6709\u4efb\u4f55\u5df2\u53d1\u51fa\u7684 token \u8986\u76d6\u5230\u5b83\uff09": "\u53ea\u6709\u672c\u673a\u6709\u8fd9\u7bc7\uff08\u6ca1\u8fde\u8fdc\u7aef\uff0c\u4e5f\u6ca1\u6709\u4efb\u4f55\u5df2\u53d1\u51fa\u7684 token \u8986\u76d6\u5230\u5b83\uff09", "\u53ea\u8bfb\u5206\u4eab\uff1a\u5bf9\u7aef\u53ea\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4e0d\u80fd\u6539 \u2014\u2014 \u4ee5\u5bf9\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u52a8\u540c\u6b65\u65f6\u4f1a\u88ab\u8986\u76d6": "\u53ea\u8bfb\u5171\u4eab\uff1a\u5bf9\u7aef\u53ea\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4e0d\u80fd\u6539 \u2014\u2014 \u4ee5\u5bf9\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u52a8\u540c\u6b65\u65f6\u4f1a\u88ab\u8986\u76d6", "\u53cc\u5411\u5171\u4eab\uff1a\u5bf9\u7aef\u4e5f\u80fd\u6539\u8fd9\u7bc7 \u2014\u2014 \u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/": "\u53cc\u5411\u5171\u4eab\uff1a\u5bf9\u7aef\u4e5f\u80fd\u6539\u8fd9\u7bc7 \u2014\u2014 \u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/", "\u53cc\u5411\u540c\u6b65\uff1a\u5bf9\u7aef\u4e5f\u80fd\u6539\u8fd9\u7bc7 \u2014\u2014 \u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/": "\u53cc\u5411\u540c\u6b65\uff1a\u5bf9\u7aef\u4e5f\u80fd\u6539\u8fd9\u7bc7 \u2014\u2014 \u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/", "\u5df2\u5bfc\u51fa\uff1a\u5c42\u5b9a\u4e49\uff08\u542b\u5c42\u7ea7\u987a\u5e8f\uff09+ \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token": "\u5df2\u5bfc\u51fa\uff1a\u5c42\u5b9a\u4e49\uff08\u542b\u5c42\u7ea7\u987a\u5e8f\uff09+ \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token", "\u53ea\u8bfb\u5206\u4eab\uff1a\u5bf9\u7aef\u53ea\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4e0d\u80fd\u6539 \u2014\u2014 \u672c\u673a\u7167\u5e38\u53ef\u4ee5\u7f16\u8f91\uff0c\u6539\u5b8c\u5bf9\u65b9\u4e0b\u6b21\u540c\u6b65\u624d\u6536\u5230\u65b0\u5185\u5bb9": "\u53ea\u8bfb\u5171\u4eab\uff1a\u5bf9\u7aef\u53ea\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4e0d\u80fd\u6539 \u2014\u2014 \u672c\u673a\u7167\u5e38\u53ef\u4ee5\u7f16\u8f91\uff0c\u6539\u5b8c\u5bf9\u65b9\u4e0b\u6b21\u540c\u6b65\u624d\u6536\u5230\u65b0\u5185\u5bb9", "\u81ea\u52a8\u540c\u6b65\u95f4\u9694\u8981\u586b\u6574\u6570\u5206\u949f\uff080 = \u5173\uff09": "\u81ea\u52a8\u540c\u6b65\u95f4\u9694\u8981\u586b\u6574\u6570\u5206\u949f\uff080 = \u5173\uff09", "\u5df2\u4fdd\u5b58\uff1a\u5173\u6389\u4e86\u81ea\u52a8\u540c\u6b65": "\u5df2\u4fdd\u5b58\uff1a\u5173\u6389\u4e86\u81ea\u52a8\u540c\u6b65", "\u6392\u5e8f\u6ca1\u4fdd\u5b58\u4e0a\uff1a": "\u6392\u5e8f\u6ca1\u4fdd\u5b58\u4e0a\uff1a", "\u5c42\u987a\u5e8f\u5df2\u4fdd\u5b58\uff08\u5de6\u4fa7\u6811\u5df2\u8ddf\u7740\u53d8\uff09": "\u5c42\u987a\u5e8f\u5df2\u4fdd\u5b58\uff08\u5de6\u4fa7\u6811\u5df2\u8ddf\u7740\u53d8\uff09", "\u5df2\u4fdd\u5b58\uff1a\u6bcf ": "\u5df2\u4fdd\u5b58\uff1a\u6bcf ", " \u5206\u949f\u81ea\u52a8\u540c\u6b65\u4e00\u6b21": " \u5206\u949f\u81ea\u52a8\u540c\u6b65\u4e00\u6b21", "tag \u6761\u4ef6\u4e0d\u5408\u6cd5": "tag \u6761\u4ef6\u4e0d\u5408\u6cd5", "\uff0c\u5148\u6539\u4e00\u4e0b\u518d\u68c0\u7d22": "\uff0c\u5148\u6539\u4e00\u4e0b\u518d\u68c0\u7d22", "\u53ea\u8bfb\u5171\u4eab\uff1a\u5bf9\u7aef\u53ea\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4e0d\u80fd\u6539 \u2014\u2014 \u672c\u673a\u7167\u5e38\u53ef\u4ee5\u7f16\u8f91\uff0c\u6539\u5b8c\u5bf9\u65b9\u4e0b\u6b21\u540c\u6b65\u624d\u6536\u5230\u65b0\u5185\u5bb9": "\u53ea\u8bfb\u5171\u4eab\uff1a\u5bf9\u7aef\u53ea\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4e0d\u80fd\u6539 \u2014\u2014 \u672c\u673a\u7167\u5e38\u53ef\u4ee5\u7f16\u8f91\uff0c\u6539\u5b8c\u5bf9\u65b9\u4e0b\u6b21\u540c\u6b65\u624d\u6536\u5230\u65b0\u5185\u5bb9", "\u53ea\u8bfb\u540c\u6b65\uff1a\u8fd9\u7bc7\u4ece\u4e3b\u670d\u52a1\u5668\u540c\u6b65\u4e0b\u6765\uff0c\u672c\u5730\u53ea\u80fd\u8bfb": "\u53ea\u8bfb\u540c\u6b65\uff1a\u8fd9\u7bc7\u4ece\u4e3b\u670d\u52a1\u5668\u540c\u6b65\u4e0b\u6765\uff0c\u672c\u5730\u53ea\u80fd\u8bfb", "\u6253\u4e0d\u5f00\u8fd9\u4e2a\u6587\u4ef6\uff1a": "\u6253\u4e0d\u5f00\u8fd9\u4e2a\u6587\u4ef6\uff1a", "\u62d6\u8fd9\u4e00\u884c\u53ef\u4ee5\u6539\u5c42\u7684\u663e\u793a\u987a\u5e8f\uff08\u5de6\u4fa7\u6811\u8ddf\u7740\u53d8\uff09": "\u62d6\u8fd9\u4e00\u884c\u53ef\u4ee5\u6539\u5c42\u7684\u663e\u793a\u987a\u5e8f\uff08\u5de6\u4fa7\u6811\u8ddf\u7740\u53d8\uff09", " \u00b7 \u7ed9\u4e86 ": " \u00b7 \u7ed9\u4e86 ", "\uff08\u5199\u843d\u70b9 ": "\uff08\u5199\u843d\u70b9 ", " \u7bc7\u5185\u5bb9\u4e0d\u540c": " \u7bc7\u5185\u5bb9\u4e0d\u540c", " \u00b7 ": " \u00b7 ", "\u81ea\u52a8\u540c\u6b65": "\u81ea\u52a8\u540c\u6b65", "\u5206\u949f\u81ea\u52a8\u540c\u6b65\u4e00\u6b21\uff080 = \u5173\uff09": "\u5206\u949f\u81ea\u52a8\u540c\u6b65\u4e00\u6b21\uff080 = \u5173\uff09", "\uff08\u7a7a\uff09": "\uff08\u7a7a\uff09", "\u6587\u4ef6": "\u6587\u4ef6", "\u7247\u6bb5": "\u7247\u6bb5", "\u62ec\u53f7 \u00b7 \u70b9\u4e00\u4e0b\u5207 ( \u2194 )": "\u62ec\u53f7 \u00b7 \u70b9\u4e00\u4e0b\u5207 ( \u2194 )", "\u70b9\u7b26\u53f7\u5207\u6362 \u4e0e \u2192 \u6216 \u2192 \u975e \u00b7 \u00d7 \u5220\u9664": "\u70b9\u7b26\u53f7\u5207\u6362 \u4e0e \u2192 \u6216 \u2192 \u975e \u00b7 \u00d7 \u5220\u9664", "\u5220\u9664\u8fd9\u4e2a\u6761\u4ef6": "\u5220\u9664\u8fd9\u4e2a\u6761\u4ef6", "tag \u7b5b\u9009\u2026\uff08\u8f93\u5165 / \u770b\u7b26\u53f7\uff09": "tag \u7b5b\u9009\u2026\uff08\u8f93\u5165 / \u770b\u7b26\u53f7\uff09", "\u6e05\u7a7a\u5168\u90e8 tag \u6761\u4ef6": "\u6e05\u7a7a\u5168\u90e8 tag \u6761\u4ef6", "\u6761\u4ef6\u4e0d\u6210\u7acb\u65f6\u4e0d\u4f1a\u53d1\u51fa\u68c0\u7d22": "\u6761\u4ef6\u4e0d\u6210\u7acb\u65f6\u4e0d\u4f1a\u53d1\u51fa\u68c0\u7d22", "\u63d2\u5165\u4e00\u4e2a\u62ec\u53f7": "\u63d2\u5165\u4e00\u4e2a\u62ec\u53f7", "\u4e0b\u4e00\u4e2a tag \u7528\u8fd9\u4e2a\u7b26\u53f7": "\u4e0b\u4e00\u4e2a tag \u7528\u8fd9\u4e2a\u7b26\u53f7", "\uff09\uff0c\u6539\u5728\u9762\u677f\u91cc\u770b": "\uff09\uff0c\u6539\u5728\u9762\u677f\u91cc\u770b", "\u5df2\u6253\u5f00\u6240\u5728\u76ee\u5f55\uff1a": "\u5df2\u6253\u5f00\u6240\u5728\u76ee\u5f55\uff1a", "\u6253\u4e0d\u5f00\u6240\u5728\u76ee\u5f55\uff08": "\u6253\u4e0d\u5f00\u6240\u5728\u76ee\u5f55\uff08", "\u6ca1\u627e\u5230\u6587\u4ef6\u7ba1\u7406\u5668\uff0c\u6539\u5728\u4e0b\u9762\u663e\u793a\uff1a": "\u6ca1\u627e\u5230\u6587\u4ef6\u7ba1\u7406\u5668\uff0c\u6539\u5728\u4e0b\u9762\u663e\u793a\uff1a"};
+    const UI_EN = {"\u589e": "C", "\u67e5": "R", "\u6539": "U", "\u5220": "D", "\u589e\uff08\u53ea\u5f80\u91cc\u653e\u65b0\u7684\uff0c\u4e0d\u6539\u4e0d\u5220\uff09": "C \u2014 create new only", "\u67e5\uff08\u80fd\u67e5\u770b\u548c\u641c\u7d22\uff09": "R \u2014 read & search", "\u6539\uff08\u80fd\u6539\u5df2\u6709\u7684\uff09": "U \u2014 update existing", "\u5220\uff08\u80fd\u5220\u9664\uff09": "D \u2014 delete", " / \u5171 ": " / of ", " \u00b7 \u5171 ": " \u00b7 of ", " \u00b7 \u70b9\u4e00\u4e0b\u76f4\u63a5\u5728\u4e0b\u9762\u6253\u5f00": " \u00b7 click to open below", " \u4e2a": "", " \u4e2a tag": " tags", " \u4e2a\u6587\u4ef6": " files", " \u4e2a\u80f6\u56ca": " chips", " \u5b57": " chars", " \u6761": "", " \u6761\uff0c\u53ea\u663e\u793a\u524d ": " shown, first ", " \u6bb5": " chunks", " \u7b5b\u9009": " Filter", "(\u7a7a)": "(empty)", "- `#` \u6807\u9898\u4f1a\u53d8\u6210\u5927\u5b57\n": "- `#` headings become large text\n", "- `**\u7c97\u4f53**`\u3001\u884c\u5185\u4ee3\u7801\u3001\u5217\u8868\u3001\u5f15\u7528\u3001\u4ee3\u7801\u5757\u90fd\u4f1a\u6b63\u5e38\u663e\u793a\n": "- `**bold**`, inline code, lists, quotes and code blocks all render normally\n", "- \u957f\u6587\u6863\u53ef\u4ee5\u76f4\u63a5\u5f80\u4e0b\u6eda\uff0c\u4e0d\u7528\u6324\u5728\u5c0f\u7a97\u91cc": "- Long documents scroll in place \u2014 no cramped box", "DSH\u672c\u4f53": "DSH core", "importance 0~100\uff1a\u8fd9\u6761\u8bb0\u5fc6\u88ab\u68c0\u7d22\u547d\u4e2d\u7684\u6b21\u6570\u6362\u7b97\u6765\u7684\uff08\u6bcf\u6b21 +3\uff0c\u6bcf\u5929 \u00d70.995\uff09": "importance 0\u2013100: derived from how often this memory is retrieved (+3 per hit, \u00d70.995 per day)", "tag \u7b5b\u9009\u2026\uff08\u53ef\u591a\u9009\uff09": "filter by tag\u2026 (multi-select)", "\u2190 \u8fd4\u56de\u7ed3\u679c\u5217\u8868\uff08": "\u2190 back to results (", "\u25cf \u672a\u4fdd\u5b58": "\u25cf unsaved", "\u2713 \u6b63\u5728\u68c0\u7d22": "\u2713 searching", "\u2715 \u6536\u8d77": "\u2715 collapse", "\u2717 \u4e0d\u68c0\u7d22": "\u2717 not searched", "\u2b06\ufe0f \u63d0\u5230\u70ed\u533a": "\u2b06\ufe0f promote to hot", "\u2b07\ufe0f \u63d0\u5230\u51b7\u533a": "\u2b07\ufe0f move to cold", "\u3010\u51b7\u533a\u5f52\u6863\u3011": "[cold archive]", "\u4e0a\u4e0b\u6587": "context", "\u4fdd\u5b58": "Save", "\u4fdd\u5b58\u5931\u8d25": "Save failed", "\u4fdd\u5b58\u5931\u8d25\uff1a": "Save failed: ", "\u4fdd\u5b58\u5c5e\u6027": "Save properties", "\u4fdd\u5b58\u6574\u7bc7": "Save whole file", "\u4fee\u6539": "Modified", "\u4fee\u6539 ": "Modified ", "\u4fee\u6539\u6709\u65f6\u95f4": "modified time set", "\u501f\u9274": "reference", "\u5168\u90e8\u5206\u7c7b": "All categories", "\u5168\u90e8\u5c42": "All layers", "\u5173\u952e\u8bcd": "Keywords", "\u5173\u952e\u8bcd\u7528\u7a7a\u683c\u5206\u9694": "separate keywords with spaces", "\u5173\u95ed": "Close", "\u6536\u8d77\u5de6\u4fa7\u680f": "Collapse sidebar", "\u5c55\u5f00\u5de6\u4fa7\u680f": "Expand sidebar", "\u6309\u4f4f\u5de6\u53f3\u62d6\uff1a\u8c03\u5de6\u680f\u5bbd\u5ea6 \u00b7 \u53cc\u51fb\u6062\u590d\u9ed8\u8ba4": "Drag to resize the sidebar \u00b7 double-click to reset", "\u5199\u4e0b\u65b0\u6761\u76ee\uff0c\u518d\u70b9\u300c\u4fdd\u5b58\u300d": "write a new entry, then click Save", "\u51b7": "cold", "\u672c\u5730": "local", "\u5171\u4eab": "shared", "\u5206\u4eab": "shared", "\u540c\u6b65": "sync", "\u5b58\u653e\u4f4d\u7f6e": "Storage location", "\u6539\u4f4d\u7f6e": "Move", "\u4e0d\u80fd\u642c": "fixed", "\u5bfc\u51fa\u914d\u7f6e": "Export config", "\u5bfc\u5165\u914d\u7f6e": "Import config", "\u53ea\u6709\u672c\u673a\u6709\u8fd9\u7bc7\uff08\u6ca1\u8fde\u8fdc\u7aef\uff0c\u6216\u8fdc\u7aef\u6743\u9650\u6ca1\u8986\u76d6\u5230\u5b83\uff09": "This entry exists only on this machine (no remote configured, or the remote grant does not cover it)", "\u8fdc\u7aef\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4f46\u4e0d\u80fd\u6539 \u2014\u2014 \u4ee5\u8fdc\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u52a8\u540c\u6b65\u65f6\u4f1a\u88ab\u8986\u76d6": "The remote can read this entry but not write it \u2014 the remote always wins; local edits get overwritten on sync", "\u53cc\u5411\u540c\u6b65\uff1a\u4e24\u8fb9\u90fd\u80fd\u6539\uff0c\u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/": "Two-way sync: both sides can edit; merge is three-way and unsolved conflicts land in conflict/", "\u53ea\u8bfb\u6388\u6743\uff1a\u8fd9\u7bc7\u4ee5\u8fdc\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u4e86\u540c\u6b65\u65f6\u4f1a\u88ab\u8fdc\u7aef\u8986\u76d6": "Read-only grant: the remote wins, so local edits get overwritten on sync", "\u51b7\u533a\u8bb0\u5fc6": "Cold memory", "\u51b7\u533a\uff1a\u8d85\u7a97\u53e3\u7684\u65e7\u6d41\u6c34 / \u642c\u8fdb archived/ \u7684\u5f52\u6863\u3002\u5c42\u540d\u4e0d\u53d8\uff0c\u662f\u8def\u5f84\u81ea\u5df1\u7f16\u7801\u4e86\u51b7\u70ed\u3002": "Cold: stream entries past the window, plus anything moved into archived/. Layer names stay the same \u2014 the path alone encodes hot/cold.", "\u5206\u7c7b": "Category", "\u5206\u7c7b ": "Category ", "\u521b\u5efa": "Created", "\u521b\u5efa ": "Created ", "\u521b\u5efa\u6709\u65f6\u95f4": "created time set", "\u5220\u9664": "Delete", "\u5237\u65b0": "Refresh", "\u52a0\u8f7d\u4e2d\u2026": "Loading\u2026", "\u539f\u6587": "Raw", "\u53d6\u6d88": "Cancel", "\u53ea\u770b\u51b7\u533a": "cold only", "\u53ea\u770b\u70ed\u533a": "hot only", "\u547d\u4e2d ": "hits ", "\u5728 Finder \u4e2d\u6253\u5f00\u8fd9\u4e2a\u76ee\u5f55": "Reveal this directory in Finder", "\u5b8c\u6210": "Done", "\u5c42 ": "layer ", "\u5c55\u5f00\u5168\u90e8 ": "expand all ", "\u5c5e\u6027\u4fdd\u5b58\u5931\u8d25": "Failed to save properties", "\u5de6\u6811\u5df2\u540c\u6b65\u53ea\u663e\u793a\u547d\u4e2d\u7684\u6587\u4ef6\uff1b\u70b9\u300c\u5237\u65b0\u300d\u6062\u590d\u521d\u59cb\u6761\u4ef6": "Tree filtered to matching files; click Refresh to reset", "\u5de6\u8fb9\u70b9\u5f00\u4efb\u610f\u4e00\u6761\u8bb0\u5fc6\uff0c\u8fd9\u91cc\u5c31\u80fd\u770b\u5230\u539f\u6587\uff0c**\u9ed8\u8ba4\u6e32\u67d3\u6210\u5e26\u5c42\u7ea7\u7684\u6392\u7248**\u3002\n\n": "Pick any entry on the left and its raw text shows up here, **rendered with structure by default**.\n\n", "\u5df2\u4fdd\u5b58": "Saved", "\u5df2\u4fdd\u5b58\u5e76\u91cd\u65b0\u7d22\u5f15": "Saved and re-indexed", "\u5df2\u4fdd\u5b58\u6574\u7bc7\u5e76\u91cd\u65b0\u7d22\u5f15": "Whole file saved and re-indexed", "\u5df2\u5220\u9664\u8fd9\u4e00\u6761": "Entry deleted", "\u5df2\u590d\u5236\u8def\u5f84": "Path copied", "\u5df2\u8f6c\u533a": "Moved", "\u5df2\u9a8c\u8bc1": "verified", "\u5faa\u73af": "Loop", "\u6062\u590d\u521d\u59cb\u6761\u4ef6\uff1a\u6e05\u7a7a\u641c\u7d22\u4e0e\u7b5b\u9009\u3001\u5c42\u56de\u5230\u300c\u5168\u90e8\u5c42\u300d\u3001\u53ea\u770b\u70ed\u533a": "Reset: clear search and filters, all layers, hot only", "\u60f3\u6539\u5c31\u70b9\u53f3\u4e0a\u89d2\u300c\u7f16\u8f91\u300d\uff1b\u6539\u5b8c\u70b9\u300c\u4fdd\u5b58\u300d\u5199\u56de\u78c1\u76d8\u5e76\u81ea\u52a8\u91cd\u65b0\u7d22\u5f15\u3002\u70b9\u300c\u5220\u9664\u300d\u8981\u5148\u70b9\u4e24\u6b21\u3002\n\n": "Click **Edit** in the top right to change it; **Save** writes back to disk and re-indexes. **Delete** needs two clicks.\n\n", "\u6253\u4e0d\u5f00\u8fd9\u4e00\u6761": "Could not open this entry", "\u6253\u4e0d\u5f00\u8fd9\u4e2a\u6587\u4ef6": "Could not open this file", "\u6253\u5f00": "Open", "\u6280\u672f\u5b57\u6bb5 ": "technical fields ", "\u6280\u80fd": "Skills", "\u6280\u80fd\u8fed\u4ee3\u5386\u53f2\uff08archived/skills/\uff09\u4f4f\u5728\u51b7\u533a\uff0c\u9ed8\u8ba4\u4e0d\u641c\u3002": "Skill iteration history (archived/skills/) lives in cold storage and is not searched by default.", "\u628a\u6574\u4e2a\u6587\u4ef6\u79fb\u56de ~/.dsh/\uff08\u70ed\u533a\uff09\u3002\u51b7\u70ed\u53ea\u7531\u8def\u5f84\u51b3\u5b9a\uff0c\u79fb\u52a8\u5373\u8f6c\u533a\u3002": "Move the whole file back under ~/.dsh/ (hot). Only the path decides hot/cold \u2014 moving is the switch.", "\u628a\u6574\u4e2a\u6587\u4ef6\u79fb\u8fdb ~/.dsh/archived/\uff08\u51b7\u533a\uff09\uff0c\u5b83\u5c31\u4e0d\u4f1a\u518d\u51fa\u73b0\u5728\u9ed8\u8ba4\u68c0\u7d22\u91cc\u3002": "Move the whole file into ~/.dsh/archived/ (cold) and it stops showing up in default search.", "\u628a\u8fd9\u4e00\u6bb5\u53d6\u56de\u539f\u6587\u4ef6\uff0c\u63d2\u56de\u5b83\u539f\u6765\u7684\u4f4d\u7f6e\uff08\u6309\u5b58\u6863\u6807\u8bb0\u91cc\u7684 after\uff09\u3002": "Take this section back into its source file, at its original position (using the after marker).", "\u628a\u8fd9\u4e00\u8282\u526a\u51fa\u6765\u5b58\u8fdb archived/ \u540c\u540d\u6587\u4ef6\uff08\u539f\u6587\u4ef6\u5c11\u4e00\u8282\uff0c\u4e0d\u5220\u5185\u5bb9\uff09\u3002\u9002\u5408\u628a\u8fed\u4ee3\u5386\u53f2\u3001\u65e7\u7248\u672c\u6c89\u5230\u51b7\u533a\u3002": "Cut this section into a same-named file under archived/ (the source keeps everything else). Good for sinking iteration history into cold storage.", "\u641c\u7d22\u8bcd\u548c\u7b5b\u9009\u6761\u4ef6\u90fd\u662f\u7a7a\u7684": "Search and filters are both empty", "\u641c\u8bb0\u5fc6\u2026\uff08\"\u8bcd\" = \u5fc5\u542b\uff09": "search memory\u2026 (\"word\" = must contain)", "\u64cd\u4f5c\u5931\u8d25": "Operation failed", "\u6536\u8d77": "Collapse", "\u6536\u8d77 tag": "collapse tags", "\u6536\u8d77\u7ed3\u679c\u680f\uff08\u7ed3\u679c\u4e0d\u4e22\uff0c\u70b9\u300c\u8fd4\u56de\u7ed3\u679c\u5217\u8868\u300d\u8fd8\u5728\uff09": "Collapse the results bar (results are kept \u2014 use \"back to results\")", "\u6539\u6807\u9898/\u5206\u7c7b/\u5173\u952e\u8bcd/\u7b80\u4ecb": "edit title / category / keywords / description", "\u6587\u4ef6 ": "file ", "\u65b0\u589e\u4e00\u6761": "New entry", "\u65b0\u589e\u6761\u76ee": "New entry", "\u65e0\u547d\u4e2d": "no hits", "\u663e\u793a\u5168\u90e8 ": "show all ", "\u6807\u9898": "Title", "\u6811\u52a0\u8f7d\u5931\u8d25": "Failed to load tree", "\u6838\u5fc3": "Core", "\u684c\u9762": "Desktop", "\u68c0\u7d22": "Search", "\u6b63\u5728\u7528 Chrome \u6253\u5f00\u539f\u6587\u2026": "Opening raw text in Chrome\u2026", "\u6ca1\u6709\u547d\u4e2d\u3002\u6362\u4e2a\u8bf4\u6cd5\uff0c\u6216\u7528\u540c\u4e49\u8bcd/\u82f1\u6587\u540d/\u62a5\u9519\u539f\u6587\u518d\u8bd5\u3002": "No hits. Rephrase it, or try a synonym / English name / the verbatim error text.", "\u6ca1\u6709\u547d\u4e2d\u7684\u6587\u4ef6\uff08\u70b9\u53f3\u4e0a\u300c\u5237\u65b0\u300d\u6062\u590d\u5168\u6811\uff09": "No matching files (click Refresh to restore the tree)", "\u6e05\u7a7a\u7b5b\u9009": "Clear filters", "\u6e32\u67d3\u51fa\u9519\uff1a": "Render error: ", "\u70b9\u300c\u51b7\u533a\u8bb0\u5fc6\u300d\u6309\u94ae\u6216\u5728\u8fd9\u91cc\u52a0 --all \u624d\u4f1a\u8fdb\u7ed3\u679c\u3002": "Click the \"Cold memory\" button, or add --all here, to include it.", "\u70b9\u51fb\u590d\u5236\u5b8c\u6574\u8def\u5f84\n": "click to copy the full path\n", "\u70ed": "hot", "\u70ed\u533a / \u51b7\u533a\u90fd\u5173\u7740 \u2014\u2014 \u5728\u7edf\u8ba1\u6761\u4e0a\u70b9\u5f00\u4e00\u4e2a\u624d\u6709\u4e1c\u897f\u770b": "Both hot and cold are off \u2014 turn one on in the stats bar to see anything", "\u70ed\u533a\u8bb0\u5fc6": "Hot memory", "\u70ed\u533a\uff1a\u8fd1\u671f\u6d41\u6c34 + \u5168\u90e8\u7ed3\u8bba\u5c42\u3002\u9ed8\u8ba4\u68c0\u7d22\u8303\u56f4\u3002": "Hot: recent stream plus every distilled layer. The default search scope.", "\u7247\u6bb5 ": "chunk ", "\u7247\u6bb5\u64cd\u4f5c\u5931\u8d25": "Chunk operation failed", "\u7528 Chrome \u6253\u5f00\u8fd9\u4e00\u8f6e\u7684**\u5b8c\u6574\u539f\u59cb\u5bf9\u8bdd**\uff08\u539f\u6587\uff0c\u672a\u7ecf\u538b\u7f29\uff09": "Open this round's **full raw conversation** in Chrome (uncompressed)", "\u7528\u9ed8\u8ba4\u5e94\u7528\u6253\u5f00\u8fd9\u4e2a\u6587\u4ef6": "Open this file in its default app", "\u786e\u8ba4\u5220\u9664\uff1f": "Delete for sure?", "\u793e\u4ea4": "Social", "\u79fb\u9664": "Remove", "\u7b2c ": "round ", "\u7b80\u4ecb": "Description", "\u7b80\u4ecb\uff1a": "Description: ", "\u7f16\u8f91": "Edit", "\u8349\u7a3f": "draft", "\u8bb0\u5fc6": "Memory", "\u8bb0\u5fc6\u4e0d\u8fdb\u4e0a\u4e0b\u6587\uff0c\u53ea\u88ab\u68c0\u7d22\u3002\u8fd9\u91cc\u662f\u5168\u90e8\u8bb0\u5fc6\u7684\u5168\u8c8c\u2014\u2014\u70b9\u5f00\u5c31\u80fd\u8bfb\uff0c\u4e5f\u80fd\u6539\uff0c\u6539\u5b8c\u7acb\u5373\u751f\u6548\u3002": "Memory never enters the context; it is only searched. This is the whole picture \u2014 open any entry to read or edit it, and changes take effect immediately.", "\u8bcd\\": "word\\", "\u8bf7\u6c42\u5931\u8d25": "Request failed", "\u8bf7\u6c42\u5931\u8d25\uff1a": "Request failed: ", "\u8bfb\u4e0d\u5230\u7d22\u5f15\uff08Host \u8def\u7531\u6ca1\u8d77\u6765\uff1f\uff09": "Cannot read the index (is the host route up?)", "\u8d85\u7a97\u53e3\u7684\u65e7\u6d41\u6c34 + \u642c\u8fdb archived/ \u7684\u5f52\u6863\uff08\u5c42\u540d\u4e0d\u53d8\uff0c\u8def\u5f84\u81ea\u5df1\u7f16\u7801\u51b7\u70ed\uff09\u3002\u9ed8\u8ba4\u4e0d\u9009\uff0c\u70b9\u5f00\u5c31\u91cd\u641c": "Stream entries past the window plus anything in archived/ (layer names unchanged \u2014 the path encodes hot/cold). Off by default; turning it on re-searches.", "\u8f6c\u533a\u5931\u8d25": "Move failed", "\u8fd1\u671f\u6d41\u6c34 + \u5168\u90e8\u7ed3\u8bba\u5c42\u3002\u9ed8\u8ba4\u9009\u4e2d": "Recent stream plus every distilled layer. On by default.", "\u8fd8\u539f": "Restore", "\u8fd9\u4e2a\u5c42\u6ca1\u52fe\u9009\uff08\u5728\u300c\u7b5b\u9009 \u2192 \u5168\u90e8\u5c42\u300d\u91cc\u52fe\u4e0a\uff09": "This layer is not selected (tick it under Filter \u2192 All layers)", "\u91cd\u8981": "Importance", "\u91cd\u8981 ": "imp ", "\u91cd\u8981\u6027\u4e0a\u9650\uff080~100\uff09": "importance upper bound (0\u2013100)", "\u91cd\u8981\u6027\u4e0b\u9650\uff080~100\uff09\u00b7 \u226585 \u6838\u5fc3 \u00b7 65~84 \u5df2\u9a8c\u8bc1 \u00b7 <65 \u8349\u7a3f": "importance lower bound (0\u2013100) \u00b7 \u226585 core \u00b7 65\u201384 verified \u00b7 <65 draft", "\u9884\u89c8": "Preview", "\u9ad8\u7ea7\u641c\u7d22\uff1a\u5c42 / \u5206\u7c7b / \u91cd\u8981 / tag / \u521b\u5efa\u00b7\u4fee\u6539\u65f6\u95f4": "Advanced: layer / category / importance / tag / created\u00b7modified time", "\uff08\u5171 ": "(", "\uff08\u70b9\u540d\u5b57\u770b\u6574\u7bc7\uff0c\u70b9\u4e09\u89d2\u5c55\u5f00\uff09": "(click a name for the whole file, click the triangle to expand)", "\ud83d\udca1 \u51b7\u533a\u8fd8\u6709 ": "\ud83d\udca1 cold also has ", "\ud83d\udce4 \u6062\u590d\u56de\u539f\u4f4d": "\ud83d\udce4 restore to original position", "\ud83d\udce6 \u5b58\u6863\u8fd9\u4e00\u8282": "\ud83d\udce6 archive this section", "": "", "\n\n\u7a0b\u5e8f\uff08bin/ projects/ telegram/\uff09\u4e0d\u52a8\u3002": "\n\nPrograms (bin/ projects/ telegram/) stay put.", "\n\u5171 ": "\ntotal ", " \u00b7 \u51b7 ": " \u00b7 cold ", " \u4e2a\u6587\u4ef6 \u00b7 ": " files \u00b7 ", " \u4efd .conflict- \u526f\u672c\uff0c\u672c\u5730\u8fd9\u7a3f\u6ca1\u52a8\uff09": " .conflict copies; this local draft untouched)", " \u5c42": " layer", " \u6761\u8def\u5f84\uff1a": " paths: ", " \u6bb5\uff0c\u53ea\u663e\u793a\u524d ": " segments, first ", " \u7bc7": " entries", " \u7bc7\u4e00\u6837 \u00b7 ": " identical \u00b7 ", " \u7bc7\u4f60\u8fd9\u8fb9\u591a\u51fa\u6765": " only on this side", " \u7bc7\u4f60\u8fd9\u91cc\u6ca1\u6709 \u00b7 ": " missing here \u00b7 ", " \u7bc7\u5185\u5bb9\u4e0d\u540c \u00b7 ": " differ \u00b7 ", " \u884c": " rows", " \u884c\uff08shift \u70b9\u4e00\u884c\u53ef\u6574\u6bb5\u9009\uff1bshift \u70b9\u65b9\u6846 = \u6574\u6bb5\u6253\u8fd9\u4e00\u4f4d\uff09": " rows (shift-click a row selects the whole block; shift-click a box sets the whole block)", "- `rules` \u8ddf\u7740 `AGENTS.md`\u3001`skills` \u8ddf\u7740\u6280\u80fd\u76ee\u5f55\uff0c\u8fd9\u4e24\u5c42\u4e0d\u80fd\u6539": "- `rules` follows `AGENTS.md`, `skills` follows the skills directory \u2014 these two cannot move", "- \u4e3b\u8def\u5f84\u53ea\u6709\u4e00\u4efd\uff0c\u53ef\u4ee5\u6307\u5230 `.dsh` \u4e4b\u5916\uff1b\u6539\u5b83\u4f1a\u8fde `mem.db` \u4e00\u8d77\u6574\u4f53\u642c\n": "- There is one main path and it may point outside `.dsh`; changing it moves `mem.db` along\n", "- \u51b7\u533a\u662f\u70ed\u533a\u7ed3\u6784\u7684\u955c\u50cf\uff1a`docs` \u2194 `archived/docs`\u3001`logs/changelog` \u2194 `archived/logs/changelog`\n": "- Cold mirrors the hot layout: `docs` \u2194 `archived/docs`, `logs/changelog` \u2194 `archived/logs/changelog`\n", "- \u7ec6\u5206\u8def\u5f84\u4e00\u5f8b\u76f8\u5bf9\u4e3b\u8def\u5f84\uff08\u5199 `docs`\uff0c\u4e0d\u662f `/home/\u2026/docs`\uff09\n": "- Sub-paths are always relative to the main path (`docs`, not `/home/\u2026/docs`)\n", "mem-serve \u5df2\u81ea\u52a8\u91cd\u542f\uff0c\u5bf9\u65b9\u7acb\u523b\u8fde\u4e0d\u4e0a": "mem-serve restarted \u2014 the peer loses access immediately", "mem-serve \u5df2\u81ea\u52a8\u91cd\u542f\uff0c\u7acb\u5373\u53ef\u7528": "mem-serve restarted \u2014 live immediately", "token \u5df2\u590d\u5236": "token copied", "\u2190 \u8fd4\u56de": "\u2190 back", "\u26a0\ufe0f \u642c\u5b8c\u5bf9\u4e0d\u4e0a\uff1a": "\u26a0\ufe0f mismatch after the move: ", "\u3002\u6743\u9650\u89c1\u4e0b\uff08\u53ea\u6709\u5bf9\u65b9\u80fd\u6539\uff09": ". Permissions below (only the peer can change them)", "\u300d": "\u201d", "\u300d\u2014\u2014 ": "\u201d \u2014 ", "\u4e0d\u540c\u7684\uff1a": "differ: ", "\u4e0d\u662f\u672c\u63d2\u4ef6\u5bfc\u51fa\u7684\u914d\u7f6e\uff08\u7f3a kind\uff09": "not an export from this plugin (missing kind)", "\u4e3b\u670d\u52a1\u5668\u7ed9\u4f60\u7684 token": "the token the main server gave you", "\u4e3b\u8def\u5f84": "Main path", "\u4e3b\u8def\u5f84\u6539\u6210\u54ea\uff1f\uff08\u7edd\u5bf9\u8def\u5f84\uff0c\u7559\u7a7a = ~/.dsh\uff09\n\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u4f1a\u6574\u4f53\u642c\u8fc7\u53bb\uff08\u5305\u62ec mem.db\uff09\n\n\u73b0\u5728\u662f\uff1a": "New main path? (absolute, blank = ~/.dsh)\nEvery memory file moves over (mem.db included)\n\nCurrently: ", "\u4e3b\u8def\u5f84\u8981\u7ed9\u7edd\u5bf9\u8def\u5f84\uff08\u6216\u7559\u7a7a = ~/.dsh\uff09": "Main path must be absolute (or blank = ~/.dsh)", "\u4f1a\u628a\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u6574\u4f53\u642c\u5230\uff1a\n": "All memory files will move to:\n", "\u4f1a\u771f\u7684\u628a\u6574\u4e2a\u51b7\u533a\u642c\u8fc7\u53bb\uff08\u4e0d\u662f\u8f6f\u94fe\uff09\uff1a\n": "The whole cold zone will really move (not a symlink):\n", "\u4f1a\u771f\u7684\u628a\u6587\u4ef6\u642c\u8fc7\u53bb\uff08\u4e0d\u662f\u8f6f\u94fe\uff09\uff1a\n": "Files will really move (not a symlink):\n", "\u4fdd\u5b58\u5e76\u8fde\u63a5": "Save & connect", "\u5148\u300c\u4fdd\u5b58\u5e76\u8fde\u63a5\u300d\u62ff\u5230\u6743\u9650\u518d\u540c\u6b65": "Save & connect first to get permissions before syncing", "\u5148\u586b\u670d\u52a1\u5668\u7f51\u5740\u548c token": "Fill in the server URL and token first", "\u5168\u9009": "Select all", "\u5199\u843d\u70b9 ": "Writes to ", "\u51b7\u533a": "Cold zone", "\u51b7\u533a\u7edf\u4e00\u653e\u5728\u54ea\u4e2a\u5b50\u8def\u5f84\uff1f\uff08\u76f8\u5bf9\u4e3b\u8def\u5f84\uff0c\u9ed8\u8ba4 archived\uff09\n\n\u73b0\u5728\u662f\uff1a": "Cold zone sub-path? (relative to the main path, default archived)\n\nCurrently: ", "\u5220\u9664\u5931\u8d25\uff1a": "Delete failed: ", "\u53ea\u80fd\u5199\u76f8\u5bf9\u4e3b\u8def\u5f84\u7684\u5b50\u8def\u5f84\uff0c\u4e0d\u662f\u7edd\u5bf9\u8def\u5f84": "Must be a sub-path relative to the main path, not absolute", "\u540c\u6b65\u5931\u8d25": "Sync failed", "\u540c\u6b65\u5931\u8d25\uff1a": "Sync failed: ", "\u540c\u6b65\u5b8c\u6210\uff1a\u62c9\u56de ": "Sync done: pulled ", "\u56fa\u5b9a": "fixed", "\u590d\u5236\u5931\u8d25\uff0c\u624b\u52a8\u9009\u4e2d\u590d\u5236\uff1a": "Copy failed \u2014 select and copy manually: ", "\u5b50\u8def\u5f84\u4e0d\u80fd\u7559\u7a7a": "Sub-path cannot be empty", "\u5bf9\u65b9\u7ed9\u4f60\uff1a": "The peer gives you: ", "\u4e0a\u6b21\u5171\u4eab": "Last shared", "\u8fd8\u6ca1\u6709\u4eba\u540c\u6b65\u8fc7": "Nobody has synced yet", "\u5bf9\u65b9\u586b": "Peer fills", "\u672c\u5730IP": "LAN IP", "\u516c\u7f51IP": "Public IP", "\u63a2\u6d4b\u4e0d\u5230": "unavailable", "\u672c\u673a\u7aef\u53e3": "Local port", "\u6536\u8d77\u4e0a\u65b9\u641c\u7d22\u4e0e\u6807\u9898": "Collapse top bar", "\u5c55\u5f00\u4e0a\u65b9\u641c\u7d22\u4e0e\u6807\u9898": "Expand top bar", "\u6536\u8d77 tags \u4e0e\u7b80\u4ecb": "Collapse tags & intro", "\u5c55\u5f00 tags \u4e0e\u7b80\u4ecb": "Expand tags & intro", "\u7aef\u53e3\u8981\u662f 0~65535 \u7684\u6574\u6570\uff080 = \u81ea\u52a8\u6311\u4e00\u4e2a\uff09": "Port must be an integer 0~65535 (0 = pick one automatically)", "\u4fdd\u5b58\u7aef\u53e3": "Save port", "\u6539\u5b8c mem-serve \u4f1a\u91cd\u542f\uff0c\u5bf9\u65b9\u8981\u62ff\u65b0\u7aef\u53e3\u91cd\u8fde": "mem-serve restarts; the peer must reconnect on the new port", "\u5171\u4eab\u65e5\u5fd7": "Share log", "\u4e0a\u6b21\u540c\u6b65": "Last synced", "\u8fd8\u6ca1\u540c\u6b65\u8fc7": "Not synced yet", "\u540c\u6b65\u65e5\u5fd7": "Sync log", "\u590d\u5236": "Copy", "\u5df2\u590d\u5236\uff1a": "Copied: ", "\u7aef\u53e3\u8981\u662f 1~65535 \u7684\u6574\u6570": "Port must be an integer 1~65535", "\u5bf9\u65b9\u8fd8\u6ca1\u7ed9\u4f60\u4efb\u4f55\u6761\u76ee": "The peer has not shared anything with you yet", "\u8fd8\u6ca1\u6709\u540c\u6b65\uff1a\u5148\u5728\u4e0a\u9762\u586b\u670d\u52a1\u5668\u548c token\uff0c\u70b9\u300c\u4fdd\u5b58\u5e76\u8fde\u63a5\u300d": "Not syncing yet: fill in the server and token above, then click Save and connect", "\u5bf9\u9762\u6ca1\u56de\u8bdd": "No reply from the peer", "\u5bfc\u5165\u4e2d\u2026": "Importing\u2026", "\u5bfc\u5165\u4f1a\u8986\u76d6\u73b0\u5728\u7684\u5c42\u5b9a\u4e49\u548c token \u6743\u9650\uff0c\u786e\u5b9a\uff1f\n\n\u914d\u7f6e\u91cc\u6709 ": "Import overwrites the current layers and token permissions. Sure?\n\nThe config has ", "\u5bfc\u5165\u5931\u8d25\uff1a": "Import failed: ", "\u5bfc\u5165\u5b8c\u6210\uff1a\u5c42\u5b9a\u4e49 + \u63d2\u4ef6\u914d\u7f6e\u90fd\u6362\u4e86\uff08\u5237\u65b0\u9875\u9762\u751f\u6548\uff09": "Import done: layers and plugin config replaced (refresh to apply)", "\u5bfc\u51fa\u5305\u542b\uff1a\u5c42\u5b9a\u4e49 + \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token": "Export contains: layers + per-layer dirs + token permissions + sync URL/token", "\u5bfc\u51fa\u5931\u8d25\uff1a": "Export failed: ", "\u5df2\u5220\u6389 token\u300c": "Token deleted \u201c", "\u5df2\u5bfc\u51fa\uff1a\u5c42\u5b9a\u4e49 + \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token": "Exported: layers + per-layer dirs + token permissions + sync URL/token", "\u5df2\u642c\u5230 ": "Moved to ", "\u5df2\u6539\u540d\u4e3a\u300c": "Renamed to \u201c", "\u5df2\u65ad\u5f00\u540c\u6b65 \u2014\u2014 \u73b0\u5728\u662f\u7eaf\u672c\u5730\uff0c\u5df2\u7ecf\u540c\u6b65\u4e0b\u6765\u7684\u6587\u4ef6\u90fd\u7559\u7740": "Sync disconnected \u2014 local only now, already-synced files are kept", "\u5df2\u65b0\u5efa profile\u300c": "Profile created \u201c", "\u5df2\u6807\u8bb0\u5220\u9664 \u2014\u2014 \u70b9\u300c\u4fdd\u5b58\u300d\u624d\u771f\u5220": "Marked for deletion \u2014 press Save to really delete", "\u5df2\u9009 ": "Selected ", "\u6240\u6709\u8bb0\u5fc6\u6587\u4ef6\u90fd\u5728**\u540c\u4e00\u4e2a\u4e3b\u8def\u5f84**\u4e0b\u9762\uff0c\u4e0d\u5206\u6563\u3002\u642c\u5bb6\u662f**\u771f\u642c**\uff0c\u4e0d\u662f\u8f6f\u94fe\u3002\n\n": "Every memory file lives under **one main path**, never scattered. Moving is a **real move**, not a symlink.\n\n", "\u642c\u5bb6\u4e2d\u2026": "Moving\u2026", "\u642c\u8fc1\u5931\u8d25\uff1a": "Move failed: ", "\u6536\u8d77\u5173\u952e\u8bcd": "collapse keywords", "\u6539\u540d": "Rename", "\u6539\u540d\u5931\u8d25\uff1a": "Rename failed: ", "\u6539\u6210\u4ec0\u4e48\u5b50\u8def\u5f84\uff1f\uff08\u76f8\u5bf9\u4e3b\u8def\u5f84\uff0c\u6bd4\u5982 docs\u3001logs/changelog\uff09\n\n\u73b0\u5728\u662f\uff1a": "New sub-path? (relative to the main path, e.g. docs, logs/changelog)\n\nCurrently: ", "\u6539\u6210\u522b\u7684\u5b50\u8def\u5f84\uff08\u771f\u642c\uff09": "change to another sub-path (real move)", "\u65ad\u5f00\u540c\u6b65": "Disconnect sync", "\u65ad\u5f00\u5931\u8d25\uff1a": "Disconnect failed: ", "\u65b0\u540d\u5b57": "New name", "\u65b0\u5efa token": "New token", "\u65b0\u5efa\u5931\u8d25\uff1a": "Create failed: ", "\u670d\u52a1\u5668": "Server", "\u6743\u9650\u5168\u7531\u4e3b\u670d\u52a1\u5668\u7ed9\uff0c\u8fd9\u8fb9\u53ea\u80fd\u770b\u4e0d\u80fd\u6539\uff1b\u540c\u6b65\u662f\u6574\u4efd\u8986\u76d6\u672c\u5730\u5bf9\u5e94\u5c42\u7ea7\u3002": "Permissions come from the main server; this side can only read. Sync overwrites the matching local layer wholesale.", "\u6743\u9650\u6ca1\u4fdd\u5b58\u4e0a\uff1a": "Permissions not saved: ", "\u6807\u8bb0\u5220\u9664\u8fd9\u4e2a token": "Mark this token for deletion", "\u6ca1\u6709\u8fd9\u4e00\u4f4d": "no such bit", "\u6e05\u6389\u670d\u52a1\u5668\u548c token\uff0c\u56de\u5230\u7eaf\u672c\u5730\uff08\u5df2\u7ecf\u540c\u6b65\u4e0b\u6765\u7684\u6587\u4ef6\u90fd\u7559\u7740\uff0c\u4e0d\u4f1a\u5220\uff09": "Clear the server and token, back to local-only (already-synced files are kept)", "\u6e05\u7a7a\u9009\u62e9": "Clear selection", "\u70b9\u4e00\u4e0b\u590d\u5236\u8fd9\u4e2a token": "click to copy this token", "\u70ed ": "hot ", "\u76f4\u63a5\u653e\u5728\u4e3b\u8def\u5f84\u6839\u4e0b\uff08\u6587\u4ef6\u767d\u540d\u5355\uff09": "placed right under the main path (file whitelist)", "\u771f\u7684\u5220\u6389\uff08\u5220\u5b8c\u81ea\u52a8\u91cd\u542f mem-serve\uff0c\u7acb\u523b\u5931\u6548\uff09": "really delete (mem-serve restarts and it dies at once)", "\u786e\u5b9a": "OK", "\u7acb\u5373\u540c\u6b65": "Sync now", "\u7ed9\u5168\u90e8": "grant all", "\u7ed9\u8fd9\u4e2a profile \u6539\u4e2a\u540d\u5b57\uff08token \u503c\u4e0d\u53d8\uff09": "rename this profile (token value unchanged)", "\u7ed9\u9009\u4e2d\u7684 ": "for the selected ", "\u7f3a\u7684\uff1a": "missing: ", "\u7f51\u7edc\u5206\u4eab\uff08\u751f\u6210 token\uff09": "Memory share (make token)", "\u8bb0\u5fc6\u540c\u6b65\uff08\u5bfc\u5165 token\uff09": "Memory sync (import token)", "\u8bbe\u7f6e\uff1a\u54ea\u4e2a profile \u80fd\u8bfb / \u589e / \u6539 / \u5220\u54ea\u4e9b\u8bb0\u5fc6": "Settings: which profile may read / create / update / delete which memories", "\u8bfb\u4e0d\u5230\u5c42\u76ee\u5f55\uff1a": "Cannot read layer dirs: ", "\u8bfb\u4e0d\u5230\u8bbe\u7f6e\uff1a": "Cannot read settings: ", "\u8bfb\u53d6\u4e2d\u2026": "Reading\u2026", "\u8ddf\u5bf9\u65b9\u6bd4\uff1a": "vs the peer: ", "\u8fd8\u6ca1\u6709 token\uff0c\u70b9 \uff0b \u65b0\u5efa": "No token yet \u2014 click \uff0b to create one", "\u8fd9\u4e2a\u6587\u4ef6\u4e0d\u662f\u5408\u6cd5 JSON": "This file is not valid JSON", "\u8fde\u4e0a\u4e86\uff1a": "Connected: ", "\u8fde\u4e0d\u4e0a\uff1a": "Cannot connect: ", "\u8fde\u63a5\u4e2d\u2026": "Connecting\u2026", "\u9009\u4e00\u4e2a token\u2026": "pick a token\u2026", "\u9009\u4e00\u4e2a token\uff08\u6bcf\u4e2a token \u5c31\u662f\u4e00\u5957\u6743\u9650\uff09": "pick a token (each token is one permission set)", "\u91cd\u542f mem-serve \u540e\u624d\u5bf9\u5916\u751f\u6548": "takes effect for peers after mem-serve restarts", "\u91cd\u542f mem-serve \u624d\u751f\u6548": "takes effect after mem-serve restarts", "\uff08\u4e00\u4efd\uff0c\u6309\u5404\u5c42\u7ec6\u5206\u8def\u5f84\u955c\u50cf\uff1a": "(one copy, mirroring each layer's sub-path: ", "\uff08\u542b mem.db\uff09": "(mem.db included)", "\uff08\u670d\u52a1\u5668\u90a3\u4efd\u53e6\u5b58 ": "(the server copy saved at ", "\uff08\u70b9\u4e00\u4e0b\uff1a\u5168\u90e8\u7ed9 / \u5168\u90e8\u6536\u56de\uff09": "(click: grant all / revoke all)", "\uff08\u843d\u5730 ": "(lands at ", "\uff08\u90e8\u5206\uff09": "(partial)", "\uff08\u9ed8\u8ba4 ~/.dsh\uff09": "(default ~/.dsh)", "\uff09": ")", "\uff0c\u51b2\u7a81 ": ", conflicts ", "\uff0c\u88ab\u62d2 ": ", rejected ", "\u8fd8\u6709 ": "and ", " \u4e2a \u00b7 \u7ee7\u7eed\u8f93\u5165\u7f29\u5c0f\u8303\u56f4": " more \u00b7 keep typing to narrow", "\u7f51\u7edc\u5206\u4eab": "Memory share", "\u8bb0\u5fc6\u540c\u6b65": "Memory sync", "\u53ea\u6709\u672c\u673a\u6709\u8fd9\u7bc7\uff08\u6ca1\u8fde\u8fdc\u7aef\uff0c\u4e5f\u6ca1\u6709\u4efb\u4f55\u5df2\u53d1\u51fa\u7684 token \u8986\u76d6\u5230\u5b83\uff09": "Only this machine has it (no remote, and no issued token covers it)", "\u53ea\u8bfb\u5206\u4eab\uff1a\u5bf9\u7aef\u53ea\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4e0d\u80fd\u6539 \u2014\u2014 \u4ee5\u5bf9\u7aef\u4e3a\u51c6\uff0c\u672c\u5730\u6539\u52a8\u540c\u6b65\u65f6\u4f1a\u88ab\u8986\u76d6": "Read-only share: the peer can only read it, so the peer wins and local edits get overwritten on sync", "\u53cc\u5411\u5171\u4eab\uff1a\u5bf9\u7aef\u4e5f\u80fd\u6539\u8fd9\u7bc7 \u2014\u2014 \u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/": "Two-way share: the peer can edit this too \u2014 conflicts merge three-way and unsolved ones land in conflict/", "\u53cc\u5411\u540c\u6b65\uff1a\u5bf9\u7aef\u4e5f\u80fd\u6539\u8fd9\u7bc7 \u2014\u2014 \u51b2\u7a81\u8d70\u4e09\u65b9\u5408\u5e76\uff0c\u5408\u4e0d\u6389\u7684\u8fdb conflict/": "Two-way sync: the peer can edit this too \u2014 conflicts merge three-way and unsolved ones land in conflict/", "\u5df2\u5bfc\u51fa\uff1a\u5c42\u5b9a\u4e49\uff08\u542b\u5c42\u7ea7\u987a\u5e8f\uff09+ \u6bcf\u5c42\u76ee\u5f55 + token \u6743\u9650 + \u540c\u6b65\u5730\u5740/token": "Exported: layer definitions (including layer order) + per-layer paths + token permissions + sync URL/token", "\u53ea\u8bfb\u5206\u4eab\uff1a\u5bf9\u7aef\u53ea\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4e0d\u80fd\u6539 \u2014\u2014 \u672c\u673a\u7167\u5e38\u53ef\u4ee5\u7f16\u8f91\uff0c\u6539\u5b8c\u5bf9\u65b9\u4e0b\u6b21\u540c\u6b65\u624d\u6536\u5230\u65b0\u5185\u5bb9": "Read-only share: the other side can only read this file \u2014 you can still edit it here; they get the new content on their next sync", "\u53ea\u8bfb\u540c\u6b65\uff1a\u8fd9\u7bc7\u4ece\u4e3b\u670d\u52a1\u5668\u540c\u6b65\u4e0b\u6765\uff0c\u672c\u5730\u53ea\u80fd\u8bfb": "Read-only sync: this file came from the master server and is read-only here", "\u6392\u5e8f\u6ca1\u4fdd\u5b58\u4e0a\uff1a": "Order not saved: ", "\u5c42\u987a\u5e8f\u5df2\u4fdd\u5b58\uff08\u5de6\u4fa7\u6811\u5df2\u8ddf\u7740\u53d8\uff09": "Layer order saved (the tree on the left already followed)", "tag \u6761\u4ef6\u4e0d\u5408\u6cd5": "invalid tag expression", "\uff0c\u5148\u6539\u4e00\u4e0b\u518d\u68c0\u7d22": ", fix it before searching", "\u53ea\u8bfb\u5171\u4eab\uff1a\u5bf9\u7aef\u53ea\u80fd\u8bfb\u8fd9\u7bc7\u3001\u4e0d\u80fd\u6539 \u2014\u2014 \u672c\u673a\u7167\u5e38\u53ef\u4ee5\u7f16\u8f91\uff0c\u6539\u5b8c\u5bf9\u65b9\u4e0b\u6b21\u540c\u6b65\u624d\u6536\u5230\u65b0\u5185\u5bb9": "Read-only share: the peer can only read this file \u2014 you can still edit it here; they receive the new content on their next sync", "\u6253\u4e0d\u5f00\u8fd9\u4e2a\u6587\u4ef6\uff1a": "Cannot open this file: ", "\u62d6\u8fd9\u4e00\u884c\u53ef\u4ee5\u6539\u5c42\u7684\u663e\u793a\u987a\u5e8f\uff08\u5de6\u4fa7\u6811\u8ddf\u7740\u53d8\uff09": "Drag this row to reorder layers (the tree follows)", " \u00b7 \u7ed9\u4e86 ": " \u00b7 granted ", "\uff08\u5199\u843d\u70b9 ": "(writes to ", " \u7bc7\u5185\u5bb9\u4e0d\u540c": " differ", " \u00b7 ": " \u00b7 ", "\uff08\u7a7a\uff09": "(empty)", "\u6587\u4ef6": "Files", "\u7247\u6bb5": "Chunks", "\u62ec\u53f7 \u00b7 \u70b9\u4e00\u4e0b\u5207 ( \u2194 )": "brackets \u00b7 click to toggle ( \u2194 )", "\u70b9\u7b26\u53f7\u5207\u6362 \u4e0e \u2192 \u6216 \u2192 \u975e \u00b7 \u00d7 \u5220\u9664": "click a sign to cycle AND \u2192 OR \u2192 NOT \u00b7 \u00d7 removes", "\u5220\u9664\u8fd9\u4e2a\u6761\u4ef6": "Delete this condition", "tag \u7b5b\u9009\u2026\uff08\u8f93\u5165 / \u770b\u7b26\u53f7\uff09": "filter by tag\u2026 (type / use signs)", "\u6e05\u7a7a\u5168\u90e8 tag \u6761\u4ef6": "clear all tag conditions", "\u6761\u4ef6\u4e0d\u6210\u7acb\u65f6\u4e0d\u4f1a\u53d1\u51fa\u68c0\u7d22": "an invalid expression sends no search", "\u63d2\u5165\u4e00\u4e2a\u62ec\u53f7": "Insert a bracket", "\u4e0b\u4e00\u4e2a tag \u7528\u8fd9\u4e2a\u7b26\u53f7": "the next tag uses this sign", "\u81ea\u52a8\u540c\u6b65": "Auto sync", "\u5206\u949f\u81ea\u52a8\u540c\u6b65\u4e00\u6b21\uff080 = \u5173\uff09": "min between auto syncs (0 = off)", "\u81ea\u52a8\u540c\u6b65\u95f4\u9694\u8981\u586b\u6574\u6570\u5206\u949f\uff080 = \u5173\uff09": "Interval must be a whole number of minutes (0 = off)", "\u5df2\u4fdd\u5b58\uff1a\u5173\u6389\u4e86\u81ea\u52a8\u540c\u6b65": "Saved: auto sync is off", "\u5df2\u4fdd\u5b58\uff1a\u6bcf ": "Saved: every ", " \u5206\u949f\u81ea\u52a8\u540c\u6b65\u4e00\u6b21": " min auto sync", "\uff09\uff0c\u6539\u5728\u9762\u677f\u91cc\u770b": "), showing it in the panel instead", "\u5df2\u6253\u5f00\u6240\u5728\u76ee\u5f55\uff1a": "Opened the containing folder: ", "\u6253\u4e0d\u5f00\u6240\u5728\u76ee\u5f55\uff08": "Could not open the containing folder (", "\u6ca1\u627e\u5230\u6587\u4ef6\u7ba1\u7406\u5668\uff0c\u6539\u5728\u4e0b\u9762\u663e\u793a\uff1a": "No file manager found \u2014 showing it below instead: "};
     let T = (k) => k
     const h = React.createElement
 
@@ -67,10 +67,14 @@ window.__ModuleLoader__.load({
     const HILITE = 'rgba(128,128,128,0.20)'
     const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace'
 
+    const CTL_H = 30
+    const CTL_RADIUS = 8
+    const CTL_FONT = 12
     const MS_BTN = {
-      display: 'inline-flex', alignItems: 'center', gap: 5, padding: '3px 8px',
-      borderRadius: 6, border: '1px solid ' + LINE, background: 'transparent',
-      color: 'inherit', font: 'inherit', fontSize: 11.5, cursor: 'pointer',
+      display: 'inline-flex', alignItems: 'center', gap: 5, padding: '0 10px',
+      height: CTL_H, boxSizing: 'border-box',
+      borderRadius: CTL_RADIUS, border: '1px solid ' + LINE, background: 'transparent',
+      color: 'inherit', font: 'inherit', fontSize: CTL_FONT, cursor: 'pointer',
       maxWidth: 210, whiteSpace: 'nowrap', overflow: 'hidden',
     }
     const MS_PANEL = {
@@ -81,11 +85,12 @@ window.__ModuleLoader__.load({
     }
 
     const DT_GRP = { display: 'inline-flex', gap: 4, alignItems: 'center', whiteSpace: 'nowrap' }
-    const DT_LABEL = { opacity: 0.55, fontSize: 11 }
+    const DT_LABEL = { opacity: 0.55, fontSize: 12 }
     const DT_IN = {
-      flex: '0 0 auto', minWidth: 0, width: 132, padding: '3px 6px', borderRadius: 6,
-      border: '1px solid ' + LINE, background: 'transparent', color: 'inherit',
-      font: 'inherit', fontSize: 11.5,
+      flex: '0 0 auto', minWidth: 0, width: 132, padding: '0 8px',
+      height: CTL_H, boxSizing: 'border-box',
+      borderRadius: CTL_RADIUS, border: '1px solid ' + LINE, background: 'transparent',
+      color: 'inherit', font: 'inherit', fontSize: CTL_FONT,
     }
 
     const FILE_BIT_START = 1
@@ -207,6 +212,8 @@ window.__ModuleLoader__.load({
 
         badge ? h('span', { style: { flex: '0 0 auto', display: 'inline-flex', alignItems: 'center' } }, badge) : null,
         h('span', {
+
+          'data-dim': dim ? '1' : undefined,
           style: { flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                    opacity: dim ? 0.55 : undefined },
           onClick: onLabelClick ? stop(onLabelClick) : undefined,
@@ -670,10 +677,43 @@ window.__ModuleLoader__.load({
       const [remoteMe, setRemoteMe] = React.useState(null)
       const [remoteBusy, setRemoteBusy] = React.useState(false)
 
-      const [syncCfg, setSyncCfg] = React.useState({ at: '', text: '', throttle: 30, onUse: true })
+      const [syncCfg, setSyncCfg] = React.useState({ at: '', text: '', onUse: true })
+
+      const [daemon, setDaemon] = React.useState(null)
+      const loadDaemon = () => {
+        fetch('/memory-xfy/sync-daemon')
+          .then((r) => r.json()).then(setDaemon)
+          .catch(() => setDaemon({ ok: false, running: false }))
+      }
+      React.useEffect(() => { loadDaemon() }, [])
+
+      const [probeMsg, setProbeMsg] = React.useState('')
+      const probeLan = () => {
+        setProbeMsg(T('正在扫同网段…'))
+        fetch('/memory-xfy/probe', { method: 'POST' })
+          .then((r) => r.json())
+          .then((d) => {
+            if (!d.ok) { setProbeMsg(T('探测失败：') + (d.error || '')); return }
+            const f = Array.isArray(d.found) ? d.found : []
+            if (!f.length) { setProbeMsg(T('同网段没找到跑 mem-serve 的机器')); return }
+            setRemoteUrl('http://' + f[0])
+            setProbeMsg(f.length === 1
+              ? T('找到 ') + f[0] + T('（已填上）')
+              : T('找到 ') + f.length + T(' 个：') + f.join('、'))
+          })
+          .catch((e) => setProbeMsg(T('探测失败：') + String(e)))
+      }
+
+      const [syncEvery, setSyncEvery] = React.useState(10)
+      const [everyInput, setEveryInput] = React.useState('10')
+
+      const busyRef = React.useRef(false)
+      busyRef.current = remoteBusy
       const [servePort, setServePort] = React.useState('')
 
-      const [shareInfo, setShareInfo] = React.useState({ last: null, lan: [], logs: {} })
+      const [shareInfo, setShareInfo] = React.useState({ last: null, lan: [], publicIp: '', logs: {} })
+
+      const [logView, setLogView] = React.useState(null)
       const [delConfirm, setDelConfirm] = React.useState(false)
       const [acl, setAcl] = React.useState(null)
       const [profiles, setProfiles] = React.useState([])
@@ -692,6 +732,15 @@ window.__ModuleLoader__.load({
       const [preview, setPreview] = React.useState(true)
 
       const [headOpen, setHeadOpen] = React.useState(true)
+
+      const [topOpen, setTopOpen] = React.useState(() => {
+        try { return localStorage.getItem('mx-top-open') !== '0' } catch (e) { return true }
+      })
+      const toggleTop = () => {
+        const next = !topOpen
+        setTopOpen(next)
+        try { localStorage.setItem('mx-top-open', next ? '1' : '0') } catch (e) {}
+      }
 
       const safeMd = React.useMemo(() => {
         try {
@@ -727,8 +776,8 @@ window.__ModuleLoader__.load({
           .catch(() => setNotice(T('树加载失败')))
       }, [])
 
-      const loadAcl = React.useCallback(() => {
-        fetch('/memory-xfy/config').then((r) => r.json())
+      const loadAcl = React.useCallback((force) => {
+        fetch('/memory-xfy/config' + (force ? '?probe=1' : '')).then((r) => r.json())
           .then((d) => {
             if (!d.ok) return
             setAcl((d.config && d.config.acl) || {})
@@ -738,11 +787,18 @@ window.__ModuleLoader__.load({
             setSyncCfg({
               at: (d.config && d.config.lastSyncAt) || '',
               text: (d.config && d.config.lastSyncText) || '',
-              throttle: (d.config && d.config.syncThrottleSec) || 30,
               onUse: !(d.config && d.config.syncOnUse === false),
             })
+
+            {
+              const em = d.config && d.config.syncEveryMin
+              const mins = (typeof em === 'number' && em >= 0) ? em : 10
+              setSyncEvery(mins)
+              setEveryInput(String(mins))
+            }
             setServePort(d.serve && d.serve.port ? String(d.serve.port) : '')
-            setShareInfo({ last: d.lastShare || null, lan: d.lan || [], logs: d.logs || {} })
+            setShareInfo({ last: d.lastShare || null, lan: d.lan || [],
+                           publicIp: d.publicIp || '', logs: d.logs || {} })
             const toks = ((d.serve && d.serve.tokens) || []).map((t2) => ({
               token: t2.token, name: t2.name, layers: t2.layers || [],
             }))
@@ -984,14 +1040,10 @@ window.__ModuleLoader__.load({
 
       const doSync = () => {
         setRemoteBusy(true)
-        let baseline = {}
-        try { baseline = JSON.parse(localStorage.getItem('memSyncBaseline') || '{}') || {} } catch (e) { baseline = {} }
-        remoteCall({ action: 'sync', payload: { protocol: 1, baseline, changes: [] } })
+
+        remoteCall({ action: 'sync', payload: { protocol: 1 } })
           .then((d) => {
             if (!d.ok) throw new Error(d.error || T('同步失败'))
-            const keep = {}
-            for (const f of (d.files || [])) keep[f.path] = f.hash
-            try { localStorage.setItem('memSyncBaseline', JSON.stringify(keep)) } catch (e) {  }
             const n = (d.files || []).length
             const nc = (d.conflicts || []).length
             setSyncMsg(T('同步完成：拉回 ') + n + T(' 篇') +
@@ -1002,6 +1054,45 @@ window.__ModuleLoader__.load({
           })
           .catch((e) => setSyncMsg(T('同步失败：') + String(e && e.message || e)))
           .finally(() => setRemoteBusy(false))
+      }
+
+      const openSyncTab = () => {
+        setCfgTab('sync')
+        setSelRows([])
+        loadAcl()
+        if (String(remoteUrl || '').trim() && String(remoteToken || '').trim()) doSync()
+      }
+
+      React.useEffect(() => {
+        const mins = Number(syncEvery)
+        if (!(mins > 0) || !remoteMe) return undefined
+        let timer = null
+        const tick = () => {
+
+          if (!busyRef.current) doSync()
+          timer = setTimeout(tick, mins * 60000)
+        }
+        timer = setTimeout(tick, mins * 60000)
+        return () => { if (timer) clearTimeout(timer) }
+      }, [syncEvery, remoteMe])
+
+      const saveSyncEvery = () => {
+        const raw = String(everyInput).trim()
+        if (!/^\d+$/.test(raw)) { setSyncMsg(T('自动同步间隔要填整数分钟（0 = 关）')); return }
+        const mins = Number(raw)
+        fetch('/memory-xfy/config-save', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ syncEveryMin: mins }),
+        }).then((r) => r.json())
+          .then((d) => {
+            if (!d.ok) { setSyncMsg(T('保存失败：') + (d.error || '')); return }
+            setSyncEvery(mins)
+            setEveryInput(String(mins))
+            setSyncMsg(mins > 0
+              ? T('已保存：每 ') + mins + T(' 分钟自动同步一次')
+              : T('已保存：关掉了自动同步'))
+          })
+          .catch((e) => setSyncMsg(T('保存失败：') + String(e)))
       }
 
       const delTok = () => {
@@ -1038,23 +1129,13 @@ window.__ModuleLoader__.load({
 
       const saveServePort = () => {
         const p = Number(servePort)
-        if (!Number.isInteger(p) || p < 1 || p > 65535) return setNotice(T('端口要是 1~65535 的整数'))
+
+        if (!Number.isInteger(p) || p < 0 || p > 65535) return setNotice(T('端口要是 0~65535 的整数（0 = 自动挑一个）'))
         fetch('/memory-xfy/serve-port', {
           method: 'POST', headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ port: p }),
         }).then((r) => r.json())
           .then((d) => { if (d.ok) { setNotice(d.note || T('已保存')); loadAcl() } else setNotice(d.error || T('保存失败')) })
-          .catch((e) => setNotice(T('保存失败：') + String(e)))
-      }
-
-      const saveThrottle = (v) => {
-        const n = Math.max(0, Math.min(3600, Number(v) || 0))
-        setSyncCfg((s) => ({ ...s, throttle: n }))
-        fetch('/memory-xfy/config-save', {
-          method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ syncThrottleSec: n }),
-        }).then((r) => r.json())
-          .then((d) => { if (!d.ok) setNotice(d.error || T('保存失败')) })
           .catch((e) => setNotice(T('保存失败：') + String(e)))
       }
 
@@ -1355,13 +1436,35 @@ window.__ModuleLoader__.load({
           height: full ? '100%' : undefined, boxSizing: 'border-box',
         },
         row: { display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' },
-        stat: {
-          display: 'inline-flex', gap: 6, alignItems: 'baseline', padding: '2px 10px',
-          borderRadius: 999, border: '1px solid ' + LINE, opacity: 0.9, fontSize: 12,
+
+        ctl: {
+          padding: '0 10px', height: 30, boxSizing: 'border-box',
+          borderRadius: 8, border: '1px solid ' + LINE,
+          background: 'transparent', color: 'inherit', cursor: 'pointer',
+          font: 'inherit', fontSize: 12,
+
+          display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+          whiteSpace: 'nowrap',
         },
+
+        stat: {
+          display: 'inline-flex', gap: 5, alignItems: 'center',
+          height: 30, boxSizing: 'border-box',
+          opacity: 0.72, fontSize: 12, whiteSpace: 'nowrap', lineHeight: 1,
+        },
+
         input: {
-          flex: 1, minWidth: 200, padding: '8px 10px', borderRadius: 8,
-          border: '1px solid ' + LINE, background: 'transparent', color: 'inherit', font: 'inherit',
+          flex: 1, minWidth: 200, padding: '0 12px',
+          height: 38, boxSizing: 'border-box', borderRadius: 10,
+          border: '1px solid ' + LINE, background: 'transparent', color: 'inherit',
+          font: 'inherit', fontSize: 13,
+        },
+
+        inputSm: {
+          flex: '0 0 auto', minWidth: 0, width: 72, padding: '0 10px',
+          height: 30, boxSizing: 'border-box', borderRadius: 8,
+          border: '1px solid ' + LINE, background: 'transparent', color: 'inherit',
+          font: 'inherit', fontSize: 12,
         },
         button: {
           padding: '7px 13px', borderRadius: 8, border: '1px solid ' + LINE,
@@ -1421,12 +1524,13 @@ window.__ModuleLoader__.load({
         const on = fZone.includes(z.k)
         return h('button', {
           key: 'zn-' + z.k,
+
+          'data-on': on ? '1' : '0',
+
           style: {
-            ...S.chip, padding: '3px 13px', fontSize: 12.5,
-            textDecoration: on ? 'none' : 'line-through',
-            borderStyle: on ? 'solid' : 'dashed',
+            ...S.ctl, padding: '0 13px',
             background: on ? HILITE : 'transparent',
-            opacity: on ? 1 : 0.5,
+            opacity: on ? 1 : 0.55,
             fontWeight: on ? 600 : 400,
           },
           title: (on ? T('✓ 正在检索') : T('✗ 不检索')) + ' · ' + z.hint,
@@ -1554,22 +1658,56 @@ window.__ModuleLoader__.load({
         },
       },
         h('span', { style: { opacity: 0.62, flex: '0 0 auto' } }, label),
+
         h('span', {
           style: {
-            flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
+            flex: '0 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
             whiteSpace: 'nowrap', fontFamily: MONO,
           },
         }, value),
         btnText ? h('button', {
-          style: { ...S.btn2, fontSize: 10.5, padding: '1px 7px' }, onClick: onBtn,
-        }, btnText) : null)
+          style: { ...S.btn2, fontSize: 10.5, padding: '1px 7px', flex: '0 0 auto' }, onClick: onBtn,
+        }, btnText) : null,
+        h('span', { style: { flex: 1 } }))
+
+      const copyLine = (txt) => {
+        if (!txt) return setNotice(T('探测不到'))
+        try {
+          navigator.clipboard.writeText(txt)
+          setNotice(T('已复制：') + txt)
+        } catch (e) { setNotice(T('复制失败，手动选中复制：') + txt) }
+      }
+
+      const addrOf = (ip) => (ip ? (servePort ? ip + ':' + servePort : ip) : '')
 
       const openLog = (p) => {
         if (!p) return
-        fetch('/memory-xfy/open?path=' + encodeURIComponent(p))
+        fetch('/memory-xfy/log?tail=300&path=' + encodeURIComponent(p))
           .then((r) => r.json())
-          .then((d) => { if (!d.ok) setNotice(d.error || T('打不开这个文件')) })
-          .catch((e) => setNotice(T('打不开这个文件：') + String(e)))
+          .then((d) => {
+            if (!d.ok) { setLogView({ path: p, text: '', err: d.error || T('打不开这个文件') }); return }
+            setLogView({ path: d.path, text: d.text, lines: d.lines, bytes: d.bytes })
+          })
+          .catch((e) => setLogView({ path: p, text: '', err: T('打不开这个文件：') + String(e) }))
+      }
+
+      const openLogFile = (p) => {
+        if (!p) return
+        fetch('/memory-xfy/reveal?path=' + encodeURIComponent(p))
+          .then((r) => r.json())
+          .then((d) => {
+            if (d.ok && d.gui !== false) { setSyncMsg(T('已打开所在目录：') + p); return }
+
+            if (d.ok) {
+              setSyncMsg(T('没找到文件管理器，改在下面显示：') + p)
+              openLog(p)
+              return
+            }
+
+            setSyncMsg(T('打不开所在目录（') + (d.error || '?') + T('），改在面板里看'))
+            openLog(p)
+          })
+          .catch(() => openLog(p))
       }
       const PermPills = (path, key) => h('span', {
         key, style: { display: 'inline-flex', gap: 2, alignItems: 'center' },
@@ -1733,6 +1871,12 @@ window.__ModuleLoader__.load({
       const readonlyHere = !!(sel && sel.path && readOnlyToMe(sel.path))
       const RO_TIP = T('只读授权：这篇以远端为准，本地改了同步时会被远端覆盖')
 
+      const metaM = (sel && sel.meta) || {}
+      const kwNum = Array.isArray(metaM.tags)
+        ? metaM.tags.length
+        : String(metaM.tags || '').split(/\s+/).filter(Boolean).length
+      const hasMetaBrief = !!(kwNum || metaM.category || String(metaM.description || '').trim())
+
       const zoneBtn = sel ? h('button', {
         key: 'zone',
         style: { ...S.button, opacity: 0.85 },
@@ -1754,7 +1898,7 @@ window.__ModuleLoader__.load({
       } else if (sel.mode === 'file') {
         editor = [
 
-          headOpen ? h('div', { key: 'head', style: { display: 'flex', gap: 8, alignItems: 'baseline', flexWrap: 'wrap', fontSize: 12.5 } },
+          h('div', { key: 'head', style: { display: 'flex', gap: 8, alignItems: 'baseline', flexWrap: 'wrap', fontSize: 12.5 } },
             h('span', {
               key: 't',
               style: { flex: '1 1 100%', opacity: 0.78, lineHeight: 1.45, wordBreak: 'break-word' },
@@ -1795,18 +1939,18 @@ window.__ModuleLoader__.load({
               onClick: () => setPreview(!preview),
             }, preview ? T('编辑') : T('预览')),
             dirty ? h('span', { key: 'd', style: { color: '#e8a33d' } }, T('● 未保存')) : null,
-          ) : null,
+          ),
           headOpen ? h(MetaCard, {
             key: 'meta', meta: sel.meta, human: sel.human, machine: sel.machine,
             onSave: saveMeta, busy, readOnly: readonlyHere,
           }) : null,
 
-          h('div', {
+          hasMetaBrief ? h('div', {
             key: 'foldbar',
             style: { display: 'flex', justifyContent: 'center', alignItems: 'center', height: 9 },
           },
             h('div', {
-              title: headOpen ? T('收起上方标题 / tags / 简介') : T('展开上方标题 / tags / 简介'),
+              title: headOpen ? T('收起 tags 与简介') : T('展开 tags 与简介'),
               onClick: () => setHeadOpen(!headOpen),
               style: {
                 width: 44, height: 9, borderRadius: 5, border: '1px solid ' + LINE,
@@ -1814,7 +1958,7 @@ window.__ModuleLoader__.load({
                 userSelect: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: 8, lineHeight: '7px',
               },
-            }, headOpen ? '▴' : '▾')),
+            }, headOpen ? '▴' : '▾')) : null,
           preview
             ? h('div', { key: 'pv', style: S.previewBox }, safeMd)
             : h('textarea', {
@@ -1915,8 +2059,8 @@ window.__ModuleLoader__.load({
       if (fMAfter || fMBefore) fBits.push(T('修改有时间'))
 
       return h('div', { style: S.box },
-        h('div', { style: { fontSize: 13, opacity: 0.72, lineHeight: 1.6 } },
-          T('记忆不进上下文，只被检索。这里是全部记忆的全貌——点开就能读，也能改，改完立即生效。')),
+        topOpen ? h('div', { style: { fontSize: 13, opacity: 0.72, lineHeight: 1.6 } },
+          T('记忆不进上下文，只被检索。这里是全部记忆的全貌——点开就能读，也能改，改完立即生效。')) : null,
         cfgTab ? h('div', {
           style: {
             display: 'flex', flexDirection: 'column', gap: 8,
@@ -1930,30 +2074,31 @@ window.__ModuleLoader__.load({
           cfgTab === 'menu'
             ? h('div', { style: { display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' } },
                 h('button', {
-                  style: { ...S.btn1 },
+                  style: { ...S.ctl },
                   onClick: () => { setCfgTab('share'); setSelRows([]); loadAcl() },
                 }, T('网络分享')),
                 h('button', {
-                  style: { ...S.btn1 },
-                  onClick: () => { setCfgTab('sync'); setSelRows([]) },
+                  style: { ...S.ctl },
+
+                  onClick: openSyncTab,
                 }, T('记忆同步')),
                 h('button', {
-                  style: { ...S.btn1 },
+                  style: { ...S.ctl },
                   onClick: () => { setCfgTab('layout'); setSelRows([]); loadLayout() },
                 }, T('存放位置')),
 
-                h('button', { style: { ...S.btn1 }, disabled: layoutBusy, onClick: exportCfg },
+                h('button', { style: { ...S.ctl }, disabled: layoutBusy, onClick: exportCfg },
                   T('导出配置')),
-                h('button', { style: { ...S.btn1 }, disabled: layoutBusy, onClick: importCfg },
+                h('button', { style: { ...S.ctl }, disabled: layoutBusy, onClick: importCfg },
                   T('导入配置')),
                 h('button', {
-                  style: { ...S.btn1, marginLeft: 'auto' },
+                  style: { ...S.ctl, marginLeft: 'auto' },
                   onClick: () => { setCfgTab(''); setSelRows([]) },
                 }, T('关闭')),
               )
             : h('div', { style: { display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' } },
                 h('button', {
-                  style: S.btn2,
+                  style: S.ctl,
                   onClick: () => { setCfgTab('menu'); setSelRows([]) },
                 }, T('← 返回')),
                 h('strong', { style: { fontSize: 12.5 } },
@@ -1962,7 +2107,7 @@ window.__ModuleLoader__.load({
                       : T('记忆同步')),
                 syncMsg ? h('span', { style: { fontSize: 11.5, opacity: 0.75 } }, syncMsg) : null,
                 h('button', {
-                  style: { ...S.btn2, marginLeft: 'auto', opacity: 0.8 },
+                  style: { ...S.ctl, marginLeft: 'auto', opacity: 0.85 },
                   onClick: () => { setCfgTab(''); setSelRows([]) },
                 }, T('关闭')),
               ),
@@ -2183,22 +2328,20 @@ window.__ModuleLoader__.load({
               h('div', {
                 style: { padding: '3px 6px 4px', borderTop: '1px solid ' + LINE, marginTop: 4 },
               },
+
                 MiniRow('sh1', T('上次共享'),
                   shareInfo.last
                     ? shareInfo.last.at + (shareInfo.last.name ? ' · ' + shareInfo.last.name : '')
                       + T(' · 给了 ') + (shareInfo.last.files || 0) + T(' 篇')
                     : T('还没有人同步过'),
-                  null, null),
-                MiniRow('sh2', T('对方填'),
-                  (shareInfo.lan[0] || '127.0.0.1') + ':' + (servePort || '8765'),
-                  T('复制'),
-                  () => {
-                    const txt = (shareInfo.lan[0] || '127.0.0.1') + ':' + (servePort || '8765')
-                    try {
-                      navigator.clipboard.writeText(txt)
-                      setNotice(T('已复制：') + txt)
-                    } catch (e) { setNotice(T('复制失败，手动选中复制：') + txt) }
-                  }),
+                  T('刷新'), () => loadAcl(true)),
+
+                MiniRow('sh2', T('本地IP'),
+                  addrOf(shareInfo.lan[0] || '127.0.0.1'),
+                  T('复制'), () => copyLine(addrOf(shareInfo.lan[0] || '127.0.0.1'))),
+                MiniRow('sh2b', T('公网IP'),
+                  shareInfo.publicIp ? addrOf(shareInfo.publicIp) : T('探测不到'),
+                  T('复制'), () => copyLine(shareInfo.publicIp ? addrOf(shareInfo.publicIp) : '')),
                 h('div', {
                   style: {
                     display: 'flex', gap: 6, alignItems: 'baseline', fontSize: 11.5,
@@ -2206,9 +2349,11 @@ window.__ModuleLoader__.load({
                   },
                 },
                   h('span', { style: { opacity: 0.62, flex: '0 0 auto' } }, T('本机端口')),
+
                   h('input', {
-                    style: { ...S.input, width: 78, fontSize: 11.5, padding: '2px 6px' },
+                    style: { ...S.inputSm },
                     value: servePort, onChange: (e) => setServePort(e.target.value),
+                    placeholder: '8765',
                   }),
                   h('button', {
                     style: { ...S.btn2, fontSize: 10.5, padding: '1px 7px' }, onClick: saveServePort,
@@ -2216,7 +2361,7 @@ window.__ModuleLoader__.load({
                   h('span', { style: { fontSize: 10.5, opacity: 0.55, flex: 1 } },
                     T('改完 mem-serve 会重启，对方要拿新端口重连'))),
                 MiniRow('sh3', T('共享日志'), tilde(shareInfo.logs.share || ''),
-                  T('打开'), () => openLog(shareInfo.logs.share))),
+                  T('打开'), () => openLogFile(shareInfo.logs.share))),
 
               selRows.length
                 ? h('div', { style: { fontSize: 12, opacity: 0.72, lineHeight: 1.6 } },
@@ -2229,7 +2374,7 @@ window.__ModuleLoader__.load({
                 h('div', { style: { display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' } },
                   h('span', { style: { fontSize: 12, opacity: 0.7 } }, T('服务器')),
                   h('input', {
-                    value: remoteUrl, placeholder: 'http://192.168.39.39:8765',
+                    value: remoteUrl, placeholder: 'http://<服务器IP>:8765',
                     onChange: (e) => setRemoteUrl(e.target.value),
                     style: {
                       padding: '4px 8px', borderRadius: 6, border: '1px solid ' + LINE,
@@ -2237,6 +2382,11 @@ window.__ModuleLoader__.load({
                       fontSize: 12, width: 220,
                     },
                   }),
+                  h('button', {
+                    style: { ...S.btn2, fontSize: 11 },
+                    title: T('扫同网段的 8765，看谁在跑 mem-serve'),
+                    onClick: probeLan,
+                  }, T('探测')),
                   h('span', { style: { fontSize: 12, opacity: 0.7 } }, 'token'),
                   h('input', {
                     value: remoteToken, placeholder: T('主服务器给你的 token'),
@@ -2286,51 +2436,89 @@ window.__ModuleLoader__.load({
                             (remoteDiff.sampleDiffer.length > 3 ? ' …' : ''))
                         : null)
                   : null,
+
                 h('div', { style: { fontSize: 11.5, opacity: 0.6, lineHeight: 1.5 } },
-                  T('权限全由主服务器给，这边只能看不能改；同步是整份覆盖本地对应层级。')),
+                  T('双向同步：两边都能改，冲突走三方合并，合不掉的进 conflict/')),
 
                 h('div', {
                   style: { padding: '3px 0 0', borderTop: '1px solid ' + LINE, marginTop: 4 },
                 },
+
+                  MiniRow('sy0', T('自动同步'),
+                    h('span', { style: { display: 'inline-flex', alignItems: 'center', gap: 5 } },
+                      h('input', {
+                        value: everyInput,
+                        onChange: (e) => setEveryInput(e.target.value.replace(/[^\d]/g, '')),
+                        onKeyDown: (e) => { if (e.key === 'Enter') saveSyncEvery() },
+                        title: T('分钟自动同步一次（0 = 关）'),
+                        style: {
+                          width: 52, padding: '0 6px', height: 20, boxSizing: 'border-box',
+                          borderRadius: 6, border: '1px solid ' + LINE, background: 'transparent',
+                          color: 'inherit', font: 'inherit', fontSize: 11.5, textAlign: 'center',
+                          fontFamily: MONO,
+                        },
+                      }),
+                      h('span', { style: { opacity: 0.7 } }, T('分钟自动同步一次（0 = 关）'))),
+                    T('保存'), saveSyncEvery),
+
+                  MiniRow('sy0b', T('同步服务'),
+                    daemon
+
+                      ? (daemon.role === 'server'
+                        ? T('本机是源，不用它（对面那台每 ') + (daemon.intervalMin || 10) + T(' 分钟来一次）')
+                        : daemon.running
+                          ? T('运行中') + (daemon.lastAt ? ' · ' + T('上次 ') + daemon.lastAt : '')
+                            + (daemon.intervalMin ? ' · ' + T('每 ') + daemon.intervalMin + T(' 分钟') : '')
+                          : T('没在跑（记忆模块启动时会自动拉起）'))
+                      : T('…'),
+                    T('刷新'), loadDaemon),
                   MiniRow('sy1', T('上次同步'),
                     syncCfg.at ? syncCfg.at + (syncCfg.text ? ' · ' + syncCfg.text : '') : T('还没同步过'),
-                    null, null),
-                  h('div', {
-                    style: {
-                      display: 'flex', gap: 6, alignItems: 'baseline', fontSize: 11.5,
-                      opacity: 0.85, padding: '1px 0',
-                    },
-                  },
-                    h('span', { style: { opacity: 0.62, flex: '0 0 auto' } }, T('隔多久再查')),
-                    h('input', {
-                      style: { ...S.input, width: 66, fontSize: 11.5, padding: '2px 6px' },
-                      value: String(syncCfg.throttle),
-                      onChange: (e) => setSyncCfg((s) => ({ ...s, throttle: e.target.value })),
-                      onBlur: (e) => saveThrottle(e.target.value),
-                    }),
-                    h('span', { style: { fontSize: 10.5, opacity: 0.55, flex: 1 } },
-                      T('秒 · 每秒都查太多，0 = 每次都查 · 每次调用记忆工具前会先对一次'))),
+                    T('刷新'), () => doSync()),
                   MiniRow('sy2', T('同步日志'), tilde(shareInfo.logs.sync || ''),
-                    T('打开'), () => openLog(shareInfo.logs.sync))),
+                    T('打开'), () => openLogFile(shareInfo.logs.sync))),
                 syncMsg ? h('div', { style: { fontSize: 12, opacity: 0.85 } }, syncMsg) : null,
+                probeMsg ? h('div', { style: { fontSize: 12, opacity: 0.85 } }, probeMsg) : null,
               )
             : null,
+
+          logView ? h('div', { style: { marginTop: 6 } },
+            h('div', { style: { display: 'flex', gap: 8, alignItems: 'baseline' } },
+              h('span', { style: { fontSize: 11.5, opacity: 0.7, fontFamily: MONO, flex: '0 1 auto' } },
+                tilde(logView.path || '') +
+                (typeof logView.lines === 'number' ? '（最后 ' + logView.lines + ' 行）' : '')),
+              h('button', {
+                style: { ...S.btn2, marginLeft: 'auto' }, onClick: () => setLogView(null),
+              }, T('关闭'))),
+            logView.err
+              ? h('div', { style: { fontSize: 12, opacity: 0.9, marginTop: 4 } }, logView.err)
+              : h('pre', {
+                  style: {
+                    margin: '4px 0 0', maxHeight: 280, overflow: 'auto', fontSize: 11,
+                    lineHeight: 1.55, whiteSpace: 'pre-wrap', wordBreak: 'break-all',
+                    background: 'rgba(0,0,0,.06)', borderRadius: 8, padding: '6px 8px',
+                    fontFamily: MONO,
+                  },
+                }, logView.text || T('（空）'))) : null,
         ) : null,
-        h('div', { style: S.row },
-          h('span', { style: S.stat }, T('文件 '), stats && stats.ok ? stats.files : '—'),
-          h('span', { style: S.stat }, T('片段 '), stats && stats.ok ? stats.chunks : '—'),
+        topOpen ? h('div', { style: S.row },
+          h('span', { style: S.stat }, h('span', null, T('文件')), h('span', null, stats && stats.ok ? String(stats.files) : '—')),
+          h('span', { style: S.stat }, h('span', null, T('片段')), h('span', null, stats && stats.ok ? String(stats.chunks) : '—')),
           stats && stats.ok
             ? zoneButtons
             : h('span', { style: { fontSize: 12, opacity: 0.55 } },
                 stats ? stats.error : T('加载中…')),
-          h('button', { style: { ...S.button, fontSize: 12, opacity: 0.7 }, onClick: resetAll, title: T('恢复初始条件：清空搜索与筛选、层回到「全部层」、只看热区') }, T('刷新')),
+          h('button', { style: { ...S.ctl, opacity: 0.7 }, onClick: resetAll, title: T('恢复初始条件：清空搜索与筛选、层回到「全部层」、只看热区') }, T('刷新')),
           h('button', {
-            style: { ...S.button, fontSize: 12, opacity: (cfgTab === 'share') ? 1 : 0.7, padding: '4px 9px' },
+            style: {
+              ...S.ctl, width: 30, padding: 0, textAlign: 'center',
+              opacity: (cfgTab === 'share') ? 1 : 0.7,
+            },
             title: T('设置：哪个 profile 能读 / 增 / 改 / 删哪些记忆'),
             onClick: () => { setCfgTab(cfgTab ? '' : 'menu'); setSelRows([]); if (!cfgTab) loadAcl() },
           }, '⚙'),
-        ),
-        h('div', { style: S.row },
+        ) : null,
+        topOpen ? h('div', { style: S.row },
           h('input', {
             style: S.input, value: q, placeholder: T('搜记忆…（\"词\" = 必含）'),
             onChange: (e) => setQ(e.target.value),
@@ -2338,7 +2526,7 @@ window.__ModuleLoader__.load({
           }),
           h('button', {
             style: {
-              ...S.button, fontSize: 11.5, padding: '2px 9px', flex: '0 0 auto',
+              ...S.ctl, flex: '0 0 auto',
               opacity: (filtersOpen || nF) ? 1 : 0.7,
             },
             title: nF ? fBits.join(' · ') : T('高级搜索：层 / 分类 / 重要 / tag / 创建·修改时间'),
@@ -2351,10 +2539,11 @@ window.__ModuleLoader__.load({
             ? T('命中 ') + hits.length + T(' 段') + ' · ' + (hitPathSet ? hitPathSet.size : 0) + T(' 个文件')
               + (total > hits.length ? T(' / 共 ') + total + T(' 段') : '')
             : T('无命中')),
-          h('button', { style: S.button, onClick: () => doSearch(), disabled: busy }, busy ? '…' : T('检索')),
-        ),
-        filtersOpen ? h(React.Fragment, null,
-        h('div', { style: { display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap', fontSize: 11.5 } },
+          h('button', { style: S.ctl, onClick: () => doSearch(), disabled: busy }, busy ? '…' : T('检索')),
+        ) : null,
+        (filtersOpen && topOpen) ? h(React.Fragment, null,
+
+        h('div', { style: { display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', fontSize: 12 } },
           h(MultiSelect, {
             allLabel: T('全部层'),
             value: fLayers,
@@ -2365,25 +2554,11 @@ window.__ModuleLoader__.load({
             allLabel: T('全部分类'), value: fCats, onChange: setFCats,
             options: catOptions, onOpen: loadFacets,
           }),
-          h('div', { key: 'grp-i', style: DT_GRP },
-            h('span', { style: DT_LABEL }, T('重要')),
-            h('input', {
-              type: 'number', min: 0, max: 100, step: 5, placeholder: '0',
-              title: T('重要性下限（0~100）· ≥85 核心 · 65~84 已验证 · <65 草稿'),
-              style: { ...DT_IN, width: 58 },
-              value: fMinImp, onChange: (e) => setFMinImp(e.target.value),
-            }),
-            h('span', { style: { opacity: 0.4 } }, '~'),
-            h('input', {
-              type: 'number', min: 0, max: 100, step: 5, placeholder: '100',
-              title: T('重要性上限（0~100）'),
-              style: { ...DT_IN, width: 58 },
-              value: fMaxImp, onChange: (e) => setFMaxImp(e.target.value),
-            })),
           h('div', {
             style: {
-              position: 'relative', display: 'inline-flex', flexWrap: 'wrap', gap: 4, alignItems: 'center',
-              minWidth: 200, minHeight: 24, padding: '1px 5px', borderRadius: 6,
+
+              position: 'relative', display: 'inline-flex', flexWrap: 'nowrap', gap: 4, alignItems: 'center',
+              minWidth: 200, height: 30, boxSizing: 'border-box', padding: '0 8px', borderRadius: 8,
               border: '1px solid ' + LINE,
             },
           },
@@ -2418,6 +2593,7 @@ window.__ModuleLoader__.load({
                 title: isParen ? T('括号 · 点一下切 ( ↔ )') : T('点符号切换 与 → 或 → 非 · × 删除'),
                 style: {
                   display: 'inline-flex', alignItems: 'center', gap: 2,
+                  height: 22, boxSizing: 'border-box',
                   padding: '0 2px 0 3px', borderRadius: 4, fontSize: 11, whiteSpace: 'nowrap',
                   cursor: 'pointer', background: tone[0], border: '1px solid ' + tone[1],
                   outline: sel ? '2px solid rgba(99,102,241,.8)' : 'none',
@@ -2439,7 +2615,7 @@ window.__ModuleLoader__.load({
               placeholder: tagSeq.length ? '' : T('tag 筛选…（输入 / 看符号）'),
               style: {
                 flex: '1 1 70px', minWidth: 60, border: 'none', outline: 'none', background: 'transparent',
-                color: 'inherit', fontSize: 11.5, padding: '2px 2px',
+                color: 'inherit', fontSize: 12, padding: '0 2px', height: 24, lineHeight: '24px',
               },
               onChange: (e) => {
                 const v = e.target.value
@@ -2567,8 +2743,21 @@ window.__ModuleLoader__.load({
               }, T('还有 ') + rest + T(' 个 · 继续输入缩小范围')) : null)
             })() : null,
           ),
-          ),
-          h('div', { key: 'filter-row2', style: { display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap', fontSize: 11.5 } },
+          h('div', { key: 'grp-i', style: DT_GRP },
+            h('span', { style: DT_LABEL }, T('重要')),
+            h('input', {
+              type: 'number', min: 0, max: 100, step: 5, placeholder: '0',
+              title: T('重要性下限（0~100）· ≥85 核心 · 65~84 已验证 · <65 草稿'),
+              style: { ...DT_IN, width: 64 },
+              value: fMinImp, onChange: (e) => setFMinImp(e.target.value),
+            }),
+            h('span', { style: { opacity: 0.4 } }, '~'),
+            h('input', {
+              type: 'number', min: 0, max: 100, step: 5, placeholder: '100',
+              title: T('重要性上限（0~100）'),
+              style: { ...DT_IN, width: 64 },
+              value: fMaxImp, onChange: (e) => setFMaxImp(e.target.value),
+            })),
           h('div', { key: 'grp-c', style: DT_GRP },
             h('span', { style: DT_LABEL }, T('创建')),
             h('input', {
@@ -2621,7 +2810,7 @@ window.__ModuleLoader__.load({
             })),
           (fLayers.length || fCats.length || tagSeq.length || fMinImp || fMaxImp || fCAfter || fCBefore || fMAfter || fMBefore)
             ? h('button', {
-                style: { ...S.button, fontSize: 11.5, padding: '2px 8px' },
+                style: { ...S.ctl },
                 onClick: () => {
                   setFLayers([]); setFCats([]); setTagSeq([]); setTagCursor(-1); setTagInput(''); setFMinImp(''); setFMaxImp('')
                   setFCAfter(''); setFCBefore(''); setFMAfter(''); setFMBefore('')
@@ -2630,13 +2819,14 @@ window.__ModuleLoader__.load({
             : null,
         )
         ) : null,
-        hits === null ? null : (hits.length === 0
+
+        (!topOpen || hits === null) ? null : (hits.length === 0
           ? h('div', { style: { fontSize: 12, opacity: 0.6 } }, T('没有命中。换个说法，或用同义词/英文名/报错原文再试。'))
           : h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6, maxHeight: full ? 220 : 'none', minHeight: 0 } },
             h('div', { style: { fontSize: 11.5, opacity: 0.5, display: 'flex', gap: 10, alignItems: 'center', flex: '0 0 auto' } },
               hitsCollapsed
                 ? h('button', {
-                    style: { ...S.button, fontSize: 11.5, padding: '2px 10px', marginLeft: 'auto' },
+                    style: { ...S.ctl, marginLeft: 'auto' },
                     onClick: () => setHitsCollapsed(false),
                   }, T('← 返回结果列表（') + hits.length + T(' 条') + (total > hits.length ? T(' · 共 ') + total : '') + '）')
                 : h(React.Fragment, null,
@@ -2652,12 +2842,12 @@ window.__ModuleLoader__.load({
                       : null,
                     total > hits.length
                       ? h('button', {
-                          style: { ...S.button, fontSize: 11.5, padding: '2px 8px' },
+                          style: { ...S.ctl },
                           onClick: () => doSearch(99999), disabled: busy,
                         }, T('显示全部 ') + total + T(' 条'))
                       : null,
                     h('button', {
-                      style: { ...S.button, fontSize: 11.5, padding: '2px 8px', opacity: 0.95, marginLeft: 'auto' },
+                      style: { ...S.ctl, opacity: 0.95, marginLeft: 'auto' },
                       onClick: () => setHitsCollapsed(true),
                       title: T('收起结果栏（结果不丢，点「返回结果列表」还在）'),
                     }, T('✕ 收起')))),
@@ -2679,6 +2869,21 @@ window.__ModuleLoader__.load({
                 h('div', null, x.snippet),
                 x.desc ? h('div', { style: { opacity: 0.5, fontSize: 11, marginTop: 3, lineHeight: 1.5 } }, T('简介：') + String(x.desc).slice(0, 180)) : null,
                 h(KwRow, { kws: x.kws })))))),
+
+        h('div', {
+          key: 'topfold',
+          style: { display: 'flex', justifyContent: 'center', alignItems: 'center', height: 9 },
+        },
+          h('div', {
+            title: topOpen ? T('收起上方搜索与标题') : T('展开上方搜索与标题'),
+            onClick: toggleTop,
+            style: {
+              width: 44, height: 9, borderRadius: 5, border: '1px solid ' + LINE,
+              background: 'Canvas', color: 'inherit', cursor: 'pointer', opacity: 0.6,
+              userSelect: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: 8, lineHeight: '7px',
+            },
+          }, topOpen ? '▴' : '▾')),
         notice ? h('div', { style: { fontSize: 12, padding: '6px 10px', borderRadius: 8, background: HILITE } }, notice) : null,
 
         h('div', { style: { display: 'flex', gap: 8, alignItems: 'stretch', flex: full ? 1 : undefined, minHeight: 0 } },

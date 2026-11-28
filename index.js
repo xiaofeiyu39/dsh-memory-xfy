@@ -1,8 +1,9 @@
 import { DatabaseSync } from 'node:sqlite'
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync, existsSync, statSync, renameSync, readdirSync, unlinkSync, rmdirSync, rmSync, cpSync, openSync, readSync, closeSync } from 'node:fs'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { join, dirname, basename, resolve, sep, extname, relative } from 'node:path'
 import { homedir, networkInterfaces } from 'node:os'
+import { Socket } from 'node:net'
 import { createHash, createHmac, timingSafeEqual, randomBytes } from 'node:crypto'
 import { privateDecrypt, privateEncrypt } from './private.mjs'
 
@@ -22,30 +23,64 @@ function linuxDisplays() {
     return readdirSync('/tmp/.X11-unix').filter((f) => /^X\d+$/.test(f)).map((f) => ':' + f.slice(1))
   } catch { return [] }
 }
-function linuxEnv(display) {
+
+function sessionEnv() {
+  const me = typeof process.getuid === 'function' ? process.getuid() : -1
+  let best = null
+  try {
+    for (const pid of readdirSync('/proc')) {
+      if (!/^\d+$/.test(pid)) continue
+      let st
+      try { st = statSync('/proc/' + pid) } catch { continue }
+      if (me >= 0 && st.uid !== me) continue
+      let raw
+      try { raw = readFileSync('/proc/' + pid + '/environ', 'latin1') } catch { continue }
+      const parts = raw.split('\0')
+      const get = (k) => {
+        const p = k + '='
+        const hit = parts.find((e) => e.startsWith(p))
+        return hit ? hit.slice(p.length) : ''
+      }
+      const disp = get('DISPLAY')
+      if (!disp) continue
+      const cand = { display: disp, xauthority: get('XAUTHORITY'), dbus: get('DBUS_SESSION_BUS_ADDRESS') }
+
+      if (!best || (cand.xauthority && !best.xauthority)) best = cand
+      if (cand.xauthority) break
+    }
+  } catch {  }
+  return best
+}
+function linuxEnv(display, sess) {
   const env = { ...process.env }
   if (display) env.DISPLAY = display
+  if (sess && sess.xauthority) env.XAUTHORITY = sess.xauthority
+  if (sess && sess.dbus) env.DBUS_SESSION_BUS_ADDRESS = sess.dbus
   return env
 }
 function openPath(real, reveal) {
   if (IS_MAC) {
     execFileSync('/usr/bin/open', reveal ? ['-R', real] : [real])
-    return
+    return true
   }
 
   const target = reveal ? dirname(real) : real
 
+  const sess = sessionEnv()
   const list = linuxDisplays().filter((d) => d !== ':0')
-  const d = list[0] || ''
+  const d = (sess && sess.display) || list[0] || ''
   execFileSync('setsid', ['-f', 'xdg-open', target],
-    { stdio: 'ignore', env: linuxEnv(d), timeout: 5000 })
+    { stdio: 'ignore', env: linuxEnv(d, sess), timeout: 5000 })
+
+  return !!sess
 }
 function copyText(text) {
   if (IS_MAC) { execFileSync('/usr/bin/pbcopy', [], { input: text }); return }
 
-  for (const d of (linuxDisplays().length ? linuxDisplays() : [''])) {
+  const sessC = sessionEnv()
+  for (const d of (sessC && sessC.display ? [sessC.display] : (linuxDisplays().length ? linuxDisplays() : ['']))) {
     for (const [cmd, args] of [['xclip', ['-selection', 'clipboard']], ['xsel', ['--clipboard', '--input']], ['wl-copy', []]]) {
-      try { execFileSync(cmd, args, { input: text, env: linuxEnv(d), timeout: 5000 }); return } catch {}
+      try { execFileSync(cmd, args, { input: text, env: linuxEnv(d, sessC), timeout: 5000 }); return } catch {}
     }
   }
   throw new Error('没有 xclip / xsel / wl-copy，复制不了（请手动选中）')
@@ -61,6 +96,8 @@ const CONFIG_DEFAULT = {
 
   remoteName: '',
 
+  syncEveryMin: 10,
+
   defaultLayers: null,
   perTurnNodes: 0,
 
@@ -72,8 +109,6 @@ const CONFIG_DEFAULT = {
   acl: {},
 
   syncOnUse: true,
-
-  syncThrottleSec: 30,
 
   lastSyncAt: '',
   lastSyncText: '',
@@ -87,6 +122,32 @@ function lanIps() {
     for (const a of list || []) if (a.family === 'IPv4' && !a.internal) out.push(a.address)
   }
   return out
+}
+
+async function publicIp(home, force) {
+  const f = join(home, 'cache', 'public-ip.json')
+  if (!force) {
+    try {
+      const c = JSON.parse(readFileSync(f, 'utf8'))
+      if (c && c.ip && Date.now() - Date.parse(c.at) < 10 * 60 * 1000) return c.ip
+    } catch {  }
+  }
+  for (const u of ['https://api.ipify.org', 'https://ifconfig.me/ip']) {
+    try {
+      const r = await fetch(u, { signal: AbortSignal.timeout(3000) })
+      const t = (await r.text()).trim()
+      if (/^\d{1,3}(\.\d{1,3}){3}$/.test(t)) {
+        try {
+          mkdirSync(dirname(f), { recursive: true })
+          writeFileSync(f, JSON.stringify({ ip: t, at: new Date().toISOString() }) + '\n', 'utf8')
+        } catch (e) { console.warn('[memory-xfy] 公网 IP 缓存写不进去：', String(e)) }
+        return t
+      }
+    } catch (e) {  }
+  }
+
+  console.warn('[memory-xfy] 公网 IP 探测失败（两个服务都没答上来），面板会显示「探测不到」')
+  return ''
 }
 
 const localStamp = (d = new Date()) => {
@@ -103,19 +164,14 @@ function syncLog(home, line) {
 }
 
 let syncBusy = false
-let syncLastCheck = 0
 async function maybeSync(home, why) {
   let cfg
   try { cfg = readPluginConfig(home) } catch (e) { return { ok: false, skipped: 'config', error: String(e) } }
   if (cfg.syncOnUse === false) return { ok: true, skipped: 'off' }
   if (!String(cfg.remoteUrl || '').trim() || !String(cfg.remoteToken || '').trim()) return { ok: true, skipped: 'no-remote' }
   if (syncBusy) return { ok: true, skipped: 'busy' }
-  const gap = (Number(cfg.syncThrottleSec) || 30) * 1000
-  const now = Date.now()
-  if (now - syncLastCheck < gap) return { ok: true, skipped: 'throttle' }
-  syncLastCheck = now
   syncBusy = true
-  const t0 = now
+  const t0 = Date.now()
   try {
     const j = (await remoteAction(home, { action: 'sync', payload: { protocol: 1 } })).body
     const ms = Date.now() - t0
@@ -137,9 +193,23 @@ async function maybeSync(home, why) {
         (j.keptDeleted ? ` · 删了但我改过、留着 ${j.keptDeleted}` : '')
       : '一致，无需更新'
 
+    const detail = []
+    const listOf = (arr, pick) => (Array.isArray(arr) ? arr : [])
+      .map((x) => String((x && (pick ? x[pick] : (x.path || x.from))) || '')).filter(Boolean)
+    if (pulled) { const l = listOf(j.files, 'path'); if (l.length) detail.push('  拉回：' + l.join('、')) }
+    if (pushed) { const l = listOf(j.accepted, 'from'); if (l.length) detail.push('  推上：' + l.join('、')) }
+    if (j.removed) detail.push('  跟着删：' + listOf(j.removedPaths).join('、'))
+    if (j.keptDeleted) detail.push('  删了但本地改过、留着：' + listOf(j.keptDeletedPaths).join('、'))
+    if (conf) detail.push('  冲突：' + listOf(j.conflicts, 'path').join('、'))
+    if (rejected) {
+      detail.push('  被拒：' + (j.rejected || [])
+        .map((x) => `${x && x.path}（${(x && x.reason) || '?'}）`).join('、'))
+    }
+
     const servedAt = typeof j.servedAt === 'string' && j.servedAt ? j.servedAt : ''
     syncLog(home, `[${localStamp()}] ${why} · ${text} · ${ms}ms` +
-      (servedAt ? ` · 服务端 ${servedAt}` : ' · 服务端没回时间（mem-serve 版本旧？）'))
+      (servedAt ? ` · 服务端 ${servedAt}` : ' · 服务端没回时间（mem-serve 版本旧？）') +
+      (detail.length ? '\n' + detail.join('\n') : ''))
     try {
       writePluginConfig(home, { lastSyncAt: servedAt || localStamp(), lastSyncText: text })
     } catch (e) { console.warn('[memory-xfy] 记上次同步时间失败：', String(e)) }
@@ -232,15 +302,25 @@ async function remoteAction(home, body) {
 
       const infoOf = (rel, extra) => {
         const e = extra || {}
+
+        const overwrote = e.rule === 'readonly-overwrote'
+        const rule = overwrote
+          ? '只读端被覆盖（远端无条件覆盖本地，本地那份留档备查 —— 不是分叉，通常直接清）'
+          : e.rule === 'server-wins'
+            ? '服务端判冲突（我方推的基线过期，未必真分叉 —— 先试着逐行合，合不了才落这份副稿）'
+            : '两边都改过（三方比较：base / 本地 / 远端三个 hash 互不相同）'
         return `# 同步冲突 ${e.bid || '?'}
 
 - **原文件**：\`${rel}\`
 - **时间**：${stamp}
 - **状态**：未处理（pending）
 - **远端**：${e.remoteName || '?'} ${e.remoteUrl ? '（' + e.remoteUrl + '）' : ''}
-- **判定**：两边都改过（三方比较：base / 本地 / 远端三个 hash 互不相同）
+- **判定**：${rule}
 
 ## hash（判据存档）
+
+> 下面三个 hash 都是 **sha256 前 16 位**；两个文件的 hash 记的是**落盘文件本身**
+> （含首行 \`<!-- sync-conflict … -->\` 注释），所以 \`sha256sum <文件>\` 一比即中，不用猜。
 
 - base（上次同步时两边一致的那版）：\`${e.baseHash || '（没有 base）'}\`
 - 本地（kept 这份）：\`${e.localHash || '?'}\`
@@ -283,12 +363,17 @@ async function remoteAction(home, body) {
         const dir = (extra && extra.dir) || findBatchDir(rel) || nextBatchDir()
 
         const fileBase = basename(rel)
-        if (typeof localContent === 'string') {
-          writeFileSync(join(dir, fileBase + '.kept'), hdrOf('kept', rel) + localContent, 'utf8')
-        }
-        writeFileSync(join(dir, fileBase + '.conflict'), hdrOf('conflict', rel) + remoteContent, 'utf8')
-        writeFileSync(join(dir, 'info.md'),
-          infoOf(rel, { ...(extra || {}), bid: basename(dir) }), 'utf8')
+
+        const keptText = typeof localContent === 'string' ? hdrOf('kept', rel) + localContent : null
+        const confText = hdrOf('conflict', rel) + remoteContent
+        if (keptText != null) writeFileSync(join(dir, fileBase + '.kept'), keptText, 'utf8')
+        writeFileSync(join(dir, fileBase + '.conflict'), confText, 'utf8')
+        writeFileSync(join(dir, 'info.md'), infoOf(rel, {
+          ...(extra || {}),
+          bid: basename(dir),
+          localHash: keptText != null ? hashText(keptText) : undefined,
+          remoteHash: hashText(confText),
+        }), 'utf8')
         return true
       }
 
@@ -325,11 +410,29 @@ async function remoteAction(home, body) {
 
           const d = mergeDecision(stFor[rel] || null, localHash, remoteHash, !!j.readOnly)
           if (d === 'only-remote' || d === 'take-remote') {
+
+            const overwrote = (d === 'take-remote' && localHash !== undefined
+                               && localHash !== remoteHash)
+            let mine = null
+            if (overwrote) { try { mine = readFileSync(dst, 'utf8') } catch {} }
+
+            if (clearConflictCopy(rel)) cleaned += 1
             mkdirSync(dirname(dst), { recursive: true })
             writeFileSync(dst, content, 'utf8')
             localHash = remoteHash
             applied += 1
-            if (clearConflictCopy(rel)) cleaned += 1
+            if (overwrote && mine != null) {
+              const bidDir = findBatchDir(rel) || nextBatchDir()
+              let baseHash0 = null
+              try { baseHash0 = hashText(readFileSync(basePathOf(rel), 'utf8')) } catch {}
+              if (saveConflictCopy(rel, content, mine, {
+                dir: bidDir, baseHash: baseHash0, localHash,
+                remoteHash, remoteName: srcName, remoteUrl: String(cfg.remoteUrl || ''),
+                rule: 'readonly-overwrote',
+              })) savedConflicts += 1
+              clientConflicts.push({ path: rel, rule: 'readonly-overwrote',
+                                     remote: { hash: remoteHash, content } })
+            }
             writeBase(rel, content)
           } else if (d === 'conflict') {
             let mine = null
@@ -357,6 +460,7 @@ async function remoteAction(home, body) {
             if (saveConflictCopy(rel, content, mine, {
               dir: bidDir, baseHash: baseHash0, localHash: hashText(mine || ''),
               remoteHash, remoteName: srcName, remoteUrl: String(cfg.remoteUrl || ''),
+              rule: 'both-changed',
             })) savedConflicts += 1
             clientConflicts.push({ path: rel, rule: 'both-changed',
                                    remote: { hash: remoteHash, content } })
@@ -398,6 +502,7 @@ async function remoteAction(home, body) {
             baseHash: (baseline0 && baseline0[rel]) || null,
             remoteHash: hashText(content), remoteName: srcName,
             remoteUrl: String(cfg.remoteUrl || ''),
+            rule: 'server-wins',
           })) savedConflicts += 1
 
           let lh
@@ -418,6 +523,9 @@ async function remoteAction(home, body) {
 
       let removed = 0
       let keptDeleted = 0
+
+      const removedPaths = []
+      const keptDeletedPaths = []
       const goneList = (r.ok && Array.isArray(j.gone)) ? j.gone.map(String) : []
       if (goneList.length) {
         const gone = new Set(goneList)
@@ -434,8 +542,10 @@ async function remoteAction(home, body) {
           } else if (!baseLocal || cur === baseLocal) {
             rmSync(dst, { force: true })
             removed += 1
+            removedPaths.push(rel)
           } else {
             keptDeleted += 1
+            keptDeletedPaths.push(rel)
           }
           delete stFor[rel]
           if (clearConflictCopy(rel)) cleaned += 1
@@ -452,6 +562,7 @@ async function remoteAction(home, body) {
       return send({ ok: r.ok, status: r.status, ...j,
         conflicts: [...clientConflicts, ...(Array.isArray(j.conflicts) ? j.conflicts : [])],
         applied, kept, savedConflicts, cleaned, merged, removed, keptDeleted,
+        removedPaths, keptDeletedPaths,
         error: r.ok ? undefined : (j.error || ('主服务器回 ' + r.status)) })
     }
     return send({ ok: false, error: 'action 只能是 me / sync' }, 400)
@@ -2326,6 +2437,26 @@ export function apply(ctx, config = {}) {
 
   const reg = (def) => ctx.effect(() => ctx.tools.register(def))
 
+  ctx.effect(() => {
+    let cfg = {}
+    try { cfg = readPluginConfig(home) } catch { return }
+    if (!String(cfg.remoteUrl || '').trim() || !String(cfg.remoteToken || '').trim()) return
+
+    const script = join(home, 'projects', 'dsh-memory-xfy', 'bin', 'mem-sync.py')
+    try {
+      const pid = execFileSync('pgrep', ['-f', 'python3 .*mem-sync\\.py'],
+        { encoding: 'utf8', timeout: 5000 }).trim()
+      if (pid) return
+    } catch {  }
+    try {
+      const child = spawn('python3', [script], { cwd: home, detached: true, stdio: 'ignore' })
+      child.unref()
+      syncLog(home, `[${localStamp()}] 自动同步程序 · 没在跑，已拉起（pid ${child.pid}）`)
+    } catch (e) {
+      syncLog(home, `[${localStamp()}] 自动同步程序 · 拉起失败：${String((e && e.message) || e)}`)
+    }
+  })
+
   reg({
     name: 'mem_search',
     description: '跨全部记忆层（规则/热记忆/文档/技能/日记/复盘/日志）检索，返回命中位置与片段。要查「以前是不是做过、记过什么」时用它。',
@@ -2721,6 +2852,7 @@ export function apply(ctx, config = {}) {
                           serve: readServeFile(home), lastShare,
 
                           lan: lanIps(),
+                          publicIp: await publicIp(home, url.searchParams.get('probe') === '1'),
                           logs: {
                             sync: join(home, 'logs', 'mem-sync.log'),
                             share: join(home, 'logs', 'mem-share.log'),
@@ -2859,6 +2991,30 @@ export function apply(ctx, config = {}) {
             })
           } catch (e) { return json({ ok: false, error: String(e) }) }
         }
+
+        if (url.pathname === '/memory-xfy/log') {
+          const raw = url.searchParams.get('path') || ''
+          if (!raw) return json({ ok: false, error: '缺少 path' })
+          const real = resolve(raw)
+          const root = resolve(home)
+          if (real !== root && !real.startsWith(root + sep)) {
+            return json({ ok: false, error: '路径不在 ' + root + ' 下' })
+          }
+          const nTail = Math.max(1, Math.min(2000, Number(url.searchParams.get('tail') || 300) || 300))
+          let text = ''
+          let bytes = 0
+          try {
+            bytes = statSync(real).size
+            text = readFileSync(real, 'utf8')
+          } catch {
+
+            const touchable = [join(home, 'logs', 'mem-sync.log'), join(home, 'logs', 'mem-share.log')]
+            if (!touchable.includes(real)) return json({ ok: false, error: '不存在：' + real })
+          }
+          const lines = text === '' ? [] : text.replace(/\n$/, '').split('\n')
+          return json({ ok: true, path: real, bytes, lines: lines.length,
+                        tail: nTail, text: lines.slice(-nTail).join('\n') })
+        }
         if (url.pathname === '/memory-xfy/reveal'
           || url.pathname === '/memory-xfy/open'
           || url.pathname === '/memory-xfy/copy') {
@@ -2877,14 +3033,16 @@ export function apply(ctx, config = {}) {
             writeFileSync(real, '', 'utf8')
           }
           try {
+            let gui = true
             if (url.pathname === '/memory-xfy/reveal') {
-              openPath(real, true)
+              gui = openPath(real, true)
             } else if (url.pathname === '/memory-xfy/open') {
-              openPath(real, false)
+              gui = openPath(real, false)
             } else {
               copyText(real)
             }
-            return json({ ok: true, path: real })
+
+            return json({ ok: true, path: real, os: IS_MAC ? 'darwin' : 'linux', gui })
           } catch (e) { return json({ ok: false, error: String(e) }) }
         }
         if (url.pathname === '/memory-xfy/raw') {
@@ -3362,8 +3520,9 @@ export function apply(ctx, config = {}) {
             for await (const c of req) chunks.push(c)
             const body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')
             const port = Number(body.port)
-            if (!Number.isInteger(port) || port < 1 || port > 65535) {
-              return send({ ok: false, error: '端口要是 1~65535 的整数' }, 400)
+
+            if (!Number.isInteger(port) || port < 0 || port > 65535) {
+              return send({ ok: false, error: '端口要是 0~65535 的整数（0 = 自动挑一个）' }, 400)
             }
             const f = join(home, 'mem-serve.json')
             if (!existsSync(f)) return send({ ok: false, error: '没有 mem-serve.json' }, 400)
@@ -3400,7 +3559,131 @@ export function apply(ctx, config = {}) {
             body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')
           } catch (e) { return reply({ ok: false, error: '请求体不是 JSON' }, 400) }
           const r = await remoteAction(home, body)
+
+          if (String(body.action || '') === 'sync') {
+            const b = r.body || {}
+            const pulled = (b.files || []).length
+            const pushed = (Array.isArray(b.accepted) ? b.accepted : []).length
+            const conf = (b.conflicts || []).length
+            const rej = (Array.isArray(b.rejected) ? b.rejected : []).length
+            const rem = (b.removed || 0) + (b.keptDeleted || 0)
+            let text
+            if (!b.ok) {
+              text = '失败：' + (b.error || ('HTTP ' + r.code))
+            } else if (pulled || pushed || b.applied || conf || b.merged || b.cleaned || rem || rej) {
+              text = `拉回 ${pulled} · 推上 ${pushed} · 落地 ${b.applied || 0} · 保持本地 ${b.kept || 0} · 冲突 ${conf}`
+                + (rej ? ` · 被拒 ${rej}` : '')
+                + (b.merged ? ` · 合并 ${b.merged}` : '')
+                + (b.cleaned ? ` · 清掉旧副稿 ${b.cleaned}` : '')
+                + (b.removed ? ` · 跟着删 ${b.removed}` : '')
+                + (b.keptDeleted ? ` · 删了但我改过、留着 ${b.keptDeleted}` : '')
+            } else {
+              text = '一致，无需更新'
+            }
+            syncLog(home, `[${localStamp()}] 手动同步 · ${text}`
+              + (b.servedAt ? ` · 服务端 ${b.servedAt}` : ''))
+
+            try {
+              writePluginConfig(home, {
+                lastSyncAt: b.servedAt || localStamp(),
+                lastSyncText: text,
+              })
+            } catch (e) { console.warn('[memory-xfy] 记上次同步时间失败：', String(e)) }
+          }
           return reply(r.body, r.code)
+        },
+      })
+
+      const offSyncDaemon = webServer.register({
+        kind: 'exact',
+        path: '/memory-xfy/sync-daemon',
+        handler: async (req, res) => {
+          const reply = (obj, code = 200) => {
+            res.writeHead(code, { 'content-type': 'application/json; charset=utf-8',
+              'cache-control': 'no-store' })
+            res.end(JSON.stringify(obj))
+          }
+          if (!originOk(req)) return reply({ ok: false, error: '跨域请求被拒' }, 403)
+          const out = {
+            ok: true,
+            platform: 'python',
+            unit: 'dsh-mem-sync',
+            role: 'server',
+            running: false,
+            detail: '',
+            lastLine: '',
+            lastAt: '',
+            intervalMin: 0,
+          }
+          try { out.intervalMin = Number(readPluginConfig(home).syncEveryMin ?? 10) || 0 } catch {}
+
+          try {
+            const cfg = readPluginConfig(home)
+            out.role = (String(cfg.remoteUrl || '').trim() && String(cfg.remoteToken || '').trim())
+              ? 'client' : 'server'
+          } catch { out.role = 'server' }
+          try {
+
+            const r = execFileSync('pgrep', ['-af', 'python3 .*mem-sync\\.py'],
+              { encoding: 'utf8', timeout: 5000 })
+            out.running = r.trim().length > 0
+            out.detail = r.trim().split('\n')[0].slice(0, 120)
+          } catch {
+            out.detail = '没在跑'
+          }
+          try {
+            const logPath = join(home, 'logs', 'mem-sync.log')
+            const tail = readFileSync(logPath, 'utf8').trim().split('\n')
+            out.lastLine = tail[tail.length - 1] || ''
+            out.lastAt = (out.lastLine.match(/^\[([^\]]+)\]/) || [])[1] || ''
+          } catch {}
+          return reply(out)
+        },
+      })
+
+      const offProbe = webServer.register({
+        kind: 'exact',
+        path: '/memory-xfy/probe',
+        handler: async (req, res) => {
+          const reply = (obj, code = 200) => {
+            res.writeHead(code, { 'content-type': 'application/json; charset=utf-8',
+              'cache-control': 'no-store' })
+            res.end(JSON.stringify(obj))
+          }
+          if (!originOk(req)) return reply({ ok: false, error: '跨域请求被拒' }, 403)
+          const bases = new Set()
+          for (const list of Object.values(networkInterfaces())) {
+            for (const n of list || []) {
+              if (n.family !== 'IPv4' || n.internal) continue
+              const p = n.address.split('.')
+              if (p.length === 4) bases.add(p.slice(0, 3).join('.'))
+            }
+          }
+          if (!bases.size) return reply({ ok: true, found: [], note: '这台机器没有局域网地址' })
+          const tryOne = (ip, port) => new Promise((resolve) => {
+            const sock = new Socket()
+            let done = false
+            const fin = (ok) => {
+              if (done) return
+              done = true
+              sock.destroy()
+              resolve(ok)
+            }
+            sock.setTimeout(500, () => fin(false))
+            sock.once('connect', () => fin(true))
+            sock.once('error', () => fin(false))
+            sock.connect(port, ip)
+          })
+          const jobs = []
+          for (const b of bases) for (let i = 1; i <= 254; i++) jobs.push(b + '.' + i)
+          const found = []
+          const CHUNK = 64
+          for (let i = 0; i < jobs.length; i += CHUNK) {
+            const slice = jobs.slice(i, i + CHUNK)
+            const rs = await Promise.all(slice.map((ip) => tryOne(ip, 8765)))
+            rs.forEach((ok, k) => { if (ok) found.push(slice[k] + ':8765') })
+          }
+          return reply({ ok: true, found, scanned: jobs.length })
         },
       })
 
