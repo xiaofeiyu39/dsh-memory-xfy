@@ -404,7 +404,8 @@ async function remoteAction(home, body) {
       }
 
       for (const a of (Array.isArray(j.accepted) ? j.accepted : [])) {
-        const rel = String((a && a.path) || '')
+
+        const rel = String((a && (a.from || a.path)) || '')
         if (!rel || rel.startsWith('/') || rel.split('/').includes('..')) continue
         let text
         try { text = readFileSync(join(home0, '.dsh', rel), 'utf8') } catch { continue }
