@@ -194,10 +194,13 @@ async function remoteAction(home, body) {
         if (rec && rec.h) baseline0[rel] = rec.h
       }
 
+      const scopeFile = join(home0, '.dsh', 'cache', 'sync-scope-' + srcName0 + '.json')
+      let scopePrev = null
+      try { scopePrev = JSON.parse(readFileSync(scopeFile, 'utf8')) } catch {}
       const payload0 = body.payload || {}
       const changes0 = Array.isArray(payload0.changes) && payload0.changes.length
         ? payload0.changes
-        : collectLocalChanges(home0, stFor)
+        : collectLocalChanges(home0, stFor, scopePrev)
       const r = await fetch(url + '/sync?token=' + encodeURIComponent(tok), {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -408,6 +411,12 @@ async function remoteAction(home, body) {
         stFor[rel] = { h: hashText(text), at: stamp }
         writeBase(rel, text)
       }
+
+      if (r.ok && Array.isArray(j.scope)) {
+        mkdirSync(dirname(scopeFile), { recursive: true })
+        writeFileSync(scopeFile,
+          JSON.stringify({ scope: j.scope, readOnly: !!j.readOnly, at: stamp }) + '\n', 'utf8')
+      }
       saveSyncState(state)
       return send({ ok: r.ok, status: r.status, ...j,
         conflicts: [...clientConflicts, ...(Array.isArray(j.conflicts) ? j.conflicts : [])],
@@ -525,7 +534,7 @@ function baseRec(localHash, remoteHash, at) {
   return { h: remoteHash, l: localHash, at }
 }
 
-function collectLocalChanges(home, stFor) {
+function collectLocalChanges(home, stFor, scopePrev) {
   const out = []
   for (const [rel, rec] of Object.entries(stFor || {})) {
     if (!rec) continue
@@ -535,6 +544,25 @@ function collectLocalChanges(home, stFor) {
     try { text = readFileSync(join(home, '.dsh', rel), 'utf8') } catch { continue }
     if (hashText(text) === baseLocal) continue
     out.push({ path: rel, content: text })
+  }
+
+  const scope = (scopePrev && !scopePrev.readOnly && Array.isArray(scopePrev.scope))
+    ? scopePrev.scope : []
+  if (scope.length) {
+    const dsh = join(home, '.dsh')
+    const root = memRootCached(dsh)
+    const pushed = new Set(out.map((c) => c.path))
+    for (const [, files] of loadLayers(dsh)) {
+      for (const fp of files) {
+        const rel = relative(root, fp).split(sep).join('/')
+        if (!rel || rel.startsWith('..') || stFor[rel] || pushed.has(rel)) continue
+        if (!scope.some((p) => rel + '/' === p || rel.startsWith(p))) continue
+        let text
+        try { text = readFileSync(fp, 'utf8') } catch { continue }
+        pushed.add(rel)
+        out.push({ path: rel, content: text })
+      }
+    }
   }
   return out
 }
