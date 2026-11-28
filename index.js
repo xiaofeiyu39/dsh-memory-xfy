@@ -550,18 +550,24 @@ function collectLocalChanges(home, stFor, scopePrev) {
     ? scopePrev.scope : []
   if (scope.length) {
     const dsh = join(home, '.dsh')
-    const root = memRootCached(dsh)
-    const pushed = new Set(out.map((c) => c.path))
-    for (const [, files] of loadLayers(dsh)) {
-      for (const fp of files) {
-        const rel = relative(root, fp).split(sep).join('/')
-        if (!rel || rel.startsWith('..') || stFor[rel] || pushed.has(rel)) continue
-        if (!scope.some((p) => rel + '/' === p || rel.startsWith(p))) continue
-        let text
-        try { text = readFileSync(fp, 'utf8') } catch { continue }
-        pushed.add(rel)
-        out.push({ path: rel, content: text })
+    try {
+      const root = memRootCached(dsh)
+      const pushed = new Set(out.map((c) => c.path))
+      for (const [, files] of loadLayers(dsh)) {
+        for (const fp of files) {
+          const rel = relative(root, fp).split(sep).join('/')
+          if (!rel || rel.startsWith('..') || stFor[rel] || pushed.has(rel)) continue
+          if (!scope.some((p) => rel + '/' === p || rel.startsWith(p))) continue
+          let text
+          try { text = readFileSync(fp, 'utf8') } catch { continue }
+          pushed.add(rel)
+          out.push({ path: rel, content: text })
+        }
       }
+    } catch (e) {
+
+      process.stderr.write(
+        `⚠️ 新增篇目扫描失败（层定义读不了？这次只拉不推）：${(e && e.message) || e}\n`)
     }
   }
   return out
