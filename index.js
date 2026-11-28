@@ -128,10 +128,13 @@ async function maybeSync(home, why) {
       return { ok: false, error: err }
     }
     const conf = (j.conflicts || []).length
-    const text = (pulled || pushed || rejected || j.applied || conf || j.merged || j.cleaned)
+    const rem = (j.removed || 0) + (j.keptDeleted || 0)
+    const text = (pulled || pushed || rejected || j.applied || conf || j.merged || j.cleaned || rem)
       ? `拉回 ${pulled} · 推上 ${pushed} · 落地 ${j.applied || 0} · 保持本地 ${j.kept || 0} · 冲突 ${conf}` +
         (rejected ? ` · 被拒 ${rejected}` : '') +
-        (j.merged ? ` · 合并 ${j.merged}` : '') + (j.cleaned ? ` · 清掉旧副稿 ${j.cleaned}` : '')
+        (j.merged ? ` · 合并 ${j.merged}` : '') + (j.cleaned ? ` · 清掉旧副稿 ${j.cleaned}` : '') +
+        (j.removed ? ` · 跟着删 ${j.removed}` : '') +
+        (j.keptDeleted ? ` · 删了但我改过、留着 ${j.keptDeleted}` : '')
       : '一致，无需更新'
 
     const servedAt = typeof j.servedAt === 'string' && j.servedAt ? j.servedAt : ''
@@ -413,6 +416,33 @@ async function remoteAction(home, body) {
         writeBase(rel, text)
       }
 
+      let removed = 0
+      let keptDeleted = 0
+      const goneList = (r.ok && Array.isArray(j.gone)) ? j.gone.map(String) : []
+      if (goneList.length) {
+        const gone = new Set(goneList)
+
+        for (const rel of Object.keys(baseline0)) {
+          if (!gone.has(rel)) continue
+          const dst = join(home0, '.dsh', rel)
+          let cur = null
+          try { cur = hashText(readFileSync(dst)) } catch { cur = null }
+          const rec = stFor[rel] || {}
+          const baseLocal = rec.l != null ? rec.l : rec.h
+          if (cur == null) {
+
+          } else if (!baseLocal || cur === baseLocal) {
+            rmSync(dst, { force: true })
+            removed += 1
+          } else {
+            keptDeleted += 1
+          }
+          delete stFor[rel]
+          if (clearConflictCopy(rel)) cleaned += 1
+          rmSync(basePathOf(rel), { force: true })
+        }
+      }
+
       if (r.ok && Array.isArray(j.scope)) {
         mkdirSync(dirname(scopeFile), { recursive: true })
         writeFileSync(scopeFile,
@@ -421,7 +451,7 @@ async function remoteAction(home, body) {
       saveSyncState(state)
       return send({ ok: r.ok, status: r.status, ...j,
         conflicts: [...clientConflicts, ...(Array.isArray(j.conflicts) ? j.conflicts : [])],
-        applied, kept, savedConflicts, cleaned, merged,
+        applied, kept, savedConflicts, cleaned, merged, removed, keptDeleted,
         error: r.ok ? undefined : (j.error || ('主服务器回 ' + r.status)) })
     }
     return send({ ok: false, error: 'action 只能是 me / sync' }, 400)
