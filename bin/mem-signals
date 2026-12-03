@@ -69,6 +69,10 @@ def read_hits(include_test=False):
                     new_hits[str(p)].append(t)
     return all_hits, new_hits, n_lines, bad, skipped
 
+def _abs_of(path):
+    q = Path(str(path)).expanduser()
+    return q if q.is_absolute() else (CACHE / q)
+
 def _file_of(key):
     s = str(key)
     if ":" in s:
@@ -115,7 +119,7 @@ def aggregate(write=True, include_test=False):
             "computedAt": now,
         }
 
-    gone = [p for p in out if p != "__meta__" and not Path(_file_of(p)).exists()]
+    gone = [p for p in out if p != "__meta__" and not _abs_of(_file_of(p)).exists()]
     for p in gone:
         out.pop(p, None)
 
@@ -162,7 +166,7 @@ def show():
         print("还没有 signals（先跑 mem-signals 聚合一次）")
         return 0
     data = {k: v for k, v in data.items() if k != "__meta__"}
-    rows = sorted(data.items(), key=lambda kv: -kv[1]["importance"])
+    rows = sorted(data.items(), key=lambda kv: (-kv[1]["importance"], -kv[1].get("accessCount", 0)))
     print(f"共 {len(rows)} 条记忆有信号\n")
     print(f"{'importance':>10} {'层级':<10} {'访问':>5} {'新鲜度':>7}  文件")
     print("─" * 78)

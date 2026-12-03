@@ -261,6 +261,20 @@ async function remoteAction(home, body) {
       const srcName0 = String(cfg.remoteName || '').trim().replace(/[^\w.\-]/g, '_') || 'remote'
       const state = loadSyncState()
       const stFor = state[srcName0] || (state[srcName0] = {})
+
+      const stampTool = join(homedir(), '.dsh', 'bin', 'mem-stamp')
+      if (existsSync(stampTool)) {
+        const locals = Object.keys(stFor).map((r) => join(homedir(), '.dsh', r)).filter((f) => existsSync(f))
+        if (locals.length) {
+          try {
+            execFileSync('python3', [stampTool, '--json', ...locals],
+              { timeout: 90000, stdio: 'pipe' })
+          } catch (e) {
+
+            console.warn('[memory-xfy] 同步前盖章失败：' + String((e && e.message) || e))
+          }
+        }
+      }
       const home0 = homedir()
       const baseline0 = {}
       for (const [rel, rec] of Object.entries(stFor)) {
@@ -304,10 +318,12 @@ async function remoteAction(home, body) {
         const e = extra || {}
 
         const overwrote = e.rule === 'readonly-overwrote'
+
         const rule = overwrote
-          ? '只读端被覆盖（远端无条件覆盖本地，本地那份留档备查 —— 不是分叉，通常直接清）'
+          ? '只读端**违约**（客户端自己改过这篇 ⇒ 被服务端覆盖）；本地那份留档备查 —— '
+            + '客户端没动的话根本不会留这份'
           : e.rule === 'server-wins'
-            ? '服务端判冲突（我方推的基线过期，未必真分叉 —— 先试着逐行合，合不了才落这份副稿）'
+            ? '真冲突（两边各改了一版、逐行合不了）⇒ **服务端覆盖本地**，本地那份留档'
             : '两边都改过（三方比较：base / 本地 / 远端三个 hash 互不相同）'
         return `# 同步冲突 ${e.bid || '?'}
 
@@ -408,11 +424,13 @@ async function remoteAction(home, body) {
           let localHash
           try { localHash = hashText(readFileSync(dst)) } catch { localHash = undefined }
 
-          const d = mergeDecision(stFor[rel] || null, localHash, remoteHash, !!j.readOnly)
+          const ro = !!j.readOnly
+
+          const prevRec = stFor[rel] || null
+          const d = mergeDecision(prevRec, localHash, remoteHash, ro)
           if (d === 'only-remote' || d === 'take-remote') {
 
-            const overwrote = (d === 'take-remote' && localHash !== undefined
-                               && localHash !== remoteHash)
+            const overwrote = shouldKeepConflict(d, prevRec, localHash)
             let mine = null
             if (overwrote) { try { mine = readFileSync(dst, 'utf8') } catch {} }
 
@@ -449,7 +467,7 @@ async function remoteAction(home, body) {
                 merged += 1
                 if (clearConflictCopy(rel)) cleaned += 1
 
-                stFor[rel] = baseRec(mine == null ? null : hashText(mine), remoteHash, stamp)
+                stFor[rel] = baseRec(mine == null ? null : hashText(mine), remoteHash, stamp, prevRec)
                 continue
               }
             }
@@ -472,7 +490,7 @@ async function remoteAction(home, body) {
               writeBase(rel, content)
             }
           }
-          stFor[rel] = baseRec(localHash, remoteHash, stamp)
+          stFor[rel] = baseRec(localHash, remoteHash, stamp, prevRec)
         }
       }
 
@@ -494,20 +512,24 @@ async function remoteAction(home, body) {
               merged += 1
               if (clearConflictCopy(rel)) cleaned += 1
 
-              stFor[rel] = baseRec(hashText(mine), hashText(content), stamp)
+              stFor[rel] = baseRec(hashText(mine), hashText(content), stamp, stFor[rel] || null)
               continue
             }
           }
-          if (saveConflictCopy(rel, content, undefined, {
+
+          if (saveConflictCopy(rel, content, mine == null ? undefined : mine, {
             baseHash: (baseline0 && baseline0[rel]) || null,
             remoteHash: hashText(content), remoteName: srcName,
             remoteUrl: String(cfg.remoteUrl || ''),
             rule: 'server-wins',
           })) savedConflicts += 1
+          if (mine != null && mine !== content) {
+            writeFileSync(local, content, 'utf8')
+            applied += 1
+            writeBase(rel, content)
+          }
 
-          let lh
-          try { lh = hashText(readFileSync(local)) } catch { lh = undefined }
-          stFor[rel] = baseRec(lh, hashText(content), stamp)
+          stFor[rel] = baseRec(hashText(content), hashText(content), stamp, stFor[rel] || null)
         }
       }
 
@@ -517,7 +539,7 @@ async function remoteAction(home, body) {
         if (!rel || rel.startsWith('/') || rel.split('/').includes('..')) continue
         let text
         try { text = readFileSync(join(home0, '.dsh', rel), 'utf8') } catch { continue }
-        stFor[rel] = { h: hashText(text), at: stamp }
+        stFor[rel] = baseRec(hashText(text), hashText(text), stamp, stFor[rel] || null)
         writeBase(rel, text)
       }
 
@@ -671,9 +693,24 @@ function saveSyncState(o) {
   renameSync(tmp, p)
 }
 
-function baseRec(localHash, remoteHash, at) {
-  if (localHash != null && localHash === remoteHash) return { h: remoteHash, at }
-  return { h: remoteHash, l: localHash, at }
+function baseRec(localHash, remoteHash, at, prev) {
+  const rec = (localHash != null && localHash === remoteHash)
+    ? { h: remoteHash, at }
+    : { h: remoteHash, l: localHash, at }
+  const pv = (prev && Number.isFinite(prev.v)) ? prev.v : null
+  rec.v = (pv == null) ? 1 : (rec.h !== prev.h ? pv + 1 : pv)
+  return rec
+}
+
+function localDiverged(prev, localHash) {
+  if (localHash === undefined) return false
+  if (!prev) return true
+  const baseLocal = prev.l != null ? prev.l : prev.h
+  return baseLocal !== localHash
+}
+
+function shouldKeepConflict(d, prev, localHash) {
+  return d === 'take-remote' && localDiverged(prev, localHash)
 }
 
 function collectLocalChanges(home, stFor, scopePrev) {
@@ -795,8 +832,31 @@ function mergeDecision(base, localHash, remoteHash, readOnly) {
   return 'conflict'
 }
 
+function stripStamp(text) {
+  const s = String(text)
+  if (!s.startsWith('---')) return s
+  const nl = s.indexOf('\n')
+  if (nl < 0) return s
+  const rest = s.slice(nl + 1)
+  const m = /^---[ \t]*$/m.exec(rest)
+  if (!m) return s
+  let fm = rest.slice(0, m.index)
+  let after = rest.slice(m.index + m[0].length)
+  if (after.startsWith('\n')) after = after.slice(1)
+  if (fm && !fm.endsWith('\n')) fm += '\n'
+  const core = fm.split(/(?<=\n)/)
+    .filter((ln) => {
+      const line = ln.replace(/\n$/, '')
+
+      return !/^version:\s*\d+\s*$/.test(line)
+        && !/^(?:sha256|hash):\s*(?:sha256:)?[0-9a-fA-F]{6,64}\s*$/.test(line)
+    })
+    .join('')
+  return '---\n' + core + '---\n' + after
+}
+
 function hashText(s) {
-  return 'sha256:' + createHash('sha256').update(s).digest('hex').slice(0, 16)
+  return 'sha256:' + createHash('sha256').update(stripStamp(s)).digest('hex').slice(0, 16)
 }
 
 function diffAgainstLocal(manifest, srcName) {
@@ -900,6 +960,20 @@ function layersFile(home) {
 
 function rootOf(cfg, home) {
   return String((cfg && cfg.root) || '').trim() || home
+}
+
+function logicalOf(p, home) {
+  const s = String(p)
+  if (!s.startsWith('/')) return s
+  const R = memRootCached(home)
+  if (s === R) return ''
+  return s.startsWith(R + sep) ? s.slice(R.length + 1) : s
+}
+
+function realOf(p, home) {
+  const s = String(p)
+  if (s.startsWith('/')) return s
+  return join(memRootCached(home), s)
 }
 
 function coldRootOf(cfg, home) {
@@ -1011,6 +1085,8 @@ function scriptNotes(t) {
 }
 
 function readText(file) {
+
+  file = realOf(file, join(homedir(), '.dsh'))
   if (!file) return ''
   try {
     if (String(file).endsWith('.enc')) {
@@ -1439,17 +1515,20 @@ function importanceOf(path, line, opts) {
       _sigMtime = st.mtimeMs
     }
   } catch { _sigCache = _sigCache || {} }
+
+  const lp = String(path)
+  const rp = String(realOf(path, join(homedir(), '.dsh')))
   if (line !== undefined && line !== null) {
-    const seg = _sigCache[String(path) + ':' + String(line)]
+    const seg = _sigCache[lp + ':' + String(line)] || _sigCache[rp + ':' + String(line)]
     if (seg && typeof seg.importance === 'number') return seg.importance
   }
-  const v = _sigCache[String(path)]
+  const v = _sigCache[lp] || _sigCache[rp]
   if (!(v && typeof v.importance === 'number')) return 50
   if (opts && opts.display) {
-    const best = _bestSegImportance(String(path))
+    const best = _bestSegImportance(lp) ?? _bestSegImportance(rp)
     if (best !== null) return best
   }
-  if (_hasSegKey(String(path))) {
+  if (_hasSegKey(lp) || _hasSegKey(rp)) {
     return 50
   }
   return v.importance
@@ -1516,17 +1595,19 @@ function scoreRows(rows, query, minWcov = 0.25, wantWhy = false) {
   let wsum = 0
   for (const b of qb) wsum += wid.get(b) || 0
   if (!wsum) wsum = 1
-  const floor = qb.size <= 1 ? 1 : 2
+
+  const floor = 1
   for (const { r, low, hit } of cand) {
     if (hit.length < floor) continue
     let wcov = 0
     for (const b of hit) wcov += wid.get(b) || 0
     wcov /= wsum
-    if (wcov < minWcov) continue
     const cov = hit.length
-    const exact = ts.filter((t) => t.length >= 2 && low.includes(t)).length
+
+    const exact = ts.filter((t) => t.length >= 2 && low.includes(t.toLowerCase())).length
+    if (!exact && wcov < minWcov) continue
     const ratio = cov / Math.max(1, qb.size)
-    const rel = ratio * 40 + cov * 6 + exact * 25 - r.body.length / 1500
+    const rel = ratio * 40 + cov * 6 + exact * 40 - r.body.length / 1500
     const _imp = importanceOf(r.path, r.line, { forScore: true })
     const _wm = 1 + (r.weight - 3) * 0.06
     let score = rel * _wm * (0.75 + 0.5 * _imp / 100)
@@ -1554,7 +1635,7 @@ function scoreRows(rows, query, minWcov = 0.25, wantWhy = false) {
     }
     let _why = null
     if (wantWhy) {
-      const parts = [`覆盖 ${cov}/${qb.size} 加权${Math.round(wcov * 100)}%`, `原词 ${exact}`]
+      const parts = [`关键字 ${exact}/${ts.length}`, `覆盖 ${cov}/${qb.size} 加权${Math.round(wcov * 100)}%`]
       if (_decayVal < 0.999) parts.push(`衰减×${_decayVal.toFixed(2)}(${_decayDays}天)`)
       if (_isHead) parts.push('头部段')
       if (_kh >= 2) parts.push(`关键词命中${_kh}`)
@@ -1659,33 +1740,35 @@ function indexAll(db, home, { quiet = true } = {}) {
     for (const f of files) {
       if (!f || !existsSync(f)) continue
       const st = statSync(f)
-      const prev = fileMap.get(f)
-      const hasTs = tsSet.has(f)
+
+      const lp = logicalOf(f, home)
+      const prev = fileMap.get(lp)
+      const hasTs = tsSet.has(lp)
       if (prev && hasTs && Math.round(prev.mtime * 1000) === Math.round(st.mtimeMs)
           && prev.size === st.size && prev.layer === layer) {
-        skipped++; seen.add(f); continue
+        skipped++; seen.add(lp); continue
       }
       const text = readText(f)
       const h = createHash('sha256').update(text).update(CHUNK_VERSION).digest('hex').slice(0, 16)
       if (prev && prev.hash === h && hasTs && prev.layer === layer) {
-        upsert.run(f, layer, weight, st.mtimeMs / 1000, h, st.size)
-        skipped++; seen.add(f); continue
+        upsert.run(lp, layer, weight, st.mtimeMs / 1000, h, st.size)
+        skipped++; seen.add(lp); continue
       }
-      for (const t of ALL_TABLES) delChunk[t].run(f)
-      delTs.run(f)
+      for (const t of ALL_TABLES) delChunk[t].run(lp)
+      delTs.run(lp)
       const parts = chunkText(text, CHUNK_TARGET[layer] || 400)
-      const _tbl = tblOf(layer, f)
-      for (const [ln, body] of parts) insChunk[_tbl].run(body, f, layer, ln, weight)
-      const secs = sectionTimes(text, f, st.mtimeMs / 1000)
+      const _tbl = tblOf(layer, lp)
+      for (const [ln, body] of parts) insChunk[_tbl].run(body, lp, layer, ln, weight)
+      const secs = sectionTimes(text, lp, st.mtimeMs / 1000)
       if (parts.length === 0) {
-        insTs.run(f, 0, String(st.mtimeMs / 1000), String(st.mtimeMs / 1000))
+        insTs.run(lp, 0, String(st.mtimeMs / 1000), String(st.mtimeMs / 1000))
       }
       for (const [ln] of parts) {
         const [ts, te] = tsOf(secs, ln)
-        insTs.run(f, ln, ts, te)
+        insTs.run(lp, ln, ts, te)
       }
-      upsert.run(f, layer, weight, st.mtimeMs / 1000, h, st.size)
-      added++; chunks += parts.length; seen.add(f)
+      upsert.run(lp, layer, weight, st.mtimeMs / 1000, h, st.size)
+      added++; chunks += parts.length; seen.add(lp)
     }
   }
   const all = db.prepare('SELECT path FROM files').all()
@@ -1842,6 +1925,11 @@ function groupOf(layer, file, text) {
     if (dir === 'tgchats') return '💬 tgchats'
     return '📁 ' + dir
   }
+
+  if (layer === 'conflict') {
+    const dir = basename(dirname(file))
+    return dir && dir !== 'conflict' ? dir : 'conflict'
+  }
   return ''
 }
 
@@ -1858,6 +1946,11 @@ function groupDirOf(layer, file) {
   }
   if (layer === 'profiles') return dirname(file)
   if (layer === 'info') return ''
+
+  if (layer === 'conflict') {
+    const dir = dirname(file)
+    return basename(dir) === 'conflict' ? '' : dir
+  }
   return ''
 }
 
@@ -1868,7 +1961,7 @@ const LAYER_DIRS = {
 }
 
 const _treeCache = new Map()
-const _TREE_CACHE_VER = 14
+const _TREE_CACHE_VER = 15
 
 function _fileSig(st) {
   return `${st.mtimeMs}:${st.size}`
@@ -1960,8 +2053,10 @@ function dayOfPath(p) {
 }
 
 function isArchived(p) {
-  const c = coldRootCached(join(homedir(), '.dsh'))
   const s = String(p)
+
+  if (!s.startsWith('/')) return s === 'archived' || s.startsWith('archived' + sep)
+  const c = coldRootCached(join(homedir(), '.dsh'))
   return s === c || s.startsWith(c + sep)
 }
 
@@ -1994,9 +2089,6 @@ function tablesFor(lf, zone) {
   if (zone === 'both' || zone === 'all' || zone === true) return ALL_TABLES
   if (zone === 'hot') return ['chunks']
 
-  if (!lf || !lf.size) return ALL_TABLES
-
-  for (const x of lf) if (x in hotWindowDefaults() || x === 'skills') return ALL_TABLES
   return ['chunks']
 }
 
@@ -2551,6 +2643,20 @@ export function apply(ctx, config = {}) {
 
   const webServer = ctx.webServer ?? ctx.get('webServer')
   if (webServer) {
+
+    const stampSaved = (p) => {
+      if (!p || p.endsWith('.enc') || !existsSync(p)) return null
+      try {
+        const out = execFileSync('python3',
+          [join(homedir(), '.dsh', 'bin', 'mem-stamp'), '--json', p],
+          { encoding: 'utf8', timeout: 30000 })
+        const row = ((JSON.parse(out || '{}').rows) || [])[0]
+        return row ? { action: row.action, version: row.version } : null
+      } catch (e) {
+        return { action: 'error', error: String((e && e.message) || e) }
+      }
+    }
+
     const applySave = (body) => {
       const path = String(body.path || '')
       if (!path || !existsSync(path)) return { ok: false, error: '文件不存在' }
@@ -2559,7 +2665,7 @@ export function apply(ctx, config = {}) {
         const m = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(raw)
         writeText(path, (m ? m[0] : '') + String(body.content ?? ''))
         try { indexAll(db, home) } catch {  }
-        return { ok: true, saved: true, whole: true }
+        return { ok: true, saved: true, whole: true, stamp: stampSaved(path) }
       }
       const entries = splitEntries(path, readText(path))
       if (body.delete) {
@@ -2571,7 +2677,7 @@ export function apply(ctx, config = {}) {
       } else return { ok: false, error: '没有内容可写' }
       writeText(path, joinEntries(path, entries))
       try { indexAll(db, home) } catch {  }
-      return { ok: true, saved: true, entries: entries.length }
+      return { ok: true, saved: true, entries: entries.length, stamp: stampSaved(path) }
     }
 
     const applyMeta = (body) => {
@@ -2605,7 +2711,7 @@ export function apply(ctx, config = {}) {
       lines.push('---', '')
       writeText(path, lines.join('\n') + fm.body)
       try { indexAll(db, home) } catch {  }
-      return { ok: true, saved: true, meta: merged }
+      return { ok: true, saved: true, meta: merged, stamp: stampSaved(path) }
     }
 
     const PICKS_FILE = () => join(homedir(), '.dsh', 'docs', 'daily-picks.md')
@@ -3173,7 +3279,8 @@ export function apply(ctx, config = {}) {
                 snippet: (docLevel && hd.intro) ? hd.intro : h.body.replace(/\s+/g, ' ').trim().slice(0, 260),
               }
             })
-            logAccess(hits.map((h) => h.full + ':' + Math.trunc(Number(h.line) || 0)))
+
+            logAccess(hits.map((h) => h.full + ':' + Math.trunc(Number(h.line) || 0)), g('src') || 'panel')
             let coldHits = 0
             try {
               const _zone = g('zone')
@@ -3580,7 +3687,10 @@ export function apply(ctx, config = {}) {
             } else {
               text = '一致，无需更新'
             }
-            syncLog(home, `[${localStamp()}] 手动同步 · ${text}`
+
+            const from = String(body.from || '').trim()
+            const srcTag = from === 'daemon' ? '自动同步' : from === 'use' ? '用时同步' : '手动同步'
+            syncLog(home, `[${localStamp()}] ${srcTag} · ${text}`
               + (b.servedAt ? ` · 服务端 ${b.servedAt}` : ''))
 
             try {
@@ -3796,7 +3906,8 @@ export function apply(ctx, config = {}) {
       })
 
       return () => { offResource(); offCfg(); offLayout(); offCfgImport(); offTokNew(); offTokDel()
-        ; offServePort(); offRemote(); offSave(); offMeta(); offPromote(); offZone(); offSnip() }
+        ; offServePort(); offRemote(); offSyncDaemon(); offProbe()
+        ; offSave(); offMeta(); offPromote(); offZone(); offSnip() }
     })
   }
 

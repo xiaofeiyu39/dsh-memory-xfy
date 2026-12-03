@@ -28,6 +28,19 @@ except Exception as e:
 _root_raw = str(_LAYERS_CFG.get("root") or "").strip()
 ROOT = pathlib.Path(_root_raw) if _root_raw else (HOME / ".dsh")
 
+def _real(p):
+    s = str(p)
+    return s if s.startswith("/") else str(ROOT / s)
+
+def _lp(p):
+    s = str(p)
+    r = str(ROOT)
+    if not s.startswith("/"):
+        return s
+    if s == r:
+        return ""
+    return s[len(r) + 1:] if s.startswith(r + "/") else s
+
 _cold_raw = str(_LAYERS_CFG.get("cold") or "").strip() or "archived"
 if _cold_raw.startswith("/") or ".." in pathlib.PurePosixPath(_cold_raw).parts:
     sys.exit(f"❌ layers.json 的 cold 要写相对主路径的细分路径（不是绝对路径、不能有 ..）：{_cold_raw}")
@@ -131,7 +144,7 @@ def _script_notes(t):
     return "\n".join(x for x in out if x)
 
 def read_text(f):
-    f = pathlib.Path(f)
+    f = pathlib.Path(_real(f))
     in_script_dir = str(f).startswith(str(HOME / ".dsh" / "bin") + "/")
     if in_script_dir:
         if f.stat().st_size > 1_000_000:
@@ -282,10 +295,10 @@ def index(verbose=True):
             f = pathlib.Path(f)
             if not f.exists():
                 continue
-            seen.add(str(f))
+            seen.add(_lp(f))
             st = f.stat()
             row = c.execute("SELECT hash, mtime, size, ver, layer FROM files WHERE path=?",
-                            (str(f),)).fetchone()
+                            (_lp(f),)).fetchone()
             _fast = (os.environ.get("MEMQ_FAST", "1") != "0")
             if (_fast and row and row[1] == st.st_mtime and row[2] == st.st_size
                     and row[3] == CHUNK_VERSION):
@@ -294,17 +307,17 @@ def index(verbose=True):
                 _h = hashlib.sha256(f.read_bytes())
                 _h.update(CHUNK_VERSION.encode())
                 h = _h.hexdigest()[:16]
-            has_ts = c.execute("SELECT 1 FROM chunk_ts WHERE path=? LIMIT 1", (str(f),)).fetchone()
+            has_ts = c.execute("SELECT 1 FROM chunk_ts WHERE path=? LIMIT 1", (_lp(f),)).fetchone()
             _want = _tbl_of(layer, f)
-            _in_hot = str(f) in _paths_hot
-            _in_cold = str(f) in _paths_cold
+            _in_hot = _lp(f) in _paths_hot
+            _in_cold = _lp(f) in _paths_cold
             _ok_tbl = (((_in_hot and not _in_cold and _want == "chunks")
                         or (_in_cold and not _in_hot and _want == "chunks_record"))
                        and row is not None and row[4] == layer)
             if row and row[0] == h and has_ts and _ok_tbl:
                 n_skip += 1
                 if row[3] != CHUNK_VERSION:
-                    c.execute("UPDATE files SET ver=? WHERE path=?", (CHUNK_VERSION, str(f)))
+                    c.execute("UPDATE files SET ver=? WHERE path=?", (CHUNK_VERSION, _lp(f)))
                 continue
             try:
                 text = read_text(f)
@@ -313,19 +326,19 @@ def index(verbose=True):
             except Exception:
                 continue
             for _t in _ALL_TABLES:
-                c.execute("DELETE FROM " + _t + " WHERE path=?", (str(f),))
+                c.execute("DELETE FROM " + _t + " WHERE path=?", (_lp(f),))
             chunks = chunk_text(text, target=CHUNK_TARGET.get(layer, 400))
             _tbl = _tbl_of(layer, f)
             c.executemany(
                 "INSERT INTO " + _tbl + "(body, path, layer, line, weight) VALUES(?,?,?,?,?)",
-                [(body, str(f), layer, ln, weight) for ln, body in chunks])
+                [(body, _lp(f), layer, ln, weight) for ln, body in chunks])
             secs = section_times(text, f, st.st_mtime)
-            c.execute("DELETE FROM chunk_ts WHERE path=?", (str(f),))
+            c.execute("DELETE FROM chunk_ts WHERE path=?", (_lp(f),))
             c.executemany(
                 "INSERT OR REPLACE INTO chunk_ts(path, line, ts, ts_end) VALUES(?,?,?,?)",
-                [(str(f), ln) + _ts_of(secs, ln) for ln, body in chunks])
+                [(_lp(f), ln) + _ts_of(secs, ln) for ln, body in chunks])
             c.execute("INSERT OR REPLACE INTO files(path, layer, weight, mtime, hash, size, ver) VALUES(?,?,?,?,?,?,?)",
-                      (str(f), layer, weight, st.st_mtime, h, st.st_size, CHUNK_VERSION))
+                      (_lp(f), layer, weight, st.st_mtime, h, st.st_size, CHUNK_VERSION))
             n_new += 1
             n_chunk += len(chunks)
     for (p,) in c.execute("SELECT path FROM files").fetchall():
@@ -439,24 +452,28 @@ def _importance(path, line=None, for_score=False):
             _SIG_CACHE = json.loads(SIGNALS.read_text(encoding="utf-8"))
         except Exception:
             _SIG_CACHE = {}
+    _cands = (str(path), _real(path))
     if line is not None:
         try:
             _li = int(float(line))
         except (TypeError, ValueError):
             _li = line
-        v = _SIG_CACHE.get(f"{path}:{_li}")
-        if isinstance(v, dict):
-            try:
-                return float(v.get("importance", 50))
-            except Exception:
-                pass
-    if _has_seg_key(str(path)):
+        for _c in _cands:
+            v = _SIG_CACHE.get(f"{_c}:{_li}")
+            if isinstance(v, dict):
+                try:
+                    return float(v.get("importance", 50))
+                except Exception:
+                    pass
+    if any(_has_seg_key(c) for c in _cands):
         return 50.0
-    v = _SIG_CACHE.get(str(path))
-    try:
-        return float(v.get("importance", 50)) if isinstance(v, dict) else 50.0
-    except Exception:
-        return 50.0
+    for _c in _cands:
+        v = _SIG_CACHE.get(_c)
+        try:
+            return float(v.get("importance", 50)) if isinstance(v, dict) else 50.0
+        except Exception:
+            pass
+    return 50.0
 
 _SEG_SET = None
 
@@ -477,7 +494,7 @@ def _importance_old(path):
             _SIG_CACHE = json.loads(SIGNALS.read_text(encoding="utf-8"))
         except Exception:
             _SIG_CACHE = {}
-    v = _SIG_CACHE.get(str(path))
+    v = _SIG_CACHE.get(str(path)) or _SIG_CACHE.get(_real(path))
     try:
         return float(v.get("importance", 50)) if isinstance(v, dict) else 50.0
     except Exception:
@@ -489,7 +506,7 @@ def _tag_map(tags=None):
     for _layer, files, _w in LAYERS:
         for f in files:
             try:
-                txt = pathlib.Path(f).read_text(encoding="utf-8", errors="replace")
+                txt = pathlib.Path(_real(f)).read_text(encoding="utf-8", errors="replace")
             except Exception:
                 continue
             m = re.match(r"^---\n(.*?)\n---\n", txt, re.S)
@@ -508,7 +525,7 @@ def _tag_map(tags=None):
 
 def _read_head(f, n=16384):
     try:
-        with open(f, "rb") as fh:
+        with open(_real(f), "rb") as fh:
             return fh.read(n).decode("utf-8", "replace")
     except Exception:
         return ""
@@ -547,7 +564,7 @@ def _sync_facets_from_fm(c):
                 v = mm.group(1).strip().strip('"').strip("'")
                 for t in re.split(r"[\s,]+", v):
                     if t:
-                        tag_rows.append((str(f), t))
+                        tag_rows.append((_lp(f), t))
                         tag_n[(zone, t)] = tag_n.get((zone, t), 0) + 1
             mm = re.search(r"^category\s*:\s*(.*)$", fm, re.M)
             if mm:
@@ -555,7 +572,7 @@ def _sync_facets_from_fm(c):
                 for t in re.split(r"[,\u3001]+", v):
                     t = t.strip()
                     if t:
-                        cat_rows.append((str(f), t))
+                        cat_rows.append((_lp(f), t))
                         cat_n[(zone, t)] = cat_n.get((zone, t), 0) + 1
     if tag_rows:
         c.executemany("INSERT OR IGNORE INTO tags(path, tag) VALUES (?,?)", tag_rows)
@@ -593,7 +610,7 @@ def _tag_map():
     for _layer, files, _w in LAYERS:
         for f in files:
             try:
-                txt = pathlib.Path(f).read_text(encoding="utf-8", errors="replace")
+                txt = pathlib.Path(_real(f)).read_text(encoding="utf-8", errors="replace")
             except Exception:
                 continue
             m = re.match(r"^---\n(.*?)\n---\n", txt, re.S)
@@ -713,6 +730,8 @@ def _day_of(path):
 
 def _is_archived(path):
     s = str(path)
+    if not os.path.isabs(s):
+        return s == _cold_raw or s.startswith(_cold_raw + "/")
     c = str(COLD)
     return s == c or s.startswith(c + os.sep)
 
@@ -727,15 +746,11 @@ def _tbl_of(layer, path):
     keep = _hot_window().get(layer, _HOT_WINDOW[layer])
     return "chunks" if (date.today() - d).days <= keep else "chunks_record"
 
+def _zone_of(layer, path):
+    return "chunks_record" if _tbl_of(layer, path) == "chunks_record" else "chunks"
+
 def _tables(f):
-    lay = f.get("layer")
-    if f.get("hot"):
-        return ("chunks",)
     if f.get("all"):
-        return ("chunks", "chunks_record")
-    if not lay:
-        return ("chunks", "chunks_record")
-    if set(lay) & set(_HOT_WINDOW) or "skills" in set(lay):
         return ("chunks", "chunks_record")
     return ("chunks",)
 
@@ -877,53 +892,55 @@ def query_rows(c, q, limit):
     if _bridge_on:
         _tag_hit = _tag_bridge(c, q)
     scored, seen = [], set()
-    floor = 1 if len(qb) <= 1 else 2
-    _LAYER_MUL = {"dailies": 0.78, "logs": 0.78, "reviews": 0.85}
+    floor = 1
+    _LAYER_MUL = {"dailies": 0.78, "logs": 0.78, "reviews": 0.85,
+                  "info": float(os.environ.get("MEMQ_INFO_MUL", "1.0"))}
     for body, path, layer, line, weight, low, hit in cand:
         if len(hit) < floor:
             continue
+        exact = sum(1 for t in ts if len(t) >= 2 and t.lower() in low)
         wcov = sum(wid[b] for b in hit) / wsum
-        if wcov < float(os.environ.get("MEMQ_MIN_WCOV", "0.25")):
+        if not exact and wcov < float(os.environ.get("MEMQ_MIN_WCOV", "0.25")):
             continue
         seen.add((path, line))
-        exact = sum(1 for t in ts if len(t) >= 2 and t in low)
         ratio = len(hit) / max(1, len(qb))
-        rel = ratio * 40 + len(hit) * 6 + exact * 25 - len(body) / 1500
+        rel = exact * 40 + ratio * 40 + len(hit) * 6 - len(body) / 1500
         _imp = _importance(path, line, for_score=True)
         _wm = 1 + (weight - 3) * 0.06
-        score = rel * _wm * (0.75 + 0.5 * _imp / 100.0)
-        why = [f"覆盖 {len(hit)}/{len(qb)} 加权{wcov:.0%}", f"原词 {exact}"]
-        score *= _LAYER_MUL.get(layer, 1.0)
+        inner = rel * _wm * (0.75 + 0.5 * _imp / 100.0)
+        why = [f"关键字 {exact}/{len(ts)}", f"覆盖 {len(hit)}/{len(qb)} 加权{wcov:.0%}"]
+        inner *= _LAYER_MUL.get(layer, 1.0)
         _tb = _tag_hit.get(str(path)) if _bridge_on else None
         if _tb:
             _tmul = 1 + 0.25 * _tb
-            score *= _tmul
+            inner *= _tmul
             why.append(f"tag桥×{_tmul:.2f}")
         _dm = re.search(r"(\d{4})-(\d{2})-(\d{2})", str(path))
         if _dm and layer in ("dailies", "logs", "reviews"):
             try:
                 _d = (date.today() - date(int(_dm.group(1)), int(_dm.group(2)), int(_dm.group(3)))).days
                 _decay = max(0.85, 1 - _d * 0.02)
-                score *= _decay
+                inner *= _decay
                 if _decay < 0.999:
                     why.append(f"衰减×{_decay:.2f}({_d}天)")
             except ValueError:
                 pass
         if int(line or 0) == 1 and ("title:" in body or "description:" in body or "name:" in body):
-            score += exact * 20 + len(hit) * 3
+            inner += exact * 20 + len(hit) * 3
             why.append("头部段")
         _m = re.search(r"tags:([^\n]*)", body)
         if _m:
             _kw = _m.group(1).lower()
             _kh = [b for b in qb if b in _kw]
             if len(_kh) >= 2:
-                score += len(_kh) * 15
+                inner += len(_kh) * 15
                 why.append(f"关键词命中{len(_kh)}")
         if layer:
             why.append(f"层系数×{_LAYER_MUL.get(layer, 1.0):.2f}")
         imp = _importance(path, line)
         if imp != 50:
             why.append(f"重要 {imp:.0f}")
+        score = inner
         scored.append((score, body, path, layer, line, " · ".join(why)))
     syn = expand_synonyms(ts, q)
     _syn_hits = []
@@ -965,7 +982,7 @@ def query_rows(c, q, limit):
             continue
         if tagmap is not None and not _tag_ok(f, tagmap, path, line):
             continue
-        scored.append((40 + len(ascii_terms) * 6 + weight * 6, body, path, layer, line,
+        scored.append((len(ascii_terms) * _KW_TIER + 40 + weight * 6, body, path, layer, line,
                        f"FTS 命中 {len(ascii_terms)} 个英文词"))
     scored.sort(key=lambda x: (-x[0], str(x[2]), int(x[4]) if x[4] is not None else 0))
     if os.environ.get("MEMQ_DEBUG"):
@@ -1056,7 +1073,7 @@ def intro_of(path, limit=300):
         return _INTRO_CACHE[path]
     txt = ""
     try:
-        with open(path, encoding="utf-8", errors="replace") as fh:
+        with open(_real(path), encoding="utf-8", errors="replace") as fh:
             txt = fh.read(4000)
         m = re.match(r"^---\r?\n[\s\S]*?\r?\n---\r?\n", txt)
         if m:
@@ -1087,16 +1104,14 @@ def explain_zero(c, q):
         print(f"      {b:<10} {'❌ 库里没有' if df[b] == 0 else str(df[b]) + ' 段'}")
     dead = [b for b in qb if df[b] == 0]
     alive = [b for b in qb if df[b] > 0]
-    floor = 1 if len(qb) <= 1 else 2
-    print(f"    floor = {floor}：主路要求**同一段里**命中 ≥{floor} 个 bigram")
+    print("    召回 = OR：任一关键字命中就收；排序第一轴 = 命中几个独立关键字（结果里的「关键字 x/y」）")
 
-    if len(alive) < floor:
-        print(f"    ❌ 有字的 bigram 只有 {len(alive)} 个 < floor {floor} → 主路必然 0 条")
+    if not alive:
+        print(f"    ❌ 所有 bigram 库里都没有 → 主路必然 0 条（换词，或用 `memq --all` 查冷区）")
     elif dead:
-        print(f"    ⚠️ {len(dead)} 个 bigram 库里根本没有 {dead}——它们永远命中不了，只会把 floor 顶高")
-        print(f"       2 词时 = 严格 AND，所以主路清零；3 词以上 floor 只要 2 个，反而还有救")
-    else:
-        print(f"    所有 bigram 库里有，但**分布在不同段**——2 词时严格 AND 会清零")
+        print(f"    ⚠️ {len(dead)} 个 bigram 库里根本没有 {dead}——这些词一个都命中不了，OR 会直接跳过它们")
+    elif len(ts) > 1:
+        print(f"    ✅ {len(ts)} 个词库里都有字：分开写在不同段也能搜到（2026-11-30 起不再要求同段）")
 
     syn = expand_synonyms(ts, q)
     if syn:
@@ -1111,8 +1126,9 @@ def explain_zero(c, q):
     if dead:
         print(f"      · 去掉库外词 {dead} 再搜")
     if len(ts) > 1:
-        print(f"      · **拆成单词各搜一遍**（2 词是严格 AND，不同段就 0 条；这比换同义词更先做）")
-    print(f"      · 想确认某词到底有没有：`memq \"<单词>\"` 或 `memq --all \"<单词>\"`（冷区）")
+        print(f"      · 多词已经是 OR，不用拆开搜；0 条只可能是这些词库里都没有")
+    print(f"      · 这次**只查了热区**；归档/旧流水（冷区）要显式加 `--all` 才看得到")
+    print(f"      · 想确认某词到底有没有：`memq \"<单词>\"`")
     print()
 
 def search(q, n=8):
@@ -1134,6 +1150,8 @@ def search(q, n=8):
                 explain_zero(c, q)
             return
         print(f"（没有找到「{q}」）")
+        if os.environ.get("MEMQ_ALL") != "1":
+            print("（这次只查了热区 —— 归档的旧 daily / 超窗口流水在冷区，加 `--all` 再搜一次）")
         if os.environ.get("MEMQ_WHY") == "1":
             explain_zero(c, q)
         return
@@ -1174,6 +1192,7 @@ def search(q, n=8):
             hits.append({
                 "layer": layer,
                 "label": layer_label(layer, path),
+                "zone": "cold" if _zone_of(layer, path) == "chunks_record" else "hot",
                 "path": short,
                 "line": int(line) if line is not None else 0,
                 "score": round(float(score), 1),
@@ -1188,6 +1207,13 @@ def search(q, n=8):
             print("  " + (snippet[:400] + "…" if len(snippet) > 400 else snippet))
             if show_why and rest and rest[0]:
                 print(f"  ↳ 得分 {score:.0f} · {rest[0]}")
+    if not _json and os.environ.get("MEMQ_ALL") != "1" and len(folded) < n:
+        try:
+            _cold_total = c.execute("SELECT COUNT(*) FROM chunks_record").fetchone()[0]
+        except sqlite3.Error:
+            _cold_total = 0
+        if _cold_total:
+            print(f"\n（冷区 {_cold_total} 段这次没搜 —— 加 `--all` 一起搜）")
     _log_access([f"{r[2]}:{int(r[4])}" for r, _n in folded], q)
     if _json:
         print(json.dumps({"query": q, "loose": _loose, "notes": notes, "hits": hits},
@@ -1200,7 +1226,7 @@ def front_category(path):
         return _CAT_CACHE[path]
     _CAT_CACHE[path] = ""
     try:
-        with open(path, encoding="utf-8", errors="replace") as fh:
+        with open(_real(path), encoding="utf-8", errors="replace") as fh:
             for _ in range(12):
                 line = fh.readline()
                 if not line:
@@ -1214,11 +1240,12 @@ def front_category(path):
     return _CAT_CACHE[path]
 
 def layer_label(layer, path):
+    _base = layer
     if layer in ("docs", "skills"):
         c = front_category(path)
         if c:
-            return f"{layer}/{c}"
-    return layer
+            _base = f"{layer}/{c}"
+    return ("冷｜" + _base) if _zone_of(layer, path) == "chunks_record" else _base
 
 def pack(q, n=10, budget=None):
     n = int(os.environ.get("MEMQ_PACK_N", n))
